@@ -1,13 +1,11 @@
 package net.tearpelato.better_deco;
 
 import net.neoforged.bus.api.IEventBus;
-import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.Mod;
 import net.neoforged.neoforge.registries.RegisterEvent;
+import net.tearpelato.better_deco.network.NeoForgeNetworkHandler;
 import net.tearpelato.better_deco.registries.ModBlockEntities;
 import net.tearpelato.craftcorelib.api.registry.ObjectRegistries;
-import net.tearpelato.better_deco.compat.everycomp.CommonEveryCompatModule;
-import net.tearpelato.better_deco.network.NeoForgeNetworkHandler;
 
 @Mod(Constants.MOD_ID)
 public class BetterDeco {
@@ -26,9 +24,6 @@ public class BetterDeco {
 
         eventBus.addListener(this::register);
 
-        if(ModList.get().isLoaded("everycomp")) {
-            CommonEveryCompatModule commonEveryCompatModule = new CommonEveryCompatModule();
-        }
 
     }
 

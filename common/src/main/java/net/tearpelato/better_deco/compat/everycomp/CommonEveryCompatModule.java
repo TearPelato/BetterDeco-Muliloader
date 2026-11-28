@@ -21,7 +21,6 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.NoteBlockInstrument;
 import net.tearpelato.better_deco.Constants;
 import net.tearpelato.better_deco.block.*;
-import net.tearpelato.better_deco.block.*;
 import net.tearpelato.better_deco.creative_tabs.BundledTabs;
 import net.tearpelato.better_deco.recipe.CountedIngredient;
 import net.tearpelato.better_deco.recipe.WorkbenchRecipe;
@@ -129,7 +128,7 @@ public class CommonEveryCompatModule extends EveryCompatModule {
                         () -> VanillaWoodTypes.OAK,
                         (w,p) -> new CuttingBoardBlock(w.toVanillaOrOak(),p.strength(2.5f)))
                 .setProperties(w -> BlockBehaviour.Properties.of())
-.copyParentDrop()
+                .copyParentDrop()
                 .defaultRecipe()
                 .addTexture(modRes("block/oak_cutting_board"), PaletteStrategies.PLANKS_STANDARD)
                 .addTile(ModBlockEntities.CUTTING_BOARD)
@@ -284,7 +283,7 @@ public class CommonEveryCompatModule extends EveryCompatModule {
                         () -> VanillaWoodTypes.OAK,
                         (w,p) -> new BathBlock(w.toVanillaOrOak(),p.strength(2.0f).sound(SoundType.WOOD)))
                 .setProperties(w -> BlockBehaviour.Properties.of())
-.copyParentDrop()
+                .copyParentDrop()
                 .defaultRecipe()
                 .addTile(ModBlockEntities.BATH)
                 .addNonAnimatedTextureM(modRes("block/oak_bath"), modRes("block/oak_bath_m"))
@@ -355,7 +354,7 @@ public class CommonEveryCompatModule extends EveryCompatModule {
 
         public static final BundledTabs EVERYCOMPAT_TAB = ModBundledTabs.register(
                 BundledTabs.builder()
-                        .icon(ECRegistry.ALL_WOODS.get().getDefaultInstance())
+                        .icon(()-> ECRegistry.ALL_WOODS.get().getDefaultInstance())
                         .title(Component.translatable("bundled_tab.everycompat"))
                         .displayItems((parameters, output) -> {
                             CommonEveryCompatModule module = getModuleInstance();

@@ -5,6 +5,7 @@ import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.MenuAccess;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Inventory;
@@ -19,6 +20,8 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
+import net.neoforged.neoforge.registries.RegisterEvent;
+import net.tearpelato.better_deco.compat.everycomp.CommonEveryCompatModule;
 import net.tearpelato.deco_lib.core.registries.helper.ScreenRegister;
 import net.tearpelato.better_deco.block.ToiletBlock;
 import net.tearpelato.better_deco.client.ClientBootstrap;
@@ -49,14 +52,14 @@ public class BetterDecoClient {
         ClientBootstrap.registerEntityRenderers(event::registerEntityRenderer);
         ClientBootstrap.registerBlockEntityRenderers(event::registerBlockEntityRenderer);
     }
-/*
+
     @SubscribeEvent
     public static void register(RegisterEvent event) {
         if(ModList.get().isLoaded("everycomp")) {
-            event.register(BuiltInRegistries.CREATIVE_MODE_TAB.key(),helper-> CommonEveryCompatModule.EveryCompatCreativeTabRegister.register());
+            event.register(BuiltInRegistries.CREATIVE_MODE_TAB.key(), helper-> CommonEveryCompatModule.EveryCompatCreativeTabRegister.register());
         }
     }
-*/
+
     @SubscribeEvent
     private static void onRegisterMenuScreens(RegisterMenuScreensEvent event)
     {
