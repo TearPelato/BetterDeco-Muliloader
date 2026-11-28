@@ -33,6 +33,14 @@ dependencies {
     compileOnly "mezz.jei:jei-${minecraft_version}-fabric-api:${jei_version}"
     runtimeOnly "mezz.jei:jei-${minecraft_version}-fabric:${jei_version}"
 
+    compileOnly ("net.mehvahdjukaar:everycomp-fabric:${everycomp_version}:fabric") { transitive = false }
+    compileOnly ("net.mehvahdjukaar:moonlight-fabric:${moonlight_version}") { transitive = false }
+    implementation("net.mehvahdjukaar:codecui-fabric:${codecui_version}")
+    implementation "curse.maven:terrablender-fabric-565956:8384530"
+    implementation "curse.maven:biomes-o-plenty-220318:8239931"
+    implementation "curse.maven:glitchcore-955399:8109769"
+    implementation "curse.maven:every-compat-628539:9650881"
+    implementation "curse.maven:selene-499980:9470171"
 }
 
 sourceSets.main.resources.srcDir 'src/generated/resources'

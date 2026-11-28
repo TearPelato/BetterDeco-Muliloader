@@ -61,6 +61,13 @@ dependencies {
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
     runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
 
+    compileOnly ("net.mehvahdjukaar:everycomp-neoforge:${everycomp_version}:neoforge") { transitive = false }
+    compileOnly ("net.mehvahdjukaar:moonlight-neoforge:${moonlight_version}") { transitive = false }
+    implementation "curse.maven:terrablender-neoforge-940057:8384529"
+    implementation "curse.maven:biomes-o-plenty-220318:8239932"
+    implementation "curse.maven:glitchcore-955399:8109770"
+    implementation "curse.maven:selene-499980:9470172"
+    implementation "curse.maven:every-compat-628539:9650880"
 
 }
 

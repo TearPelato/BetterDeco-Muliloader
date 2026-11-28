@@ -6,7 +6,7 @@ displayURL="https://www.curseforge.com/minecraft/mc-mods/betterdeco"
 
 [[mods]] #mandatory
 modId = "${mod_id}"
-version = "${version}"
+version = "${mod_version}"
 displayName = "${mod_name}"
 
 logoFile = "${mod_id}.png"

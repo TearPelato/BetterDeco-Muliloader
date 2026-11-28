@@ -1,10 +1,9 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "net.tier1234.better_deco.mixin",
+  "package": "net.tearpelato.better_deco.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
-    "DataFixersMixin"
   ],
   "client": [
   ],

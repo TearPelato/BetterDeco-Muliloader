@@ -23,6 +23,9 @@ dependencies {
 
 
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
+
+    compileOnly("net.mehvahdjukaar:everycomp-common:${everycomp_version}") { transitive = false }
+    compileOnly("net.mehvahdjukaar:moonlight-common:${moonlight_version}") { transitive = false }
 }
 
 configurations {
