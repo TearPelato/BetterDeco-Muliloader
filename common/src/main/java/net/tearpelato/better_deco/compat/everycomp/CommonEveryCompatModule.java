@@ -25,6 +25,7 @@ import net.tearpelato.better_deco.creative_tabs.BundledTabs;
 import net.tearpelato.better_deco.recipe.CountedIngredient;
 import net.tearpelato.better_deco.recipe.WorkbenchRecipe;
 import net.tearpelato.better_deco.registries.ModBlockEntities;
+import net.tearpelato.better_deco.registries.ModBlocks;
 import net.tearpelato.better_deco.registries.ModBundledTabs;
 import org.jetbrains.annotations.NotNull;
 
@@ -53,7 +54,7 @@ public class CommonEveryCompatModule extends EveryCompatModule {
     public final SimpleEntrySet<WoodType, Block> parkBench;
     public final SimpleEntrySet<WoodType, Block> toilet;
     public final SimpleEntrySet<WoodType, Block> basin;
-    public final SimpleEntrySet<WoodType, Block> bath;
+    public final SimpleEntrySet<WoodType, BathBlock> bath;
     public final SimpleEntrySet<WoodType, Block> shelf;
     public final SimpleEntrySet<WoodType, Block> tecque;
 
@@ -279,7 +280,7 @@ public class CommonEveryCompatModule extends EveryCompatModule {
                 .build();
 
         bath = SimpleEntrySet.builder(WoodType.class, "bath",
-                        getModBlock("oak_bath"),
+                        ModBlocks.OAK_BATH,
                         () -> VanillaWoodTypes.OAK,
                         (w,p) -> new BathBlock(w.toVanillaOrOak(),p.strength(2.0f).sound(SoundType.WOOD)))
                 .setProperties(w -> BlockBehaviour.Properties.of())

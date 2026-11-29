@@ -7,12 +7,12 @@ import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.renderer.item.ClientItem;
 import net.minecraft.client.resources.model.sprite.Material;
 import net.minecraft.resources.Identifier;
-import net.tearpelato.craftcorelib.api.datagen.CoreGenerator;
 import net.tearpelato.better_deco.Constants;
 import net.tearpelato.better_deco.block.FridgeBlock;
 import net.tearpelato.better_deco.block.type.MetalType;
 import net.tearpelato.better_deco.registries.ModBlocks;
 import net.tearpelato.better_deco.registries.ModItems;
+import net.tearpelato.craftcorelib.api.datagen.CoreGenerator;
 
 import java.util.Optional;
 
@@ -41,8 +41,6 @@ public class CommonItemModelsGenerator extends CoreGenerator {
 
         this.context.items().put(block.asItem(), new ClientItem(ItemModelUtils.plainModel(fridge), ClientItem.Properties.DEFAULT));
     }
-
-
 
 }
 
