@@ -18,16 +18,16 @@
   "accessWidener": "better_deco.accesswidener",
   "entrypoints": {
     "main": [
-      "net.tier1234.better_deco.BetterDeco"
+      "net.tearpelato.better_deco.BetterDeco"
     ],
     "client": [
-      "net.tier1234.better_deco.BetterDecoClient"
+      "net.tearpelato.better_deco.BetterDecoClient"
     ],
     "fabric-datagen": [
-      "net.tier1234.better_deco.BetterDecoDatagen"
+      "net.tearpelato.better_deco.BetterDecoDatagen"
     ],
     "jei_mod_plugin": [
-      "net.tier1234.better_deco.compat.jei.JEIBetterDecoPlugin"
+      "net.tearpelato.better_deco.compat.jei.JEIBetterDecoPlugin"
     ]
   },
   "mixins": [
