@@ -17,6 +17,10 @@ java {
     withJavadocJar()
 }
 
+tasks.withType(JavaCompile).configureEach {
+    options.release = 21
+}
+
 def getGprUser() {
     return project.findProperty('gpr.user') ?: System.getenv("GPR_USER")
 }
