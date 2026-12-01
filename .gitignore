@@ -20,3 +20,8 @@ hs_err_pid*
 # Common working directory
 run
 /fabric/runs
+repo
+libs
+common/repo
+fabric/repo
+neoforge/repo
