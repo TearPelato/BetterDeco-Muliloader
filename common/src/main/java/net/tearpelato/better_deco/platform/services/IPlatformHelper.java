@@ -1,0 +1,25 @@
+package net.tearpelato.better_deco.platform.services;
+
+import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
+
+import java.util.function.BiConsumer;
+import java.util.function.Consumer;
+
+public interface IPlatformHelper {
+
+    String getPlatformName();
+
+    boolean isModLoaded(String modId);
+
+    boolean isDevelopmentEnvironment();
+
+/**
+ * Author: MrCrayfish
+ * */
+    void displayItemsAcceptor(CreativeModeTab.Builder builder, BiConsumer<CreativeModeTab.ItemDisplayParameters, Consumer<ItemStack>> consumer);
+
+    default String getEnvironmentName() {
+        return isDevelopmentEnvironment() ? "development" : "production";
+    }
+}
