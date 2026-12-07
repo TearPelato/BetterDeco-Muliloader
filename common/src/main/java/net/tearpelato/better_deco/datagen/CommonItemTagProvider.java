@@ -387,6 +387,7 @@ public class CommonItemTagProvider extends IntrinsicHolderTagsProvider<Item> {
         .add(ModBlocks.LIGHT_GRAY_LAMP.get().asItem())
         .add(ModBlocks.GRAY_LAMP.get().asItem())
         .add(ModBlocks.BLACK_LAMP.get().asItem())
+        .add(ModBlocks.BROWN_LAMP.get().asItem())
         .add(ModBlocks.RED_LAMP.get().asItem())
         .add(ModBlocks.ORANGE_LAMP.get().asItem())
         .add(ModBlocks.YELLOW_LAMP.get().asItem())
@@ -398,7 +399,6 @@ public class CommonItemTagProvider extends IntrinsicHolderTagsProvider<Item> {
         .add(ModBlocks.PURPLE_LAMP.get().asItem())
         .add(ModBlocks.MAGENTA_LAMP.get().asItem())
         .add(ModBlocks.PINK_LAMP.get().asItem())
-        .add(ModBlocks.BROWN_LAMP.get().asItem())
 
         .add(ModBlocks.OAK_CLOCK.get().asItem())
         .add(ModBlocks.SPRUCE_CLOCK.get().asItem())

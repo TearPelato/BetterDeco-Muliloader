@@ -1,6 +1,5 @@
 package net.tearpelato.better_deco.blockentity;
 
-import net.minecraft.Util;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -8,7 +7,6 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.util.Mth;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.tearpelato.better_deco.registries.ModBlockEntities;
@@ -16,42 +14,64 @@ import net.tearpelato.better_deco.registries.ModBlockEntities;
 public class OfficeChairBlockEntity extends BlockEntity {
 
     private float rotation;
+    private float renderRotation;
+    private float oldRenderRotation;
+    private boolean synced;
 
-    public float clientAngle;
-    public long clientLastTime = Util.getMillis();
-
-    public OfficeChairBlockEntity(BlockPos pos, BlockState blockState) {
-        super(ModBlockEntities.OFFICE_CHAIR.get(), pos, blockState);
-        this.clientAngle = 0;
+    public OfficeChairBlockEntity(BlockPos pos, BlockState state) {
+        super(ModBlockEntities.OFFICE_CHAIR.get(), pos, state);
     }
 
-    public float getRotation() { return rotation; }
+    public void clientTick() {
+        oldRenderRotation = renderRotation;
+        float diff = Mth.wrapDegrees(rotation - renderRotation);
+        if (Math.abs(diff) < 0.05f) {
+            renderRotation = rotation;
+        } else {
+            renderRotation = Mth.wrapDegrees(renderRotation + diff * 0.5f);
+        }
+    }
+
+    public float getRotation(float partialTick) {
+        return Mth.rotLerp(partialTick, oldRenderRotation, renderRotation);
+    }
 
     public void rotate(float delta) {
         this.rotation = Mth.wrapDegrees(this.rotation + delta);
-        this.setChanged();
-        if (this.level != null) {
-            this.level.sendBlockUpdated(this.worldPosition, this.getBlockState(), this.getBlockState(), Block.UPDATE_CLIENTS);
+        setChanged();
+        if (level != null) {
+            level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), 3);
+        }
+    }
+
+    public float getRawRotation() {
+        return rotation;
+    }
+
+    public float getVisualRotation() {
+        return renderRotation;
+    }
+
+    @Override
+    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider reg) {
+        super.saveAdditional(tag, reg);
+        tag.putFloat("Rotation", rotation);
+    }
+
+    @Override
+    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider reg) {
+        super.loadAdditional(tag, reg);
+        rotation = tag.getFloat("Rotation");
+        if (!synced) {
+            renderRotation = rotation;
+            oldRenderRotation = rotation;
+            synced = true;
         }
     }
 
     @Override
-    protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.saveAdditional(tag, registries);
-        tag.putFloat("Rotation", this.rotation);
-    }
-
-    @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
-        super.loadAdditional(tag, registries);
-        this.rotation = tag.getFloat("Rotation");
-    }
-
-    @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        CompoundTag tag = super.getUpdateTag(registries);
-        tag.putFloat("Rotation", this.rotation);
-        return tag;
+    public CompoundTag getUpdateTag(HolderLookup.Provider reg) {
+        return saveWithoutMetadata(reg);
     }
 
     @Override

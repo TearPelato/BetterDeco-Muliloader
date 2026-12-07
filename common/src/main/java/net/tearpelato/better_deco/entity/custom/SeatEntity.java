@@ -4,6 +4,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.Entity;
@@ -11,8 +12,11 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.vehicle.DismountHelper;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.tearpelato.better_deco.block.OfficeChairBlock;
+import net.tearpelato.better_deco.blockentity.OfficeChairBlockEntity;
 import net.tearpelato.better_deco.registries.ModEntities;
 
 import java.util.List;
@@ -47,6 +51,13 @@ public class SeatEntity extends Entity
             {
                 this.remove(RemovalReason.DISCARDED);
                 this.level().updateNeighbourForOutputSignal(blockPosition(), this.level().getBlockState(blockPosition()).getBlock());
+            }
+        }
+
+        if(!level().isClientSide && getFirstPassenger() instanceof ServerPlayer player)  {
+            float strafe = player.xxa;
+            if(strafe!= 0 && level().getBlockEntity(blockPosition()) instanceof OfficeChairBlockEntity chair) {
+                chair.rotate(strafe*4.0f);
             }
         }
     }
@@ -107,22 +118,35 @@ public class SeatEntity extends Entity
     public void positionRider(Entity entity, Entity.MoveFunction function)
     {
         super.positionRider(entity, function);
-        this.clampYaw(entity);
+        this.updateBody(entity);
     }
 
     @Override
     public void onPassengerTurned(Entity entity)
     {
-        this.clampYaw(entity);
+        this.updateBody(entity);
     }
 
-    private void clampYaw(Entity passenger)
+    private void updateBody(Entity passenger)
     {
-        passenger.setYBodyRot(this.getYRot());
-        float wrappedYaw = Mth.wrapDegrees(passenger.getYRot() - this.getYRot());
-        float clampedYaw = Mth.clamp(wrappedYaw, -120.0F, 120.0F);
-        passenger.yRotO += clampedYaw - wrappedYaw;
-        passenger.setYRot(passenger.getYRot() + clampedYaw - wrappedYaw);
+        BlockPos pos = this.blockPosition();
+        BlockState state = this.level().getBlockState(pos);
+
+        if (state.getBlock() instanceof OfficeChairBlock
+                && this.level().getBlockEntity(pos) instanceof OfficeChairBlockEntity chair)
+        {
+            float base = state.getValue(OfficeChairBlock.DIRECTION).getOpposite().toYRot();
+            float swivel = this.level().isClientSide ? chair.getVisualRotation() : chair.getRawRotation();
+            passenger.setYBodyRot(base - swivel);
+            return;
+        }
+
+        float wrapped = Mth.wrapDegrees(passenger.getYRot() - this.getYRot());
+        float clamped = Mth.clamp(wrapped, -90.0F, 90.0F);
+        passenger.yRotO += clamped - wrapped;
+        passenger.setYRot(passenger.getYRot() + clamped - wrapped);
         passenger.setYHeadRot(passenger.getYRot());
+        passenger.setYBodyRot(this.getYRot() + clamped);
     }
+
 }

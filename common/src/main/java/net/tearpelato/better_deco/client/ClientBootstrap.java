@@ -50,5 +50,6 @@ public class ClientBootstrap {
         register.apply(ModBlockEntities.TOILET.get(), ToiletBlockEntityRenderer::new);
         register.apply(ModBlockEntities.BATH.get(), BathBlockEntityRenderer::new);
         register.apply(ModBlockEntities.TOASTER.get(), ToasterBlockEntityRenderer::new);
+        register.apply(ModBlockEntities.OFFICE_CHAIR.get(), OfficeChairBlockEntityRenderer::new);
     }
 }

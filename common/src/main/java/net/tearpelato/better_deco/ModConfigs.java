@@ -11,6 +11,7 @@ public class ModConfigs {
     public static final ConfigValue<Integer> capacityBasin;
     public static final ConfigValue<Integer> capacityBath;
     public static final ConfigValue<Integer> capacityToilet;
+    public static final ConfigValue<Integer> rotationSpeedOfficeChair;
 
     public static final ConfigBuilder BUILDER = new ConfigBuilder(Constants.MOD_ID, ConfigType.SERVER);
 
@@ -33,8 +34,16 @@ public class ModConfigs {
          BUILDER.start("toilet");
          capacityToilet = BUILDER.comment("toilet_capacity").defineInt("toilet_capacity",1,1,3);
          BUILDER.end();
+        BUILDER.end();
+
+        BUILDER.start("client");
+
+        BUILDER.start("office_chair");
+        rotationSpeedOfficeChair = BUILDER.defineInt("rotation_speed",1,1,5);
+        BUILDER.end();
 
         BUILDER.end();
+
     }
 
     public static void init() {

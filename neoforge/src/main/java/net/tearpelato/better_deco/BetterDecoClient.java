@@ -4,6 +4,7 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.MenuAccess;
 import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -11,24 +12,25 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.Level;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.neoforge.client.event.ClientTickEvent;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
-import net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.registries.RegisterEvent;
-import net.tearpelato.deco_lib.core.registries.helper.ScreenRegister;
 import net.tearpelato.better_deco.block.ToiletBlock;
+import net.tearpelato.better_deco.blockentity.renderer.camera.OfficeChairCamera;
 import net.tearpelato.better_deco.client.ClientBootstrap;
+import net.tearpelato.better_deco.client.model.ModModels;
+import net.tearpelato.better_deco.client.model.impl.ClientModelAccess;
 import net.tearpelato.better_deco.compat.everycomp.CommonEveryCompatModule;
 import net.tearpelato.better_deco.entity.custom.SeatEntity;
 import net.tearpelato.better_deco.registries.ModKeybinds;
 import net.tearpelato.better_deco.registries.ModSounds;
+import net.tearpelato.deco_lib.core.registries.helper.ScreenRegister;
 import org.apache.commons.lang3.function.TriFunction;
 
 @EventBusSubscriber(modid = Constants.MOD_ID, value = Dist.CLIENT)
@@ -38,9 +40,18 @@ public class BetterDecoClient {
     @SubscribeEvent
     private static void onClientSetupEvent(FMLClientSetupEvent event) {
         event.enqueueWork(ClientBootstrap::init);
+        ClientModelAccess.init(id-> Minecraft.getInstance().getModelManager()
+                .getModel(ModelResourceLocation.standalone(id)));
     }
 
 
+    @SubscribeEvent
+    public static void registerModels(ModelEvent.RegisterAdditional event) {
+        for (DyeColor color : DyeColor.values()){
+            event.register(ModelResourceLocation.standalone(ModModels.officeChairTop(color)));
+        }
+
+    }
 
     /**@author MrCrayfish */
     @SubscribeEvent
@@ -90,5 +101,7 @@ public class BetterDecoClient {
                 }
             }
         }
+
+        OfficeChairCamera.tick(mc);
     }
 }

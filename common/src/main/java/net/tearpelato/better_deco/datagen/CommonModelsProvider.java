@@ -1510,14 +1510,16 @@ public class CommonModelsProvider {
         textures.put(TextureSlot.PARTICLE, ResourceLocation.withDefaultNamespace("block/"+color.getName()+"_wool"));
         textures.put(TextureSlot.TEXTURE, Constants.id("block/"+color.getName()+"_office_chair"));
 
-        ModelTemplate template = getModel(Constants.id("block/office_chair"));
-        ResourceLocation officeChair = template.create(block, textures, modelConsumer);
+
+        ResourceLocation officeChairBase = new ModelTemplate(Optional.of(Constants.id("block/office_chair_base")),Optional.of("_base"), TextureSlot.PARTICLE,TextureSlot.TEXTURE).create(block,textures,modelConsumer);
+        ResourceLocation officeChairTop = new ModelTemplate(Optional.of(Constants.id("block/office_chair_top")),Optional.of("_top"), TextureSlot.PARTICLE,TextureSlot.TEXTURE).create(block,textures,modelConsumer);
+        ResourceLocation officeChair = new ModelTemplate(Optional.of(Constants.id("block/office_chair")), Optional.empty(), TextureSlot.PARTICLE, TextureSlot.TEXTURE).create(block, textures, modelConsumer);
 
         PropertyDispatch dispatch = PropertyDispatch.property(BlockStateProperties.HORIZONTAL_FACING)
-                .select(Direction.NORTH, Variant.variant().with(VariantProperties.MODEL, officeChair).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
-                .select(Direction.SOUTH, Variant.variant().with(VariantProperties.MODEL, officeChair).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R0))
-                .select(Direction.EAST, Variant.variant().with(VariantProperties.MODEL, officeChair).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
-                .select(Direction.WEST, Variant.variant().with(VariantProperties.MODEL, officeChair).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90));
+                .select(Direction.NORTH, Variant.variant().with(VariantProperties.MODEL, officeChairBase).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
+                .select(Direction.SOUTH, Variant.variant().with(VariantProperties.MODEL, officeChairBase).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R0))
+                .select(Direction.EAST, Variant.variant().with(VariantProperties.MODEL, officeChairBase).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
+                .select(Direction.WEST, Variant.variant().with(VariantProperties.MODEL, officeChairBase).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90));
 
         blockStateConsumer.accept(MultiVariantGenerator.multiVariant(block).with(dispatch));
         registerItemModel(block, officeChair);

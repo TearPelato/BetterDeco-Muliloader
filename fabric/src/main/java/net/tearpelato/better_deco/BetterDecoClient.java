@@ -5,6 +5,8 @@ import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.model.loading.v1.FabricBakedModelManager;
+import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.Minecraft;
@@ -20,7 +22,11 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
+import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.Level;
+import net.tearpelato.better_deco.blockentity.renderer.camera.OfficeChairCamera;
+import net.tearpelato.better_deco.client.model.ModModels;
+import net.tearpelato.better_deco.client.model.impl.ClientModelAccess;
 import net.tearpelato.deco_lib.core.registries.helper.ScreenRegister;
 import net.tearpelato.better_deco.block.ToiletBlock;
 import net.tearpelato.better_deco.client.ClientBootstrap;
@@ -46,13 +52,20 @@ public class BetterDecoClient implements ClientModInitializer {
             }
         });
 
+        ModelLoadingPlugin.register(ctx -> {
+            for (DyeColor color : DyeColor.values()) {
+                ctx.addModels(ModModels.officeChairTop(color));
+            }
+        });
+
+
         ModPackets.init(payload -> ClientPlayNetworking.send(payload));
         FabricNetworkHandler.registerClient();
 
         KeyBindingHelper.registerKeyBinding(ModKeybinds.KEY_MAPPING_G);
         ClientTickEvents.END_CLIENT_TICK.register(BetterDecoClient::onClientTick);
         ClientLifecycleEvents.CLIENT_STARTED.register(client-> registerCutout());
-
+        ClientModelAccess.init(id -> Minecraft.getInstance().getModelManager().getModel(id));
 
     }
 
@@ -71,6 +84,7 @@ public class BetterDecoClient implements ClientModInitializer {
                 }
             }
         }
+        OfficeChairCamera.tick(mc);
     }
 
     public static void registerCutout() {
