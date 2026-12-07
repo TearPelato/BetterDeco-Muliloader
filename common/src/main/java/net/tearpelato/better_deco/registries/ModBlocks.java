@@ -214,6 +214,46 @@ public class ModBlocks {
     public static final ObjectRegistries<DeskCabinetBlock> WARPED_DESK_CABINET = register("warped_desk_cabinet",
             ()-> new DeskCabinetBlock(BlockBehaviour.Properties.of(), WoodType.WARPED));
 
+
+    public static final ObjectRegistries<OfficeChairBlock> WHITE_OFFICE_CHAIR = register("white_office_chair",
+            ()-> new OfficeChairBlock(DyeColor.WHITE, BlockBehaviour.Properties.of().strength(2.0F).noOcclusion()));
+    public static final ObjectRegistries<OfficeChairBlock> LIGHT_GRAY_OFFICE_CHAIR = register("light_gray_office_chair",
+            ()-> new OfficeChairBlock(DyeColor.LIGHT_GRAY, BlockBehaviour.Properties.of().strength(2.0F).noOcclusion()));
+    public static final ObjectRegistries<OfficeChairBlock> GRAY_OFFICE_CHAIR = register("gray_office_chair",
+            ()-> new OfficeChairBlock(DyeColor.GRAY, BlockBehaviour.Properties.of().strength(2.0F).noOcclusion()));
+    public static final ObjectRegistries<OfficeChairBlock> BLACK_OFFICE_CHAIR = register("black_office_chair",
+            ()-> new OfficeChairBlock(DyeColor.BLACK, BlockBehaviour.Properties.of().strength(2.0F).noOcclusion()));
+    public static final ObjectRegistries<OfficeChairBlock> BROWN_OFFICE_CHAIR = register("brown_office_chair",
+            ()-> new OfficeChairBlock(DyeColor.BROWN, BlockBehaviour.Properties.of().strength(2.0F).noOcclusion()));
+    public static final ObjectRegistries<OfficeChairBlock> RED_OFFICE_CHAIR = register("red_office_chair",
+            ()-> new OfficeChairBlock(DyeColor.RED, BlockBehaviour.Properties.of().strength(2.0F).noOcclusion()));
+    public static final ObjectRegistries<OfficeChairBlock> ORANGE_OFFICE_CHAIR = register("orange_office_chair",
+            ()-> new OfficeChairBlock(DyeColor.ORANGE, BlockBehaviour.Properties.of().strength(2.0F).noOcclusion()));
+    public static final ObjectRegistries<OfficeChairBlock> YELLOW_OFFICE_CHAIR = register("yellow_office_chair",
+            ()-> new OfficeChairBlock(DyeColor.YELLOW, BlockBehaviour.Properties.of().strength(2.0F).noOcclusion()));
+    public static final ObjectRegistries<OfficeChairBlock> LIME_OFFICE_CHAIR = register("lime_office_chair",
+            ()-> new OfficeChairBlock(DyeColor.LIME, BlockBehaviour.Properties.of().strength(2.0F).noOcclusion()));
+    public static final ObjectRegistries<OfficeChairBlock> GREEN_OFFICE_CHAIR = register("green_office_chair",
+            ()-> new OfficeChairBlock(DyeColor.GREEN, BlockBehaviour.Properties.of().strength(2.0F).noOcclusion()));
+    public static final ObjectRegistries<OfficeChairBlock> CYAN_OFFICE_CHAIR = register("cyan_office_chair",
+            ()-> new OfficeChairBlock(DyeColor.CYAN, BlockBehaviour.Properties.of().strength(2.0F).noOcclusion()));
+    public static final ObjectRegistries<OfficeChairBlock> LIGHT_BLUE_OFFICE_CHAIR = register("light_blue_office_chair",
+            ()-> new OfficeChairBlock(DyeColor.LIGHT_BLUE, BlockBehaviour.Properties.of().strength(2.0F).noOcclusion()));
+    public static final ObjectRegistries<OfficeChairBlock> BLUE_OFFICE_CHAIR = register("blue_office_chair",
+            ()-> new OfficeChairBlock(DyeColor.BLUE, BlockBehaviour.Properties.of().strength(2.0F).noOcclusion()));
+    public static final ObjectRegistries<OfficeChairBlock> PURPLE_OFFICE_CHAIR = register("purple_office_chair",
+            ()-> new OfficeChairBlock(DyeColor.PURPLE, BlockBehaviour.Properties.of().strength(2.0F).noOcclusion()));
+    public static final ObjectRegistries<OfficeChairBlock> MAGENTA_OFFICE_CHAIR = register("magenta_office_chair",
+            ()-> new OfficeChairBlock(DyeColor.MAGENTA, BlockBehaviour.Properties.of().strength(2.0F).noOcclusion()));
+    public static final ObjectRegistries<OfficeChairBlock> PINK_OFFICE_CHAIR = register("pink_office_chair",
+            ()-> new OfficeChairBlock(DyeColor.PINK, BlockBehaviour.Properties.of().strength(2.0F).noOcclusion()));
+
+
+
+
+
+
+
     //Path
     public static final ObjectRegistries<PathBlock> STONE_PATH = register("stone_path",
             ()-> new PathBlock(StoneType.STONE,BlockBehaviour.Properties.of().strength(3.1f)));

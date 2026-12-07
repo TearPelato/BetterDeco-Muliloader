@@ -1,0 +1,27 @@
+{
+  "type": "better_deco:workbench",
+  "materials": [
+    {
+      "count": 4,
+      "item": {
+        "item": "minecraft:light_gray_wool"
+      }
+    },
+    {
+      "count": 2,
+      "item": {
+        "item": "minecraft:leather"
+      }
+    },
+    {
+      "count": 2,
+      "item": {
+        "item": "minecraft:iron_ingot"
+      }
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "better_deco:light_gray_office_chair"
+  }
+}

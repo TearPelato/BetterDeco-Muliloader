@@ -30,5 +30,6 @@ public class NeoForgeNetworkHandler {
                 SelectRecipePayload.STREAM_CODEC,
                 (payload,context)-> context.enqueueWork(
                         () -> ServerPayloadHandler.handleSelectRecipe(payload, (ServerPlayer) context.player())));
+
     }
 }

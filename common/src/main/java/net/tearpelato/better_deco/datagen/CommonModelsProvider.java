@@ -17,7 +17,6 @@ import net.minecraft.world.level.block.state.properties.DoorHingeSide;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.tearpelato.better_deco.Constants;
 import net.tearpelato.better_deco.block.*;
-import net.tearpelato.better_deco.block.*;
 import net.tearpelato.better_deco.block.type.MetalType;
 import net.tearpelato.better_deco.block.type.StoneType;
 import net.tearpelato.better_deco.registries.ModBlocks;
@@ -489,6 +488,23 @@ public class CommonModelsProvider {
         glassTecque(ModBlocks.BAMBOO_GLASS_TECQUE.get());
         glassTecque(ModBlocks.CRIMSON_GLASS_TECQUE.get());
         glassTecque(ModBlocks.WARPED_GLASS_TECQUE.get());
+
+        officeChair(ModBlocks.WHITE_OFFICE_CHAIR.get());
+        officeChair(ModBlocks.LIGHT_GRAY_OFFICE_CHAIR.get());
+        officeChair(ModBlocks.GRAY_OFFICE_CHAIR.get());
+        officeChair(ModBlocks.BLACK_OFFICE_CHAIR.get());
+        officeChair(ModBlocks.BROWN_OFFICE_CHAIR.get());
+        officeChair(ModBlocks.RED_OFFICE_CHAIR.get());
+        officeChair(ModBlocks.ORANGE_OFFICE_CHAIR.get());
+        officeChair(ModBlocks.YELLOW_OFFICE_CHAIR.get());
+        officeChair(ModBlocks.LIME_OFFICE_CHAIR.get());
+        officeChair(ModBlocks.GREEN_OFFICE_CHAIR.get());
+        officeChair(ModBlocks.CYAN_OFFICE_CHAIR.get());
+        officeChair(ModBlocks.LIGHT_BLUE_OFFICE_CHAIR.get());
+        officeChair(ModBlocks.BLUE_OFFICE_CHAIR.get());
+        officeChair(ModBlocks.PURPLE_OFFICE_CHAIR.get());
+        officeChair(ModBlocks.MAGENTA_OFFICE_CHAIR.get());
+        officeChair(ModBlocks.PINK_OFFICE_CHAIR.get());
 
     }
 
@@ -1486,6 +1502,25 @@ public class CommonModelsProvider {
 
         blockStateConsumer.accept(MultiVariantGenerator.multiVariant(block).with(dispatch));
         registerItemModel(block, model);
+    }
+
+    private void officeChair(OfficeChairBlock block) {
+        DyeColor color = block.getColor();
+        TextureMapping textures = new TextureMapping();
+        textures.put(TextureSlot.PARTICLE, ResourceLocation.withDefaultNamespace("block/"+color.getName()+"_wool"));
+        textures.put(TextureSlot.TEXTURE, Constants.id("block/"+color.getName()+"_office_chair"));
+
+        ModelTemplate template = getModel(Constants.id("block/office_chair"));
+        ResourceLocation officeChair = template.create(block, textures, modelConsumer);
+
+        PropertyDispatch dispatch = PropertyDispatch.property(BlockStateProperties.HORIZONTAL_FACING)
+                .select(Direction.NORTH, Variant.variant().with(VariantProperties.MODEL, officeChair).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
+                .select(Direction.SOUTH, Variant.variant().with(VariantProperties.MODEL, officeChair).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R0))
+                .select(Direction.EAST, Variant.variant().with(VariantProperties.MODEL, officeChair).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
+                .select(Direction.WEST, Variant.variant().with(VariantProperties.MODEL, officeChair).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90));
+
+        blockStateConsumer.accept(MultiVariantGenerator.multiVariant(block).with(dispatch));
+        registerItemModel(block, officeChair);
     }
 
 

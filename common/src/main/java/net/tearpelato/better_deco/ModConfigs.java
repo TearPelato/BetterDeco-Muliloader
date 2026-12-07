@@ -34,7 +34,6 @@ public class ModConfigs {
          capacityToilet = BUILDER.comment("toilet_capacity").defineInt("toilet_capacity",1,1,3);
          BUILDER.end();
 
-
         BUILDER.end();
     }
 

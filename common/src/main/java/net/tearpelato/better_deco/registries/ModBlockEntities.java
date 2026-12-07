@@ -2,10 +2,9 @@ package net.tearpelato.better_deco.registries;
 
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.entity.BlockEntityType;
-import net.tearpelato.better_deco.blockentity.*;
-import net.tearpelato.craftcorelib.api.registry.ObjectRegistries;
 import net.tearpelato.better_deco.Constants;
 import net.tearpelato.better_deco.blockentity.*;
+import net.tearpelato.craftcorelib.api.registry.ObjectRegistries;
 
 
 public class ModBlockEntities {
@@ -401,6 +400,26 @@ public class ModBlockEntities {
                     ModBlocks.TOASTER_DARK.get()
 
 
+            });
+
+    public static final ObjectRegistries<BlockEntityType<OfficeChairBlockEntity>> OFFICE_CHAIR = ObjectRegistries.registerBlockEntity(Constants.id("office_chair"),
+            OfficeChairBlockEntity::new, ()-> new Block[]{
+                    ModBlocks.WHITE_OFFICE_CHAIR.get(),
+                    ModBlocks.LIGHT_GRAY_OFFICE_CHAIR.get(),
+                    ModBlocks.GRAY_OFFICE_CHAIR.get(),
+                    ModBlocks.BLACK_OFFICE_CHAIR.get(),
+                    ModBlocks.RED_OFFICE_CHAIR.get(),
+                    ModBlocks.ORANGE_OFFICE_CHAIR.get(),
+                    ModBlocks.YELLOW_OFFICE_CHAIR.get(),
+                    ModBlocks.LIME_OFFICE_CHAIR.get(),
+                    ModBlocks.GREEN_OFFICE_CHAIR.get(),
+                    ModBlocks.CYAN_OFFICE_CHAIR.get(),
+                    ModBlocks.LIGHT_BLUE_OFFICE_CHAIR.get(),
+                    ModBlocks.BLUE_OFFICE_CHAIR.get(),
+                    ModBlocks.PURPLE_OFFICE_CHAIR.get(),
+                    ModBlocks.MAGENTA_OFFICE_CHAIR.get(),
+                    ModBlocks.PINK_OFFICE_CHAIR.get(),
+                    ModBlocks.BROWN_OFFICE_CHAIR.get()
             });
 
     public static void init(){}

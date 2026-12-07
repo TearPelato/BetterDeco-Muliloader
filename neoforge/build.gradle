@@ -77,6 +77,7 @@ dependencies {
     implementation "curse.maven:glitchcore-955399:5660740"
     implementation "curse.maven:refurbished-furniture-897116:7473565"
 
+
     implementation("net.liukrast:compat_manager-1.21.1:${compat_manager_version}")
     jarJar("net.liukrast:compat_manager-1.21.1:${compat_manager_version}")
 

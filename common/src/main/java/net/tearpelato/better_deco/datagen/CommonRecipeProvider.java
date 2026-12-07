@@ -487,6 +487,23 @@ public class CommonRecipeProvider extends RecipeProvider {
         this.glassTecque(Blocks.CRIMSON_PLANKS, ModBlocks.CRIMSON_GLASS_TECQUE.get(), recipeOutput);
         this.glassTecque(Blocks.WARPED_PLANKS, ModBlocks.WARPED_GLASS_TECQUE.get(), recipeOutput);
 
+        this.officeChair(Blocks.WHITE_WOOL, ModBlocks.WHITE_OFFICE_CHAIR.get(), recipeOutput);
+        this.officeChair(Blocks.LIGHT_GRAY_WOOL, ModBlocks.LIGHT_GRAY_OFFICE_CHAIR.get(), recipeOutput);
+        this.officeChair(Blocks.GRAY_WOOL, ModBlocks.GRAY_OFFICE_CHAIR.get(), recipeOutput);
+        this.officeChair(Blocks.BLACK_WOOL, ModBlocks.BLACK_OFFICE_CHAIR.get(), recipeOutput);
+        this.officeChair(Blocks.BROWN_WOOL, ModBlocks.BROWN_OFFICE_CHAIR.get(), recipeOutput);
+        this.officeChair(Blocks.RED_WOOL, ModBlocks.RED_OFFICE_CHAIR.get(), recipeOutput);
+        this.officeChair(Blocks.YELLOW_WOOL, ModBlocks.YELLOW_OFFICE_CHAIR.get(), recipeOutput);
+        this.officeChair(Blocks.ORANGE_WOOL, ModBlocks.ORANGE_OFFICE_CHAIR.get(), recipeOutput);
+        this.officeChair(Blocks.LIME_WOOL, ModBlocks.LIME_OFFICE_CHAIR.get(), recipeOutput);
+        this.officeChair(Blocks.GREEN_WOOL, ModBlocks.GREEN_OFFICE_CHAIR.get(), recipeOutput);
+        this.officeChair(Blocks.CYAN_WOOL, ModBlocks.CYAN_OFFICE_CHAIR.get(), recipeOutput);
+        this.officeChair(Blocks.LIGHT_BLUE_WOOL, ModBlocks.LIGHT_BLUE_OFFICE_CHAIR.get(), recipeOutput);
+        this.officeChair(Blocks.BLUE_WOOL, ModBlocks.BLUE_OFFICE_CHAIR.get(), recipeOutput);
+        this.officeChair(Blocks.PURPLE_WOOL, ModBlocks.PURPLE_OFFICE_CHAIR.get(), recipeOutput);
+        this.officeChair(Blocks.MAGENTA_WOOL, ModBlocks.MAGENTA_OFFICE_CHAIR.get(), recipeOutput);
+        this.officeChair(Blocks.PINK_WOOL, ModBlocks.PINK_OFFICE_CHAIR.get(), recipeOutput);
+
 
         this.cuttingBoardRecipe(Items.BREAD, ModItems.SLICED_BREAD.get(), 2, recipeOutput);
         this.toasterRecipe(ModItems.SLICED_BREAD.get(), ModItems.COOKED_SLICED_BREAD.get(),200,recipeOutput);
@@ -714,6 +731,15 @@ public class CommonRecipeProvider extends RecipeProvider {
                 .save(output);
     }
 
+    public void officeChair(Block wool, Block result, RecipeOutput output) {
+        WorkbenchRecipeBuilder.crafting(result)
+                .requires(wool,4)
+                .requires(Items.LEATHER,2)
+                .requires(Items.IRON_INGOT, 2)
+                .unlockedBy("has_item", has(wool))
+                .save(output);
+
+    }
 
 
     public void cuttingBoardRecipe(ItemLike input, ItemLike result, int count, RecipeOutput output) {

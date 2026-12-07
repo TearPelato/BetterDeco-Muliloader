@@ -1,17 +1,15 @@
 package net.tearpelato.better_deco.client;
 
 import net.tearpelato.better_deco.blockentity.renderer.*;
-import net.tearpelato.better_deco.screen.custom.*;
-import net.tearpelato.deco_lib.core.registries.helper.BlockEntityRendererRegister;
-import net.tearpelato.deco_lib.core.registries.helper.EntityRendererRegister;
-import net.tearpelato.deco_lib.core.registries.helper.ScreenRegister;
-import net.tearpelato.better_deco.blockentity.renderer.*;
 import net.tearpelato.better_deco.creative_tabs.BundledTabSelector;
 import net.tearpelato.better_deco.entity.client.SeatRender;
 import net.tearpelato.better_deco.registries.ModBlockEntities;
 import net.tearpelato.better_deco.registries.ModEntities;
 import net.tearpelato.better_deco.registries.ModMenuTypes;
 import net.tearpelato.better_deco.screen.custom.*;
+import net.tearpelato.deco_lib.core.registries.helper.BlockEntityRendererRegister;
+import net.tearpelato.deco_lib.core.registries.helper.EntityRendererRegister;
+import net.tearpelato.deco_lib.core.registries.helper.ScreenRegister;
 
 /**
  * @author  MrCrayfish

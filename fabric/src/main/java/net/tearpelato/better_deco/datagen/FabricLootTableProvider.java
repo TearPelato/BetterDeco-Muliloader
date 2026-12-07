@@ -465,5 +465,22 @@ public class FabricLootTableProvider extends FabricBlockLootTableProvider {
         dropSelf(ModBlocks.GRAY_LAMP.get());
         dropSelf(ModBlocks.CYAN_LAMP.get());
 
+        dropSelf(ModBlocks.WHITE_OFFICE_CHAIR.get());
+        dropSelf(ModBlocks.LIGHT_GRAY_OFFICE_CHAIR.get());
+        dropSelf(ModBlocks.GRAY_OFFICE_CHAIR.get());
+        dropSelf(ModBlocks.BLACK_OFFICE_CHAIR.get());
+        dropSelf(ModBlocks.BROWN_OFFICE_CHAIR.get());
+        dropSelf(ModBlocks.RED_OFFICE_CHAIR.get());
+        dropSelf(ModBlocks.ORANGE_OFFICE_CHAIR.get());
+        dropSelf(ModBlocks.YELLOW_OFFICE_CHAIR.get());
+        dropSelf(ModBlocks.LIME_OFFICE_CHAIR.get());
+        dropSelf(ModBlocks.GREEN_OFFICE_CHAIR.get());
+        dropSelf(ModBlocks.CYAN_OFFICE_CHAIR.get());
+        dropSelf(ModBlocks.LIGHT_BLUE_OFFICE_CHAIR.get());
+        dropSelf(ModBlocks.BLUE_OFFICE_CHAIR.get());
+        dropSelf(ModBlocks.PURPLE_OFFICE_CHAIR.get());
+        dropSelf(ModBlocks.MAGENTA_OFFICE_CHAIR.get());
+        dropSelf(ModBlocks.PINK_OFFICE_CHAIR.get());
+
     }
 }
