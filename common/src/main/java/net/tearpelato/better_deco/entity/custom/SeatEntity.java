@@ -15,6 +15,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
+import net.tearpelato.better_deco.ModConfigs;
 import net.tearpelato.better_deco.block.OfficeChairBlock;
 import net.tearpelato.better_deco.blockentity.OfficeChairBlockEntity;
 import net.tearpelato.better_deco.registries.ModEntities;
@@ -57,7 +58,7 @@ public class SeatEntity extends Entity
         if(!level().isClientSide && getFirstPassenger() instanceof ServerPlayer player)  {
             float strafe = player.xxa;
             if(strafe!= 0 && level().getBlockEntity(blockPosition()) instanceof OfficeChairBlockEntity chair) {
-                chair.rotate(strafe*4.0f);
+                chair.rotate((float)(strafe * ModConfigs.rotationSpeedOfficeChair.get()));
             }
         }
     }

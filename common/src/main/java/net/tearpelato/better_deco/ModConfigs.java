@@ -11,7 +11,7 @@ public class ModConfigs {
     public static ConfigValue<Integer> capacityBasin;
     public static ConfigValue<Integer> capacityBath;
     public static ConfigValue<Integer> capacityToilet;
-    public static ConfigValue<Integer> rotationSpeedOfficeChair;
+    public static ConfigValue<Double> rotationSpeedOfficeChair;
 
     public static final ConfigBuilder BUILDER = new ConfigBuilder(Constants.MOD_ID, ConfigType.SERVER);
 
@@ -40,7 +40,7 @@ public class ModConfigs {
         BUILDER.start("misc");
 
         BUILDER.start("office_chair");
-        rotationSpeedOfficeChair = BUILDER.defineInt("rotation_speed",1,1,5);
+        rotationSpeedOfficeChair = BUILDER.defineDouble("rotation_speed",4.0,1.0,10.0);
         BUILDER.end();
 
         BUILDER.end();

@@ -472,13 +472,21 @@
   "item.better_deco.cooked_sliced_bread": "Toasted Bread",
 
 
-  "better_deco.configuration.sink_category": "Sink Settings",
+  "better_deco.configuration.fluid": "Fluid Settings",
+  "better_deco.configuration.misc": "Miscellaneous Settings",
 
-  "better_deco.configuration.sink_allow_all_liquids": "Allow All Types of Fluids",
-  "better_deco.configuration.sink_allow_all_liquids.tooltip": "If enabled, the sink can hold any fluid. If disabled, it only accepts water.",
+  "better_deco.configuration.sink": "Sink Settings",
+  "better_deco.configuration.basin": "Basin Settings",
+  "better_deco.configuration.bath": "Bath Settings",
+  "better_deco.configuration.toilet": "Bath Settings",
+  "better_deco.configuration.office_chair": "Office Chair Settings",
 
-  "better_deco.configuration.sink_capacity_buckets": "Capacity of Sink (in Buckets)",
-  "better_deco.configuration.sink_capacity_buckets.tooltip": "Sets the maximum number of buckets the sink can hold. Needs A game restart(Maximum n° Buckets is 10)",
+  "better_deco.configuration.allow_all_liquids": "Allow All Types of Fluids",
+  "better_deco.configuration.sink_capacity": "Capacity of Sink (in Buckets)",
+  "better_deco.configuration.basin_capacity": "Capacity of Basin (in Buckets)",
+  "better_deco.configuration.bath_capacity": "Capacity of Bath (in Buckets)",
+  "better_deco.configuration.toilet_capacity": "Capacity of Toilet (in Buckets)",
+  "better_deco.configuration.rotation_speed": "Rotation Speed",
 
 
   "text.better_deco.recipe.search": "Search...",

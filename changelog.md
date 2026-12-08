@@ -5,6 +5,7 @@
 
 # Changes
 - Refactored Config registries
+- Changed release declaration of secrets
 
 # Fixes
 - Fixed creative tab order for some blocks

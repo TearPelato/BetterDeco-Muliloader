@@ -18,17 +18,38 @@ public class OfficeChairBlockEntity extends BlockEntity {
     private float oldRenderRotation;
     private boolean synced;
 
+    private float localDelta;
+    private int predictTicks;
+
     public OfficeChairBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.OFFICE_CHAIR.get(), pos, state);
     }
 
+    public void setLocalInput(float delta) {
+        localDelta = delta;
+        predictTicks = 3;
+    }
+
     public void clientTick() {
         oldRenderRotation = renderRotation;
+
+        if (predictTicks > 0) {
+            predictTicks--;
+            renderRotation = Mth.wrapDegrees(renderRotation + localDelta);
+            localDelta = 0f;
+
+            float diff = Mth.wrapDegrees(rotation - renderRotation);
+            if (Math.abs(diff) > 45f) {
+                renderRotation = Mth.wrapDegrees(renderRotation + diff * 0.25f);
+            }
+            return;
+        }
+
         float diff = Mth.wrapDegrees(rotation - renderRotation);
         if (Math.abs(diff) < 0.05f) {
             renderRotation = rotation;
         } else {
-            renderRotation = Mth.wrapDegrees(renderRotation + diff * 0.5f);
+            renderRotation = Mth.wrapDegrees(renderRotation + diff * 0.35f);
         }
     }
 

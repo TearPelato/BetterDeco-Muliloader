@@ -104,4 +104,9 @@ public class BetterDecoClient {
 
         OfficeChairCamera.tick(mc);
     }
+
+    @SubscribeEvent
+    public static void onFrame(RenderFrameEvent.Pre event) {
+        OfficeChairCamera.frame(Minecraft.getInstance());
+    }
 }
