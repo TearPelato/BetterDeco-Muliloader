@@ -13,10 +13,10 @@ import net.mehvahdjukaar.moonlight.api.util.Utils;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.RegistryAccess;
 import net.minecraft.network.chat.Component;
+import net.minecraft.tags.BlockTags;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.Recipe;
 import net.tearpelato.better_deco.Constants;
-import net.tearpelato.better_deco.block.*;
 import net.tearpelato.better_deco.block.*;
 import net.tearpelato.better_deco.creative_tabs.BundledTabs;
 import net.tearpelato.better_deco.recipe.CountedIngredient;
@@ -70,6 +70,7 @@ public class CommonEveryCompatModule extends SimpleModule {
                 .defaultRecipe()
                 .addTexture(modRes("block/oak_kitchen_counter"), PaletteStrategies.PLANKS_STANDARD)
                 .noTab()
+                .addTag(BlockTags.MINEABLE_WITH_AXE)
                 .build();
 
         kitchenDrawer = SimpleEntrySet.builder(WoodType.class, "kitchen_drawer",
@@ -81,6 +82,7 @@ public class CommonEveryCompatModule extends SimpleModule {
                 .addNonAnimatedTextureM(modRes("block/oak_kitchen_drawer"), modRes("block/oak_kitchen_drawer_m"))
                 .addTile(ModBlockEntities.CUSTOM_KITCHEN_DRAWER_BE::get)
                 .noTab()
+                .addTag(BlockTags.MINEABLE_WITH_AXE)
                 .build();
 
         kitchenOven = SimpleEntrySet.builder(WoodType.class, "oven",
@@ -92,6 +94,7 @@ public class CommonEveryCompatModule extends SimpleModule {
                 .addNonAnimatedTextureM(modRes("block/oak_kitchen_oven"),modRes("block/oak_kitchen_oven_m"))
                 .addTile(getModTile("oven"))
                 .noTab()
+                .addTag(BlockTags.MINEABLE_WITH_AXE)
                 .build();
 
         kitchenSink = SimpleEntrySet.builder(WoodType.class, "sink",
@@ -103,6 +106,7 @@ public class CommonEveryCompatModule extends SimpleModule {
                 .addNonAnimatedTextureM(modRes("block/oak_kitchen_sink"), modRes("block/oak_kitchen_sink_m"))
                 .addTile(ModBlockEntities.KITCHEN_SINK::get)
                 .noTab()
+                .addTag(BlockTags.MINEABLE_WITH_AXE)
                 .build();
 
         kitchenCabinet = SimpleEntrySet.builder(WoodType.class, "kitchen_cabinet",
@@ -114,6 +118,7 @@ public class CommonEveryCompatModule extends SimpleModule {
                 .addNonAnimatedTextureM(modRes("block/oak_kitchen_cabinet"), modRes("block/oak_kitchen_cabinet_m"))
                 .addTile(getModTile("cabinet"))
                 .noTab()
+                .addTag(BlockTags.MINEABLE_WITH_AXE)
                 .build();
 
         cuttingBoard = SimpleEntrySet.builder(WoodType.class, "cutting_board",
@@ -125,6 +130,7 @@ public class CommonEveryCompatModule extends SimpleModule {
                 .addTexture(modRes("block/oak_cutting_board"), PaletteStrategies.PLANKS_STANDARD)
                 .addTile(getModTile("cutting_board"))
                 .noTab()
+                .addTag(BlockTags.MINEABLE_WITH_AXE)
                 .build();
 
         jar = SimpleEntrySet.builder(WoodType.class, "jar",
@@ -136,6 +142,7 @@ public class CommonEveryCompatModule extends SimpleModule {
                 .addNonAnimatedTextureM(modRes("block/oak_jar"), modRes("block/oak_jar_m"))
                 .addTile(getModTile("jar"))
                 .noTab()
+                .addTag(BlockTags.MINEABLE_WITH_AXE)
                 .build();
 
 
@@ -148,6 +155,7 @@ public class CommonEveryCompatModule extends SimpleModule {
                 .defaultRecipe()
                 .addTexture(modRes("block/oak_desk"), PaletteStrategies.PLANKS_STANDARD)
                 .noTab()
+                .addTag(BlockTags.MINEABLE_WITH_AXE)
                 .build();
 
         deskCabinet = SimpleEntrySet.builder(WoodType.class, "desk_cabinet",
@@ -159,6 +167,7 @@ public class CommonEveryCompatModule extends SimpleModule {
                 .addNonAnimatedTextureM(modRes("block/oak_desk_drawer"), modRes("block/oak_desk_drawer_m"))
                 .addTile(getModTile("desk_cabinet"))
                 .noTab()
+                .addTag(BlockTags.MINEABLE_WITH_AXE)
                 .build();
 
         bedsideCabinet = SimpleEntrySet.builder(WoodType.class, "bedside",
@@ -170,6 +179,7 @@ public class CommonEveryCompatModule extends SimpleModule {
                 .addNonAnimatedTextureM(modRes("block/oak_bedside_cabinet"), modRes("block/oak_bedside_cabinet_m"))
                 .addTile(ModBlockEntities.BEDSIDE_CABINET::get)
                 .noTab()
+                .addTag(BlockTags.MINEABLE_WITH_AXE)
                 .build();
 
 
@@ -181,6 +191,7 @@ public class CommonEveryCompatModule extends SimpleModule {
                 .defaultRecipe()
                 .addTexture(modRes("block/oak_chair"), PaletteStrategies.PLANKS_STANDARD)
                 .noTab()
+                .addTag(BlockTags.MINEABLE_WITH_AXE)
                 .build();
 
         table = SimpleEntrySet.builder(WoodType.class, "table",
@@ -191,6 +202,7 @@ public class CommonEveryCompatModule extends SimpleModule {
                 .defaultRecipe()
                 .addTexture(modRes("block/oak_table"), PaletteStrategies.PLANKS_STANDARD)
                 .noTab()
+                .addTag(BlockTags.MINEABLE_WITH_AXE)
                 .build();
 
         woodenClock = SimpleEntrySet.builder(WoodType.class, "clock",
@@ -202,6 +214,7 @@ public class CommonEveryCompatModule extends SimpleModule {
                 .addNonAnimatedTextureM(modRes("block/oak_clock"), modRes("block/oak_clock_m"))
                 .addTile(ModBlockEntities.WOODEN_CLOCK::get)
                 .noTab()
+                .addTag(BlockTags.MINEABLE_WITH_AXE)
                 .build();
 
         crate = SimpleEntrySet.builder(WoodType.class, "storage_crate",
@@ -213,6 +226,7 @@ public class CommonEveryCompatModule extends SimpleModule {
                 .addTexture(modRes("block/oak_crate"), PaletteStrategies.PLANKS_STANDARD)
                 .addTile(ModBlockEntities.STORAGE_CRATE::get)
                 .noTab()
+                .addTag(BlockTags.MINEABLE_WITH_AXE)
                 .build();
 
         parkBench = SimpleEntrySet.builder(WoodType.class, "park_bench",
@@ -223,6 +237,7 @@ public class CommonEveryCompatModule extends SimpleModule {
                 .defaultRecipe()
                 .addNonAnimatedTextureM(modRes("block/oak_bench"), modRes("block/oak_bench_m"))
                 .noTab()
+                .addTag(BlockTags.MINEABLE_WITH_AXE)
                 .build();
 
         coffeeTable = SimpleEntrySet.builder(WoodType.class, "coffee_table",
@@ -233,6 +248,7 @@ public class CommonEveryCompatModule extends SimpleModule {
                 .defaultRecipe()
                 .addNonAnimatedTextureM(modRes("block/oak_coffee_table"), modRes("block/oak_coffee_table_m"))
                 .noTab()
+                .addTag(BlockTags.MINEABLE_WITH_AXE)
                 .build();
 
         toilet = SimpleEntrySet.builder(WoodType.class, "toilet",
@@ -244,6 +260,7 @@ public class CommonEveryCompatModule extends SimpleModule {
                 .addTile(ModBlockEntities.TOILET::get)
                 .addNonAnimatedTextureM(modRes("block/oak_toilet"), modRes("block/oak_toilet_m"))
                 .noTab()
+                .addTag(BlockTags.MINEABLE_WITH_AXE)
                 .build();
 
 
@@ -256,6 +273,7 @@ public class CommonEveryCompatModule extends SimpleModule {
                 .addTile(ModBlockEntities.BASIN::get)
                 .addNonAnimatedTextureM(modRes("block/oak_basin"), modRes("block/oak_basin_m"))
                 .noTab()
+                .addTag(BlockTags.MINEABLE_WITH_AXE)
                 .build();
 
         bath = SimpleEntrySet.builder(WoodType.class, "bath",
@@ -267,6 +285,7 @@ public class CommonEveryCompatModule extends SimpleModule {
                 .addTile(ModBlockEntities.BATH::get)
                 .addNonAnimatedTextureM(modRes("block/oak_bath"), modRes("block/oak_bath_m"))
                 .noTab()
+                .addTag(BlockTags.MINEABLE_WITH_AXE)
                 .build();
 
         shelf = SimpleEntrySet.builder(WoodType.class, "shelf",
@@ -278,6 +297,7 @@ public class CommonEveryCompatModule extends SimpleModule {
                 .addTile(ModBlockEntities.SHELF_BE::get)
                 .addTexture(modRes("block/oak_shelf"), PaletteStrategies.PLANKS_STANDARD)
                 .noTab()
+                .addTag(BlockTags.MINEABLE_WITH_AXE)
                 .build();
 
         tecque = SimpleEntrySet.builder(WoodType.class, "glass_tecque",
@@ -289,6 +309,7 @@ public class CommonEveryCompatModule extends SimpleModule {
                 .addTile(ModBlockEntities.GLASS_TECQUE::get)
                 .addNonAnimatedTextureM(modRes("block/oak_glass_tecque"), modRes("block/oak_glass_tecque_m"))
                 .noTab()
+                .addTag(BlockTags.MINEABLE_WITH_AXE)
                 .build();
 
 
