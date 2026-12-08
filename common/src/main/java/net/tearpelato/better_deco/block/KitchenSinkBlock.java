@@ -29,14 +29,14 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.tearpelato.better_deco.ModConfigs;
+import net.tearpelato.better_deco.blockentity.KitchenSinkBlockEntity;
 import net.tearpelato.deco_lib.api.block.furniture.FurnitureHorizontalBlock;
 import net.tearpelato.deco_lib.api.fluid.block_entity.FluidContainerBlockEntity;
 import net.tearpelato.deco_lib.api.fluid.util.FluidInteractionUtil;
 import net.tearpelato.deco_lib.api.shape.VoxelShapeHelper;
-import net.tearpelato.better_deco.ModConfigs;
-import net.tearpelato.better_deco.blockentity.KitchenSinkBlockEntity;
-
 import org.jetbrains.annotations.Nullable;
+
 import java.util.Arrays;
 
 public class KitchenSinkBlock extends FurnitureHorizontalBlock implements SimpleWaterloggedBlock, EntityBlock {
