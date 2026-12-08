@@ -36,7 +36,7 @@ public class ModConfigs {
          BUILDER.end();
         BUILDER.end();
 
-        BUILDER.start("client");
+        BUILDER.start("misc");
 
         BUILDER.start("office_chair");
         rotationSpeedOfficeChair = BUILDER.defineInt("rotation_speed",1,1,5);

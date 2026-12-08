@@ -1259,6 +1259,7 @@ public class CommonModelsProvider {
         ResourceLocation topOnModel = new ModelTemplate(Optional.of(Constants.id("block/lamp_top_on")), Optional.of("_top_on"), TextureSlot.TEXTURE, TextureSlot.PARTICLE).create(block, textures, modelConsumer);
         ResourceLocation wallOffModel = new ModelTemplate(Optional.of(Constants.id("block/lamp_wall_off")), Optional.of("_wall_off"), TextureSlot.TEXTURE, TextureSlot.PARTICLE).create(block, textures, modelConsumer);
         ResourceLocation wallOnModel = new ModelTemplate(Optional.of(Constants.id("block/lamp_wall_on")), Optional.of("_wall_on"), TextureSlot.TEXTURE, TextureSlot.PARTICLE).create(block, textures, modelConsumer);
+        ResourceLocation wallBottomModel = new ModelTemplate(Optional.of(Constants.id("block/lamp_wall_bottom")), Optional.of("_wall_bottom"), TextureSlot.TEXTURE, TextureSlot.PARTICLE).create(block, textures, modelConsumer);
 
         PropertyDispatch dispatch = PropertyDispatch.properties(BlockStateProperties.HORIZONTAL_FACING,LampBlock.POWERED, LampBlock.TYPE)
                         .select(Direction.NORTH, false, LampBlock.Type.SINGLE, Variant.variant().with(VariantProperties.MODEL, singleOffModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R0))
@@ -1300,7 +1301,16 @@ public class CommonModelsProvider {
                         .select(Direction.NORTH, true, LampBlock.Type.WALL, Variant.variant().with(VariantProperties.MODEL, wallOnModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R0))
                         .select(Direction.SOUTH, true, LampBlock.Type.WALL, Variant.variant().with(VariantProperties.MODEL, wallOnModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
                         .select(Direction.EAST, true, LampBlock.Type.WALL, Variant.variant().with(VariantProperties.MODEL, wallOnModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
-                        .select(Direction.WEST, true, LampBlock.Type.WALL, Variant.variant().with(VariantProperties.MODEL, wallOnModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270));
+                        .select(Direction.WEST, true, LampBlock.Type.WALL, Variant.variant().with(VariantProperties.MODEL, wallOnModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
+                        .select(Direction.NORTH, false, LampBlock.Type.WALL_BOTTOM, Variant.variant().with(VariantProperties.MODEL, wallBottomModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R0))
+                        .select(Direction.SOUTH, false, LampBlock.Type.WALL_BOTTOM, Variant.variant().with(VariantProperties.MODEL, wallBottomModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
+                        .select(Direction.EAST, false, LampBlock.Type.WALL_BOTTOM, Variant.variant().with(VariantProperties.MODEL, wallBottomModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
+                        .select(Direction.WEST, false, LampBlock.Type.WALL_BOTTOM, Variant.variant().with(VariantProperties.MODEL, wallBottomModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
+                        .select(Direction.NORTH, true, LampBlock.Type.WALL_BOTTOM, Variant.variant().with(VariantProperties.MODEL, wallBottomModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R0))
+                        .select(Direction.SOUTH, true, LampBlock.Type.WALL_BOTTOM, Variant.variant().with(VariantProperties.MODEL, wallBottomModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
+                        .select(Direction.EAST, true, LampBlock.Type.WALL_BOTTOM, Variant.variant().with(VariantProperties.MODEL, wallBottomModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
+                        .select(Direction.WEST, true, LampBlock.Type.WALL_BOTTOM, Variant.variant().with(VariantProperties.MODEL, wallBottomModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270));
+
 
 
 
