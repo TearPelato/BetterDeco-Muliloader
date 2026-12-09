@@ -27,6 +27,6 @@ public class ShelfScreen extends AbstractContainerScreen<ShelfMenu> {
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics) {
         super.extractRenderState(graphics);
-        this.extractRenderStateWithTooltipAndSubtitles(graphics);
+        
     }
 }

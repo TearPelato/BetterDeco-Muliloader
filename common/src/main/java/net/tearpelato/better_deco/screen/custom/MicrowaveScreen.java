@@ -33,7 +33,7 @@ public class MicrowaveScreen extends AbstractContainerScreen<MicrowaveMenu> {
     @Override
     public void extractContents(GuiGraphicsExtractor graphics) {
         super.extractContents(graphics);
-        this.extractRenderStateWithTooltipAndSubtitles(graphics);
+        
     }
 
     private void renderProgressArrow(GuiGraphicsExtractor graphicsExtractor, int x, int y) {

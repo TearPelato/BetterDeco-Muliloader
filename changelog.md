@@ -1,3 +1,2 @@
 # Changes
-- Updated Dev env
-- Implemented the new release system
+- Port to 26.4

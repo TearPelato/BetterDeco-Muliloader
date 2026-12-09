@@ -8,7 +8,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.tearpelato.better_deco.Constants;
 
-
 public class TecqueScreen extends AbstractContainerScreen<TecqueMenu> {
     private static final Identifier GUI_TEXTURE = Constants.id("textures/gui/tecque/tecque_gui.png");
 
@@ -28,7 +27,6 @@ public class TecqueScreen extends AbstractContainerScreen<TecqueMenu> {
     @Override
     public void extractContents(GuiGraphicsExtractor graphics) {
         super.extractContents(graphics);
-        this.extractRenderStateWithTooltipAndSubtitles(graphics);
     }
 
 }

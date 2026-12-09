@@ -51,7 +51,7 @@ public class OvenScreen extends AbstractContainerScreen<OvenMenu> {
     @Override
     public void extractContents(GuiGraphicsExtractor graphics) {
         super.extractContents(graphics);
-        this.extractRenderStateWithTooltipAndSubtitles(graphics);
+        
     }
 
 

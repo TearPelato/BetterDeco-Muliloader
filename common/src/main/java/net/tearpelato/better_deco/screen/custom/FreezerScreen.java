@@ -41,7 +41,7 @@ public class FreezerScreen extends AbstractContainerScreen<FreezerMenu> {
     @Override
     public void extractContents(GuiGraphicsExtractor graphics) {
         super.extractContents(graphics);
-        this.extractRenderStateWithTooltipAndSubtitles(graphics);
+        
     }
 
 
