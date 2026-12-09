@@ -3,8 +3,8 @@ package net.tearpelato.better_deco.screen.tooltip;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.util.Util;
@@ -50,7 +50,7 @@ public class ClientWorkbenchRecipeIngredientTooltip implements ClientTooltipComp
 
         graphics.nextStratum();
         boolean hasEnough = this.menu.hasMaterials(this.material, this.counted);
-        graphics.blit(RenderPipelines.GUI_TEXTURED, WorkbenchScreen.TEXTURE, start, top, hasEnough ? 246 : 240, 40, 6, 5, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, WorkbenchScreen.TEXTURE, start, top, hasEnough ? 246 : 240, 40, 6, 5, 256, 256);
     }
 
     private ItemStack getStack(CountedIngredient material) {

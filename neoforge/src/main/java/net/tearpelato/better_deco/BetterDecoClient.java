@@ -41,28 +41,6 @@ public class BetterDecoClient {
     }
 
 
-
-    /**@author MrCrayfish */
-    @SubscribeEvent
-    private static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event)
-    {
-        ClientBootstrap.registerEntityRenderers(event::registerEntityRenderer);
-        ClientBootstrap.registerBlockEntityRenderers(event::registerBlockEntityRenderer);
-    }
-
-
-    @SubscribeEvent
-    private static void onRegisterMenuScreens(RegisterMenuScreensEvent event)
-    {
-        ClientBootstrap.registerScreens(new ScreenRegister() {
-            @Override
-            public <T extends AbstractContainerMenu, U extends Screen & MenuAccess<T>> void apply(MenuType<T> type, TriFunction<T, Inventory, Component, U> factory) {
-                event.register(type, factory::apply);
-            }
-        });
-    }
-
-
     @SubscribeEvent
     public static void registerKeybinding(RegisterKeyMappingsEvent event){
         event.register(ModKeybinds.PRESS_G.get());

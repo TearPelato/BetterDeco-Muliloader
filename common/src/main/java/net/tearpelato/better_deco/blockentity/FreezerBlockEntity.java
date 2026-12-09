@@ -1,6 +1,7 @@
 package net.tearpelato.better_deco.blockentity;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -24,11 +25,11 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.tearpelato.deco_lib.api.block_entity.BasicLootBlockEntity;
 import net.tearpelato.better_deco.recipe.FreezerRecipe;
 import net.tearpelato.better_deco.registries.ModBlockEntities;
 import net.tearpelato.better_deco.registries.ModRecipes;
 import net.tearpelato.better_deco.screen.custom.FreezerMenu;
+import net.tearpelato.deco_lib.api.block_entity.BasicLootBlockEntity;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -237,7 +238,7 @@ public class FreezerBlockEntity extends BasicLootBlockEntity implements MenuProv
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return saveWithoutMetadata(registries);
     }
 

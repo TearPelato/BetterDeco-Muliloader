@@ -1,7 +1,7 @@
 package net.tearpelato.better_deco.blockentity;
 
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
@@ -180,7 +180,7 @@ public class ToasterBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
-        return saveWithoutMetadata(registries);  // o salva esplicitamente items + cookTime
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
+        return saveWithoutMetadata(registries);
     }
 }

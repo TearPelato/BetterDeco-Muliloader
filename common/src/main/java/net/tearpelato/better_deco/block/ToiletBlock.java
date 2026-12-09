@@ -4,6 +4,7 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.util.Prediction;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -28,12 +29,12 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.tearpelato.better_deco.blockentity.ToiletBlockEntity;
+import net.tearpelato.better_deco.entity.custom.SeatEntity;
 import net.tearpelato.deco_lib.api.block.furniture.FurnitureHorizontalBlock;
 import net.tearpelato.deco_lib.api.fluid.block_entity.FluidContainerBlockEntity;
 import net.tearpelato.deco_lib.api.fluid.util.FluidInteractionUtil;
 import net.tearpelato.deco_lib.api.shape.VoxelShapeHelper;
-import net.tearpelato.better_deco.blockentity.ToiletBlockEntity;
-import net.tearpelato.better_deco.entity.custom.SeatEntity;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
@@ -128,7 +129,7 @@ public class ToiletBlock extends FurnitureHorizontalBlock implements SimpleWater
     private InteractionResult handleBucket(ToiletBlockEntity sink, Player player, InteractionHand hand, ItemStack stack) {
         if (sink.isEmpty() || sink.getStoredAmount() < FluidContainerBlockEntity.BUCKET_VOLUME) return InteractionResult.FAIL;
         Fluid fluid = sink.getFluid();
-        Item filledBucket = fluid.getBucket();
+        Item filledBucket = BuiltInRegistries.ITEM.get(fluid.getBucket()).get().value();
         if (filledBucket == Items.AIR) return InteractionResult.FAIL;
         sink.removeFluid(FluidContainerBlockEntity.BUCKET_VOLUME);
         if (!player.isCreative()) {

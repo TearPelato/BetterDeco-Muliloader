@@ -2,8 +2,8 @@ package net.tearpelato.better_deco.screen.tooltip;
 
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipComponent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.Holder;
 import net.minecraft.util.Util;
 import net.minecraft.world.item.Item;
@@ -50,7 +50,7 @@ public class ClientWorkbenchRecipeTooltip implements ClientTooltipComponent {
 
             graphics.nextStratum();
             boolean hasEnough = this.menu.hasMaterials(material, counted);
-            graphics.blit(RenderPipelines.GUI_TEXTURED, WorkbenchScreen.TEXTURE, start + i * 18, top, hasEnough ? 246 : 240, 40, 6, 5, 256, 256);
+            graphics.blit(GuiPipeline.TEXTURED, WorkbenchScreen.TEXTURE, start + i * 18, top, hasEnough ? 246 : 240, 40, 6, 5, 256, 256);
         }
     }
 

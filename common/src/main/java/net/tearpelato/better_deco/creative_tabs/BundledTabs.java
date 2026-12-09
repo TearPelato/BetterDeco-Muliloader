@@ -77,7 +77,7 @@ public class BundledTabs {
     }
 
     public void setVisible(boolean visible) {
-        if (this.tab != null) this.tab.visible = visible;
+        if (this.tab != null) this.tab.setVisible(visible);
     }
 
     public void setY(int y) {

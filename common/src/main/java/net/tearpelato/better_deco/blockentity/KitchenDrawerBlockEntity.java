@@ -52,7 +52,7 @@ public class KitchenDrawerBlockEntity extends BasicLootBlockEntity
     @Override
     public void onOpen(Level level, BlockPos pos, BlockState state)
     {
-        this.playDrawerSound(state, SoundEvents.UI_LOOM_SELECT_PATTERN);
+        this.playDrawerSound(state, SoundEvents.UI_LOOM_SELECT_PATTERN.value());
         this.setDrawerState(state, true);
     }
 

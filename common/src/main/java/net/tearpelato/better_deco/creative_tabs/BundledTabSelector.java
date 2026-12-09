@@ -1,25 +1,24 @@
 package net.tearpelato.better_deco.creative_tabs;
 
-import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.CreativeModeInventoryScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.NonNullList;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
-import net.tearpelato.craftcorelib.api.event.screen.ScreenRenderEvent;
-import net.tearpelato.craftcorelib.mixin.ScreenAccessor;
 import net.tearpelato.better_deco.Constants;
 import net.tearpelato.better_deco.mixin.access.CreativeModeInventoryScreenAccessor;
 import net.tearpelato.better_deco.platform.Services;
 import net.tearpelato.better_deco.registries.ModBundledTabs;
 import net.tearpelato.better_deco.registries.ModCreativeTabs;
+import net.tearpelato.craftcorelib.api.event.screen.ScreenRenderEvent;
+import net.tearpelato.craftcorelib.mixin.ScreenAccessor;
 
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
@@ -66,7 +65,7 @@ public class BundledTabSelector {
             }
         });
 
-        ScreenRenderEvent.AFTER_RENDER_BACKGROUND.register(((screen, graphics, x, y, partialTicks) -> {
+        ScreenRenderEvent.AFTER_RENDER_BACKGROUND.register(((screen, graphics) -> {
             if (screen instanceof CreativeModeInventoryScreen creativeScreen) {
                 CreativeModeTab tab = CreativeModeInventoryScreenAccessor.getSelectedTab();
                 if (this.lastTab != tab) {
@@ -77,7 +76,7 @@ public class BundledTabSelector {
             }
         }));
 
-        ScreenRenderEvent.BEFORE_RENDER_BACKGROUND.register((screen, graphics, mouseX, mouseY,partialTicks) -> {
+        ScreenRenderEvent.BEFORE_RENDER_BACKGROUND.register((screen, graphics) -> {
             if (screen instanceof CreativeModeInventoryScreen creativeScreen) {
                 this.renderBackground(creativeScreen, graphics);
             }
@@ -121,7 +120,7 @@ public class BundledTabSelector {
             CreativeModeTab tab = CreativeModeInventoryScreenAccessor.getSelectedTab();
 
             if (this.isValidTab(tab)) {
-                graphics.blit(RenderPipelines.GUI_TEXTURED,SELECTOR_BAR, this.guiLeft - 31, this.guiTop + 2, 5, 0, 27, 121,256,256);
+                graphics.blit(GuiPipeline.TEXTURED,SELECTOR_BAR, this.guiLeft - 31, this.guiTop + 2, 5, 0, 27, 121,256,256);
 
             }
 
@@ -156,7 +155,7 @@ public class BundledTabSelector {
                 this.updateItems(screen);
             });
 
-            tab.visible = false;
+            tab.setVisible(false);
             widgets.callAddRenderableWidget(tab);
         });
 
@@ -214,8 +213,8 @@ public class BundledTabSelector {
 
         boolean isValidTab = this.isValidTab(CreativeModeInventoryScreenAccessor.getSelectedTab());
 
-        this.scrollUpButton.visible = isValidTab && this.scroll > 0;
-        this.scrollDownButton.visible = isValidTab && this.scroll < this.getMaxScroll();
+        this.scrollUpButton.setVisible(isValidTab && this.scroll > 0);
+        this.scrollDownButton.setVisible(isValidTab && this.scroll < this.getMaxScroll());
     }
 
     private void onSwitchCreativeTab(CreativeModeTab tab, CreativeModeInventoryScreen screen) {
@@ -223,8 +222,8 @@ public class BundledTabSelector {
             this.updateWidgets();
             this.updateItems(screen);
         } else {
-            this.scrollUpButton.visible = false;
-            this.scrollDownButton.visible = false;
+            this.scrollUpButton.setVisible(false);
+            this.scrollDownButton.setVisible(false);
             this.bundles.forEach(bundle -> bundle.setVisible(false));
         }
     }
@@ -248,7 +247,7 @@ public class BundledTabSelector {
         }
 
         @Override
-        protected void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+        protected void extractContents(GuiGraphicsExtractor graphics) {
             graphics.pose().pushMatrix();
             graphics.pose().translate(0.0F, 0.0F);
             this.renderSelected(graphics);
@@ -260,7 +259,7 @@ public class BundledTabSelector {
 
         private void renderSelected(GuiGraphicsExtractor graphics) {
             if (this.bundle.isSelected()) {
-                graphics.blit(RenderPipelines.GUI_TEXTURED,SELECTOR_BAR, this.getX() - 8, this.getY() - 1, 38, 24, 30, 19,256,256);
+                graphics.blit(GuiPipeline.TEXTURED,SELECTOR_BAR, this.getX() - 8, this.getY() - 1, 38, 24, 30, 19,256,256);
             }
         }
 
@@ -268,9 +267,7 @@ public class BundledTabSelector {
             if (this.isHovered() && !this.bundle.isSelected()) {
                 graphics.pose().pushMatrix();
                 graphics.pose().translate(0.0F, 0.0F);
-                RenderSystem.disableScissorForRenderTypeDraws();
-                graphics.blit(RenderPipelines.GUI_TEXTURED,SELECTOR_BAR, this.getX(), this.getY(), 33,44, 16, 16,256,256);
-                RenderSystem.disableScissorForRenderTypeDraws();
+                graphics.blit(GuiPipeline.TEXTURED,SELECTOR_BAR, this.getX(), this.getY(), 33,44, 16, 16,256,256);
                 graphics.pose().popMatrix();
             }
         }
@@ -287,11 +284,11 @@ public class BundledTabSelector {
         }
 
         @Override
-        protected void extractContents(GuiGraphicsExtractor guiGraphicsExtractor, int i, int i1, float v) {
+        protected void extractContents(GuiGraphicsExtractor guiGraphicsExtractor) {
             int textureY = this.isHovered ? 12:0;
             guiGraphicsExtractor.pose().pushMatrix();
             guiGraphicsExtractor.pose().translate(0.0F, 0.0F);
-            guiGraphicsExtractor.blit(RenderPipelines.GUI_TEXTURED,SELECTOR_BAR, this.getX(), this.getY(), this.uOffset, textureY, 18, 11,256,256);
+            guiGraphicsExtractor.blit(GuiPipeline.TEXTURED,SELECTOR_BAR, this.getX(), this.getY(), this.uOffset, textureY, 18, 11,256,256);
             guiGraphicsExtractor.pose().popMatrix();
         }
     }

@@ -108,7 +108,7 @@ public class ShelfBlock extends FurnitureHorizontalBlock implements EntityBlock 
 
         boolean inserted = shelf.insertItem(player, stack);
         if (inserted) {
-            level.playSound(null, pos, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 1.0f, 1.0f);
+            level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 1.0f, 1.0f);
             level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
             return InteractionResult.SUCCESS;
         }
@@ -140,7 +140,7 @@ public class ShelfBlock extends FurnitureHorizontalBlock implements EntityBlock 
 
         ItemStack extracted = shelf.extractItem(player);
         if (!extracted.isEmpty()) {
-            level.playSound(null, pos, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 1.0f, 1.0f);
+            level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 1.0f, 1.0f);
             level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
             return InteractionResult.SUCCESS;
         }

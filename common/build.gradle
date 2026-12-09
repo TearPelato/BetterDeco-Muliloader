@@ -17,9 +17,9 @@ dependencies {
     compileOnly group: 'org.spongepowered', name: 'mixin', version: '0.8.5'
     compileOnly group: 'io.github.llamalad7', name: 'mixinextras-common', version: '0.3.5'
     annotationProcessor group: 'io.github.llamalad7', name: 'mixinextras-common', version: '0.3.5'
-    compileOnly("net.tearpelato:deco_lib-common-26.3:${deco_lib_version}")
-    jarJar("net.tearpelato:deco_lib-common-26.3:${deco_lib_version}")
-    compileOnly("net.tearpelato:craftcorelib-common-26.3:${craftcorelib_version}")
+    compileOnly("net.tearpelato:deco_lib-common-26.4:${deco_lib_version}")
+    jarJar("net.tearpelato:deco_lib-common-26.4:${deco_lib_version}")
+    compileOnly("net.tearpelato:craftcorelib-common-26.4:${craftcorelib_version}")
     //Dev Experimental version impl of CraftCoreLIB
     //compileOnly fileTree(dir: rootProject.file("libs"), include: "craftcorelib-common-*.jar")
 

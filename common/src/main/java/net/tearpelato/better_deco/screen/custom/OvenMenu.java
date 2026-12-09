@@ -2,7 +2,6 @@ package net.tearpelato.better_deco.screen.custom;
 
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.*;
@@ -35,16 +34,16 @@ public class OvenMenu extends AbstractContainerMenu {
         addPlayerHotbar(inv);
 
         // Input
-        this.addSlot(new Slot(blockEntity.itemHandler, 0, 60, 8));
-        this.addSlot(new Slot(blockEntity.itemHandler, 1, 78, 8));
-        this.addSlot(new Slot(blockEntity.itemHandler, 2, 96, 8));
+        this.addSlot(new Slot(blockEntity.itemHandler, 0, 60, 8,Slot.Section.INPUT));
+        this.addSlot(new Slot(blockEntity.itemHandler, 1, 78, 8,Slot.Section.INPUT));
+        this.addSlot(new Slot(blockEntity.itemHandler, 2, 96, 8,Slot.Section.INPUT));
 
         // Output
-        this.addSlot(new Slot(blockEntity.itemHandler, 3, 60, 44));
-        this.addSlot(new Slot(blockEntity.itemHandler, 4, 78, 44));
-        this.addSlot(new Slot(blockEntity.itemHandler, 5, 96, 44));
+        this.addSlot(new Slot(blockEntity.itemHandler, 3, 60, 44,Slot.Section.RESULT));
+        this.addSlot(new Slot(blockEntity.itemHandler, 4, 78, 44,Slot.Section.RESULT));
+        this.addSlot(new Slot(blockEntity.itemHandler, 5, 96, 44,Slot.Section.RESULT));
 
-        this.addSlot(new OvenFuelSlot(this, this.blockEntity.itemHandler, 6, 42,26));
+        this.addSlot(new OvenFuelSlot(this, this.blockEntity.itemHandler, 6, 42,26,Slot.Section.FUEL));
 
         addDataSlots(data);
     }
@@ -69,7 +68,7 @@ public class OvenMenu extends AbstractContainerMenu {
             litDuration = 200;
         }
 
-        return Mth.clamp((float)this.data.get(3) / (float)litDuration, 0.0F, 1.0F);
+        return Math.clamp((float)this.data.get(3) / (float)litDuration, 0.0F, 1.0F);
     }
 
 
@@ -127,16 +126,17 @@ public class OvenMenu extends AbstractContainerMenu {
     private void addPlayerInventory(Inventory playerInventory) {
         for (int i = 0; i < 3; ++i) {
             for (int l = 0; l < 9; ++l) {
-                this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 8 + l * 18, 102 + i * 18));
+                this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 8 + l * 18, 102 + i * 18,Slot.Section.INVENTORY));
             }
         }
     }
 
     private void addPlayerHotbar(Inventory playerInventory) {
         for (int i = 0; i < 9; ++i) {
-            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 160));
+            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 160,Slot.Section.HOTBAR));
         }
     }
+
     public boolean isFuelItem(ItemStack stack) {
         return stack.has(DataComponents.COOKING_FUEL);
     }

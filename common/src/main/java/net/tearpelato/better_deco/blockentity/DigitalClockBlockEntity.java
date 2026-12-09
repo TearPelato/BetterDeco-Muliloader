@@ -2,7 +2,7 @@ package net.tearpelato.better_deco.blockentity;
 
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.HolderLookup;
+import net.minecraft.core.HolderGetter;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.item.DyeColor;
@@ -10,8 +10,8 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import net.tearpelato.deco_lib.api.util.BlockEntityUtil;
 import net.tearpelato.better_deco.registries.ModBlockEntities;
+import net.tearpelato.deco_lib.api.util.BlockEntityUtil;
 import org.jetbrains.annotations.Nullable;
 
 public class DigitalClockBlockEntity extends BlockEntity {
@@ -37,7 +37,7 @@ public class DigitalClockBlockEntity extends BlockEntity {
     }
 
     @Override
-    public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
+    public CompoundTag getUpdateTag(HolderGetter.Provider registries) {
         return saveWithFullMetadata(registries);
     }
 

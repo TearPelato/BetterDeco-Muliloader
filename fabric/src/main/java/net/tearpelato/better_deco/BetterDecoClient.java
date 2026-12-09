@@ -4,21 +4,11 @@ import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.MenuScreens;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.inventory.MenuAccess;
 import net.minecraft.client.player.LocalPlayer;
-import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.level.Level;
-import net.tearpelato.deco_lib.core.registries.helper.ScreenRegister;
 import net.tearpelato.better_deco.block.ToiletBlock;
 import net.tearpelato.better_deco.client.ClientBootstrap;
 import net.tearpelato.better_deco.entity.custom.SeatEntity;
@@ -26,21 +16,13 @@ import net.tearpelato.better_deco.network.FabricNetworkHandler;
 import net.tearpelato.better_deco.network.ModPackets;
 import net.tearpelato.better_deco.registries.ModKeybinds;
 import net.tearpelato.better_deco.registries.ModSounds;
-import org.apache.commons.lang3.function.TriFunction;
+import net.tearpelato.craftcorelib.api.registry.ClientObjectRegistries;
 
 public class BetterDecoClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
         ClientBootstrap.init();
-        ClientBootstrap.registerEntityRenderers(EntityRendererRegistry::register);
-        ClientBootstrap.registerBlockEntityRenderers(BlockEntityRenderers::register);
-        ClientBootstrap.registerScreens(new ScreenRegister() {
-            @Override
-            public <T extends AbstractContainerMenu, U extends Screen & MenuAccess<T>> void apply(MenuType<T> type, TriFunction<T, Inventory, Component, U> factory) {
-                MenuScreens.register(type, factory::apply);
-            }
-        });
 
         ModPackets.init(payload -> ClientPlayNetworking.send(payload));
         FabricNetworkHandler.registerClient();

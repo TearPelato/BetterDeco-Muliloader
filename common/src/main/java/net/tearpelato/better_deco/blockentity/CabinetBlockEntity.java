@@ -44,7 +44,7 @@ public class CabinetBlockEntity extends BasicLootBlockEntity
     @Override
     public void onOpen(Level level, BlockPos pos, BlockState state)
     {
-        this.playDoorSound(state, SoundEvents.UI_TOAST_IN);
+        this.playDoorSound(state, SoundEvents.UI_TOAST_IN.value());
         this.setDoorState(state, true);
     }
 

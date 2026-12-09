@@ -3,7 +3,6 @@ package net.tearpelato.better_deco.screen.custom;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.*;
@@ -33,9 +32,9 @@ public class FreezerMenu extends AbstractContainerMenu {
         this.level = inv.player.level();
         this.data = data;
 
-        this.addSlot(new Slot(blockEntity.itemHandler, 0, 56, 17));//input
-        this.addSlot(new FreezerOutputSlot(blockEntity.itemHandler, 1, 116, 35));//output
-        this.addSlot(new FreezerFuelSlot(blockEntity.itemHandler, 2, 56, 53));//fuel
+        this.addSlot(new Slot(blockEntity.itemHandler, 0, 56, 17, Slot.Section.INPUT));//input
+        this.addSlot(new FreezerOutputSlot(blockEntity.itemHandler, 1, 116, 35, Slot.Section.RESULT));//output
+        this.addSlot(new FreezerFuelSlot(blockEntity.itemHandler, 2, 56, 53, Slot.Section.FUEL));//fuel
 
         addPlayerInventory(inv);
         addPlayerHotbar(inv);
@@ -66,7 +65,7 @@ public class FreezerMenu extends AbstractContainerMenu {
         int litTime = this.data.get(2);
         int litDuration = this.data.get(3);
         if (litDuration == 0) litDuration = 200;
-        return Mth.clamp((float) litTime / (float) litDuration, 0.0F, 1.0F);
+        return Math.clamp((float) litTime / (float) litDuration, 0.0F, 1.0F);
     }
 
 
@@ -128,14 +127,14 @@ public class FreezerMenu extends AbstractContainerMenu {
     private void addPlayerInventory(Inventory playerInventory) {
         for (int row = 0; row < 3; ++row) {
             for (int col = 0; col < 9; ++col) {
-                this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
+                this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18, Slot.Section.INVENTORY));
             }
         }
     }
 
     private void addPlayerHotbar(Inventory playerInventory) {
         for (int i = 0; i < 9; ++i) {
-            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 142));
+            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 142, Slot.Section.HOTBAR));
         }
     }
 

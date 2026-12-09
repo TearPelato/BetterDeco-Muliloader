@@ -4,11 +4,13 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.BlockGetter;
@@ -22,10 +24,11 @@ import net.minecraft.world.level.gameevent.GameEvent;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.tearpelato.better_deco.blockentity.TecqueBlockEntity;
+import net.tearpelato.better_deco.screen.custom.TecqueMenu;
 import net.tearpelato.craftcorelib.CraftCoreLIBConstants;
 import net.tearpelato.deco_lib.api.block.furniture.block_entity.FurnitureHorizontalEntityBlock;
 import net.tearpelato.deco_lib.api.shape.VoxelShapeHelper;
-import net.tearpelato.better_deco.blockentity.TecqueBlockEntity;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -102,7 +105,7 @@ public class TecqueBlock extends FurnitureHorizontalEntityBlock {
 
         boolean inserted = tecque.insertItem(player, stack);
         if (inserted) {
-            level.playSound(null, pos, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 1.0f, 1.0f);
+            level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 1.0f, 1.0f);
             level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
             return InteractionResult.SUCCESS;
         }
@@ -116,7 +119,8 @@ public class TecqueBlock extends FurnitureHorizontalEntityBlock {
             if (!level.isClientSide() && player instanceof ServerPlayer serverPlayer) {
                 BlockEntity blockEntity = level.getBlockEntity(pos);
                 if (blockEntity instanceof TecqueBlockEntity tecqueBlockEntity) {
-                    CraftCoreLIBConstants.openMenuData(serverPlayer, tecqueBlockEntity, pos);
+                    CraftCoreLIBConstants.openMenuData(serverPlayer,new SimpleMenuProvider((id, inv, p) -> new TecqueMenu(id, inv, tecqueBlockEntity), Component.translatable("container.better_deco.tecque")),pos);
+
                 }
             }
             return InteractionResult.SUCCESS;
@@ -133,7 +137,7 @@ public class TecqueBlock extends FurnitureHorizontalEntityBlock {
 
         ItemStack extracted = tecque.extractItem(player);
         if (!extracted.isEmpty()) {
-            level.playSound(null, pos, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 1.0f, 1.0f);
+            level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 1.0f, 1.0f);
             level.gameEvent(player, GameEvent.BLOCK_CHANGE, pos);
             return InteractionResult.SUCCESS;
         }

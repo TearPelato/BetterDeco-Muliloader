@@ -33,10 +33,10 @@ public class ShelfMenu extends AbstractContainerMenu {
         addPlayerInventory(inv);
         addPlayerHotbar(inv);
 
-        this.addSlot(new Slot(this.blockEntity.handler, 0, 71, 17));
-        this.addSlot(new Slot(this.blockEntity.handler, 1, 89, 17));
-        this.addSlot(new Slot(this.blockEntity.handler, 2, 71, 35));
-        this.addSlot(new Slot(this.blockEntity.handler, 3, 89, 35));
+        this.addSlot(new Slot(this.blockEntity.handler, 0, 71, 17,Slot.Section.CONTAINER));
+        this.addSlot(new Slot(this.blockEntity.handler, 1, 89, 17,Slot.Section.CONTAINER));
+        this.addSlot(new Slot(this.blockEntity.handler, 2, 71, 35,Slot.Section.CONTAINER));
+        this.addSlot(new Slot(this.blockEntity.handler, 3, 89, 35,Slot.Section.CONTAINER));
     }
 
 
@@ -47,7 +47,7 @@ public class ShelfMenu extends AbstractContainerMenu {
     private static final int VANILLA_SLOT_COUNT = HOTBAR_SLOT_COUNT + PLAYER_INVENTORY_SLOT_COUNT; // 36
     private static final int VANILLA_FIRST_SLOT_INDEX = 0;
     private static final int TE_INVENTORY_FIRST_SLOT_INDEX = VANILLA_FIRST_SLOT_INDEX + VANILLA_SLOT_COUNT; // 36
-    private static final int TE_INVENTORY_SLOT_COUNT = 4; // <-- FIX: erano davvero 6, ma gli slot aggiunti sono 4
+    private static final int TE_INVENTORY_SLOT_COUNT = 4;
 
     @Override
     public ItemStack quickMoveStack(Player playerIn, int pIndex) {
@@ -92,14 +92,14 @@ public class ShelfMenu extends AbstractContainerMenu {
     private void addPlayerInventory(Inventory playerInventory) {
         for (int i = 0; i < 3; ++i) {
             for (int l = 0; l < 9; ++l) {
-                this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 8 + l * 18, 84 + i * 18));
+                this.addSlot(new Slot(playerInventory, l + i * 9 + 9, 8 + l * 18, 84 + i * 18,Slot.Section.INVENTORY));
             }
         }
     }
 
     private void addPlayerHotbar(Inventory playerInventory) {
         for (int i = 0; i < 9; ++i) {
-            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 142));
+            this.addSlot(new Slot(playerInventory, i, 8 + i * 18, 142,Slot.Section.HOTBAR));
         }
     }
 

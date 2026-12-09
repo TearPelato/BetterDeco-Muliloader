@@ -1,9 +1,12 @@
 package net.tearpelato.better_deco;
 
+import net.fabricmc.api.EnvType;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.tearpelato.better_deco.client.ClientBootstrap;
 import net.tearpelato.craftcorelib.api.registry.ObjectRegistries;
 import net.tearpelato.better_deco.network.FabricNetworkHandler;
 import net.tearpelato.better_deco.network.ModPackets;
@@ -27,6 +30,10 @@ public class BetterDeco implements ModInitializer {
         ModSounds.init();
         ModRecipes.init();
         ModConfigs.init();
+
+        if(FabricLoader.getInstance().getEnvironmentType() == EnvType.CLIENT) {
+            ClientBootstrap.registerClientEntries();
+        }
 
         ObjectRegistries.createAll(Constants.MOD_ID);
         

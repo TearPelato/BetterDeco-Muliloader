@@ -22,12 +22,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.tearpelato.deco_lib.api.block.furniture.FurnitureHorizontalBlock;
-import net.tearpelato.deco_lib.api.shape.VoxelShapeHelper;
 import net.tearpelato.better_deco.blockentity.CuttingBoardBlockEntity;
 import net.tearpelato.better_deco.recipe.CuttingBoardRecipe;
 import net.tearpelato.better_deco.registries.ModRecipes;
 import net.tearpelato.better_deco.util.ModTags;
+import net.tearpelato.deco_lib.api.block.furniture.FurnitureHorizontalBlock;
+import net.tearpelato.deco_lib.api.shape.VoxelShapeHelper;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -149,7 +149,7 @@ public class CuttingBoardBlock extends FurnitureHorizontalBlock implements Entit
             knife.hurtAndBreak(1, player, hand.asEquipmentSlot());
         }
 
-        level.playSound(null, pos, SoundEvents.WOOD_HIT, SoundSource.BLOCKS, 1.0F, 1.0F);
+        level.playSound(null, pos, SoundEvents.ITEM_PICKUP, SoundSource.BLOCKS, 1.0F, 1.0F);
         level.sendBlockUpdated(pos, state, state, Block.UPDATE_ALL);
 
         if (level instanceof ServerLevel serverLevel) {

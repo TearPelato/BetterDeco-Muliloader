@@ -4,6 +4,7 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.util.Prediction;
@@ -162,7 +163,7 @@ public class BathBlock extends FurnitureHorizontalBlock implements SimpleWaterlo
     private InteractionResult handleBucket(BathBlockEntity sink, Player player, InteractionHand hand, ItemStack stack) {
         if (sink.isEmpty() || sink.getStoredAmount() < FluidContainerBlockEntity.BUCKET_VOLUME) return InteractionResult.FAIL;
         Fluid fluid = sink.getFluid();
-        Item filledBucket = fluid.getBucket();
+        Item filledBucket = BuiltInRegistries.ITEM.get(fluid.getBucket()).get().value();
         if (filledBucket == Items.AIR) return InteractionResult.FAIL;
         sink.removeFluid(FluidContainerBlockEntity.BUCKET_VOLUME);
         if (!player.isCreative()) {

@@ -10,8 +10,8 @@ public class OvenFuelSlot extends Slot {
 
     private final OvenMenu menu;
 
-    public OvenFuelSlot(OvenMenu menu,Container container, int slot, int x, int y) {
-        super(container, slot, x, y);
+    public OvenFuelSlot(OvenMenu menu,Container container, int slot, int x, int y, Section section) {
+        super(container, slot, x, y, section);
         this.menu = menu;
     }
 

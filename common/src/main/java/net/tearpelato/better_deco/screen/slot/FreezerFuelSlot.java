@@ -8,8 +8,8 @@ import net.tearpelato.better_deco.blockentity.FreezerBlockEntity;
 public class FreezerFuelSlot extends Slot {
 
 
-    public FreezerFuelSlot(Container container, int slot, int x, int y) {
-        super(container, slot, x, y);
+    public FreezerFuelSlot(Container container, int slot, int x, int y, Section section) {
+        super(container, slot, x, y,section);
     }
 
     @Override

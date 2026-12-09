@@ -1,8 +1,8 @@
 package net.tearpelato.better_deco.screen.custom;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -29,19 +29,19 @@ public class OvenScreen extends AbstractContainerScreen<OvenMenu> {
     }
 
     @Override
-    protected void extractLabels(GuiGraphicsExtractor graphics, int xm, int ym) {
+    protected void extractLabels(GuiGraphicsExtractor graphics) {
         graphics.text(this.font, this.title, this.titleLabelX, this.titleLabelY - 9, -12566464, false);
         graphics.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY + 9, -12566464, false);
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractBackground(graphics, mouseX, mouseY, a);
+    public void extractBackground(GuiGraphicsExtractor graphics) {
+        super.extractBackground(graphics);
 
         int x = (width - imageWidth) / 2;
         int y = (height - GUIimageHeight) / 2;
 
-        graphics.blit(RenderPipelines.GUI_TEXTURED,GUI_TEXTURE, x, y, 0, 0, imageWidth, GUIimageHeight, 256,256);
+        graphics.blit(GuiPipeline.TEXTURED,GUI_TEXTURE, x, y, 0, 0, imageWidth, GUIimageHeight, 256,256);
 
         renderProgressArrows(graphics, x, y);
         renderBurnProgress(graphics, x, y);
@@ -49,9 +49,9 @@ public class OvenScreen extends AbstractContainerScreen<OvenMenu> {
 
 
     @Override
-    public void extractContents(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractContents(graphics, mouseX, mouseY, a);
-        this.extractTooltip(graphics, mouseX, mouseY);
+    public void extractContents(GuiGraphicsExtractor graphics) {
+        super.extractContents(graphics);
+        this.extractRenderStateWithTooltipAndSubtitles(graphics);
     }
 
 
@@ -62,7 +62,7 @@ public class OvenScreen extends AbstractContainerScreen<OvenMenu> {
         if (this.menu.isBurning()) {
             int litSpriteHeight = 14;
             int litProgressHeight = Mth.ceil(this.menu.getBurnProgress() * 13.0F) + 1;
-            graphics.blitSprite(RenderPipelines.GUI_TEXTURED, LIT_PROGRESS_SPRITE, 14, 14, 0, 14 - litProgressHeight, xLeft + 42, yTop + 10 + 14 - litProgressHeight, 14, litProgressHeight);
+            graphics.blitSprite(GuiPipeline.TEXTURED, LIT_PROGRESS_SPRITE, 14, 14, 0, 14 - litProgressHeight, xLeft + 42, yTop + 10 + 14 - litProgressHeight, 14, litProgressHeight);
         }
 
     }
@@ -78,7 +78,7 @@ public class OvenScreen extends AbstractContainerScreen<OvenMenu> {
                 int arrowX = x + 60 + i * 18;
                 int arrowY = y + 36;
 
-                gui.blit(RenderPipelines.GUI_TEXTURED,ARROW_TEXTURE, arrowX, arrowY, 0, 0, 16, progress, 16, 16);
+                gui.blit(GuiPipeline.TEXTURED,ARROW_TEXTURE, arrowX, arrowY, 0, 0, 16, progress, 16, 16);
             }
         }
 

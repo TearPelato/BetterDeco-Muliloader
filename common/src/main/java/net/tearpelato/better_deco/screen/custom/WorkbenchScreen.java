@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.EditBox;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.gui.screens.inventory.tooltip.ClientTextTooltip;
@@ -12,12 +13,11 @@ import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPosition
 import net.minecraft.client.input.CharacterEvent;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.client.resources.sounds.SimpleSoundInstance;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.RecipeHolder;
@@ -170,20 +170,20 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
-        super.extractRenderState(graphics, mouseX, mouseY, a);
+    public void extractRenderState(GuiGraphicsExtractor graphics) {
+        super.extractRenderState(graphics);
 
-        if (hoveredRecipeIndex != -1 && isMouseWithinBounds(mouseX, mouseY, leftPos + GRID_X_OFFSET, topPos + GRID_Y_OFFSET, WINDOW_WIDTH, WINDOW_HEIGHT)) {
-            renderRecipeTooltip(graphics, mouseX, mouseY, hoveredRecipeIndex);
+        if (hoveredRecipeIndex != -1 && isMouseWithinBounds(graphics.mouseX(), graphics.mouseY(), leftPos + GRID_X_OFFSET, topPos + GRID_Y_OFFSET, WINDOW_WIDTH, WINDOW_HEIGHT)) {
+            renderRecipeTooltip(graphics, graphics.mouseX(), graphics.mouseY(), hoveredRecipeIndex);
         }
 
         int tbX = getToggleButtonX();
         int tbY = getToggleButtonY();
-        if (isMouseWithinBounds(mouseX, mouseY, tbX, tbY, TOGGLE_BUTTON_WIDTH, TOGGLE_BUTTON_HEIGHT)) {
+        if (isMouseWithinBounds(graphics.mouseX(), graphics.mouseY(), tbX, tbY, TOGGLE_BUTTON_WIDTH, TOGGLE_BUTTON_HEIGHT)) {
             Component tooltipText = filterCraftable
                     ? Component.translatable("text.better_deco.recipe.show_craftable")
                     : Component.translatable("text.better_deco.recipe.show_all");
-            graphics.setTooltipForNextFrame(this.font, tooltipText, mouseX, mouseY);
+            graphics.setTooltipForNextFrame(this.font, tooltipText, graphics.mouseX(), graphics.mouseY());
         }
     }
 
@@ -225,22 +225,22 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
     }
 
     @Override
-    public void extractBackground(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float a) {
+    public void extractBackground(GuiGraphicsExtractor graphics) {
         int x = (width - imageWidth) / 2;
         int y = (height - imageHeight) / 2;
 
-        graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight, 256, 256);
-        renderRecipes(graphics, mouseX, mouseY);
+        graphics.blit(GuiPipeline.TEXTURED, TEXTURE, x, y, 0, 0, imageWidth, imageHeight, 256, 256);
+        renderRecipes(graphics, graphics.mouseX(), graphics.mouseY());
         renderScrollbar(graphics);
         renderToggleButton(graphics);
-        this.searchBox.extractRenderState(graphics, mouseX, mouseY, a);
+        this.searchBox.extractRenderState(graphics);
     }
 
     private void renderToggleButton(GuiGraphicsExtractor graphics) {
         int tbX = getToggleButtonX();
         int tbY = getToggleButtonY();
         Identifier texture = filterCraftable ? BUTTON_ENABLED : BUTTON_DISABLED;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, texture, tbX, tbY, 0, 0, TOGGLE_BUTTON_WIDTH, TOGGLE_BUTTON_HEIGHT, TOGGLE_BUTTON_WIDTH, TOGGLE_BUTTON_HEIGHT);
+        graphics.blit(GuiPipeline.TEXTURED, texture, tbX, tbY, 0, 0, TOGGLE_BUTTON_WIDTH, TOGGLE_BUTTON_HEIGHT, TOGGLE_BUTTON_WIDTH, TOGGLE_BUTTON_HEIGHT);
     }
 
     private void renderRecipes(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
@@ -268,7 +268,7 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
             ItemStack result = menu.getResultStack(originalIndex);
 
             int textureU = 176 + (!canCraft ? BUTTON_SIZE : 0);
-            graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, x, y, textureU, 0, BUTTON_SIZE, BUTTON_SIZE, 256, 256);
+            graphics.blit(GuiPipeline.TEXTURED, TEXTURE, x, y, textureU, 0, BUTTON_SIZE, BUTTON_SIZE, 256, 256);
             graphics.fakeItem(result, x + 2, y + 2);
 
             if (mouseInGrid && mouseX >= x && mouseX < x + BUTTON_SIZE && mouseY >= y && mouseY < y + BUTTON_SIZE) {
@@ -285,7 +285,7 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
         int trackHeight = SCROLLBAR_AREA - SCROLLBAR_HEIGHT;
         int currentHandlePos = maxScroll > 0 ? (int) ((scroll / (double) maxScroll) * trackHeight) : 0;
         int textureX = maxScroll > 0 ? SCROLLBAR_TEXTURE_ENABLED_X : SCROLLBAR_TEXTURE_DISABLED_X;
-        graphics.blit(RenderPipelines.GUI_TEXTURED, TEXTURE, scrollbarX, scrollbarY + currentHandlePos, textureX, SCROLLBAR_TEXTURE_Y, 12, SCROLLBAR_HEIGHT, 256, 256);
+        graphics.blit(GuiPipeline.TEXTURED, TEXTURE, scrollbarX, scrollbarY + currentHandlePos, textureX, SCROLLBAR_TEXTURE_Y, 12, SCROLLBAR_HEIGHT, 256, 256);
     }
 
     private int getMaxScroll() {
@@ -306,14 +306,14 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
                 filterCraftable = !filterCraftable;
                 this.scroll = 0;
                 applySearchFilter();
-                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.UI_BUTTON_CLICK.value())));
                 return true;
             }
 
             if (hoveredRecipeIndex != -1) {
                 int amountDelta = Minecraft.getInstance().hasShiftDown() ? 16 : 1;
                 sendSelectRecipe(hoveredRecipeIndex, amountDelta);
-                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(SoundEvents.UI_BUTTON_CLICK, 1.0F));
+                Minecraft.getInstance().getSoundManager().play(SimpleSoundInstance.forUI(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.UI_BUTTON_CLICK.value())));
                 return true;
             }
 
@@ -382,7 +382,7 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
             int trackHeight = SCROLLBAR_AREA - SCROLLBAR_HEIGHT;
             // event.y() is absolute mouse Y (dy is only the delta)
             int newHandlePos = (int) event.y() - scrollbarY - scrollbarDragOffset;
-            newHandlePos = Mth.clamp(newHandlePos, 0, trackHeight);
+            newHandlePos = Math.clamp(newHandlePos, 0, trackHeight);
             scroll = (newHandlePos / (double) trackHeight) * getMaxScroll();
             return true;
         }
@@ -415,7 +415,7 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
         }
 
         if (clickedY == -1 && isMouseWithinBounds(mouseX, mouseY, leftPos + GRID_X_OFFSET, topPos + GRID_Y_OFFSET, WINDOW_WIDTH + 15, WINDOW_HEIGHT)) {
-            scroll = Mth.clamp(scroll - deltaY * SCROLL_SPEED, 0, getMaxScroll());
+            scroll = Math.clamp(scroll - deltaY * SCROLL_SPEED, 0, getMaxScroll());
             return true;
         }
         return super.mouseScrolled(mouseX, mouseY, deltaX, deltaY);
