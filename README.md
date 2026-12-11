@@ -10,6 +10,14 @@ Brand new models and texture to a vanilla-friendly styled furniture mod.
 - Dedicated Creative Tab filter system - Thanks to BlackGear
 - Compatible with NeoForge & Fabric, Client and Serverside
 
+  # Updating from 1.x.x to 2.x.x
+  Since the major rework has been made since 2.0.0 update here are the problems you might find while updating:
+  - Missing blocks -> many blocks has been renamed or breaking changes corrupted the block
+  - Since the upcoming 2.1.0 you might find out that the seat entity has been reworked so it may not work correctly on the existing chairs,sofas stools etc...
+
+  # Want to add compatibilities?
+  Starting with 2.0.0 BetterDeco use CraftCoreLIB for core registries,configs end much more, DecoLIB an integrated api for blocks, blockentityies, fluid and much more.
+
 # Updates and Supported Versions
 BetterDeco adopts the following numeration starting from 2.0.0:
 - 2.x.0 -> Major feature update including new features, bugfix, translations and more
