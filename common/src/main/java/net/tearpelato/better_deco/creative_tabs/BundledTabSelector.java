@@ -12,17 +12,18 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
-import net.tearpelato.craftcorelib.api.event.screen.ScreenRenderEvent;
-import net.tearpelato.craftcorelib.mixin.ScreenAccessor;
 import net.tearpelato.better_deco.Constants;
 import net.tearpelato.better_deco.mixin.access.CreativeModeInventoryScreenAccessor;
 import net.tearpelato.better_deco.platform.Services;
 import net.tearpelato.better_deco.registries.ModBundledTabs;
 import net.tearpelato.better_deco.registries.ModCreativeTabs;
+import net.tearpelato.craftcorelib.api.event.screen.ScreenRenderEvent;
+import net.tearpelato.craftcorelib.mixin.ScreenAccessor;
 
 import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.stream.Collectors;
 
 /**
  * BundledTabs from VanillaBackport, used with BlackGear's permission.
@@ -53,32 +54,10 @@ public class BundledTabSelector {
 
         this.bundles = ModBundledTabs.getFilters();
 
-        ScreenRenderEvent.INIT.register(screen -> {
-            if (screen instanceof CreativeModeInventoryScreen creativeScreen) {
-                this.guiLeft = Services.CLIENT.getGuiLeft(creativeScreen);
-                this.guiTop = Services.CLIENT.getGuiTop(creativeScreen);
-                this.bundles.forEach(BundledTabs::deselect);
-                this.injectWidgets(creativeScreen);
-            }
-        });
-
-        ScreenRenderEvent.AFTER_RENDER_BACKGROUND.register((screen, graphics, mouseX, mouseY) -> {
-            if (screen instanceof CreativeModeInventoryScreen creativeScreen) {
-                this.renderBackground(creativeScreen, graphics);
-            }
-        });
-
-
+        ScreenRenderEvent.INIT.register(this::init);
+        ScreenRenderEvent.AFTER_RENDER_BACKGROUND.register(this::renderBackground);
         ScreenRenderEvent.SCROLL.register(this::onScroll);
-
-        ScreenRenderEvent.ON_CLOSE.register(screen -> {
-            if (screen instanceof CreativeModeInventoryScreen) {
-                this.scrollUpButton = null;
-                this.scrollDownButton = null;
-                this.lastTab = null;
-                this.bundles.forEach(bundle -> bundle.setVisible(false));
-            }
-        });
+        ScreenRenderEvent.ON_CLOSE.register(this::onClose);
 
 
 
@@ -104,8 +83,18 @@ public class BundledTabSelector {
         return false;
     }
 
+    public void init(Screen screen) {
+        if (screen instanceof CreativeModeInventoryScreen creativeScreen) {
+            if (this.bundles.isEmpty()) this.bundles = new ArrayList<>(ModBundledTabs.getFilters());
+            this.guiLeft = Services.CLIENT.getGuiLeft(creativeScreen);
+            this.guiTop = Services.CLIENT.getGuiTop(creativeScreen);
+            this.bundles.forEach(BundledTabs::deselect);
+            this.injectWidgets(creativeScreen);
+        }
+    }
 
-    private void renderBackground(Screen screen, GuiGraphics graphics) {
+
+    private void renderBackground(Screen screen, GuiGraphics graphics, int mouseX, int mouseY) {
         if (screen instanceof CreativeModeInventoryScreen creativeScreen) {
             CreativeModeTab tab = CreativeModeInventoryScreenAccessor.getSelectedTab();
 
@@ -123,6 +112,29 @@ public class BundledTabSelector {
                 this.lastTab = tab;
             }
         }
+    }
+
+    public void onClose(Screen screen) {
+        if (screen instanceof CreativeModeInventoryScreen) {
+            this.scrollUpButton = null;
+            this.scrollDownButton = null;
+            this.lastTab = null;
+
+            this.bundles.forEach(bundle -> {
+                bundle.setContentTab(null);
+                bundle.deselect();
+            });
+        }
+    }
+
+    private boolean hasSelectedBundle() {
+        return this.bundles.stream().anyMatch(BundledTabs::isSelected);
+    }
+
+    private List<BundledTabs> getActiveBundles() {
+        return this.bundles.stream()
+                .filter(tab -> !tab.isEmpty())
+                .collect(Collectors.toList());
     }
 
     private void injectWidgets(CreativeModeInventoryScreen screen) {
@@ -159,7 +171,7 @@ public class BundledTabSelector {
     }
 
     private int getMaxScroll() {
-        return Math.max(0, this.bundles.size() - VISIBLE_CATEGORIES);
+        return Math.max(0, this.getActiveBundles().size() - VISIBLE_CATEGORIES);
     }
 
     private void updateItems(CreativeModeInventoryScreen screen) {
@@ -189,8 +201,8 @@ public class BundledTabSelector {
         if (this.scrollUpButton == null || this.scrollDownButton == null) return;
         this.bundles.forEach(bundle -> bundle.setVisible(false));
 
-        for (int i = this.scroll; i < this.scroll + VISIBLE_CATEGORIES && i < this.bundles.size(); i++) {
-            BundledTabs bundle = this.bundles.get(i);
+        for (int i = this.scroll; i < this.scroll + VISIBLE_CATEGORIES && i < this.getActiveBundles().size(); i++) {
+            BundledTabs bundle = this.getActiveBundles().get(i);
             bundle.setY(this.guiTop + 18 * (i - this.scroll) + 18);
             bundle.setVisible(true);
         }
@@ -206,8 +218,8 @@ public class BundledTabSelector {
             this.updateWidgets();
             this.updateItems(screen);
         } else {
-            this.scrollUpButton.visible = false;
-            this.scrollDownButton.visible = false;
+            if (this.scrollUpButton != null) this.scrollUpButton.visible = false;
+            if (this.scrollDownButton != null) this.scrollDownButton.visible = false;
             this.bundles.forEach(bundle -> bundle.setVisible(false));
         }
     }
@@ -216,9 +228,6 @@ public class BundledTabSelector {
         return tab == ModCreativeTabs.BETTER_DECO.get();
     }
 
-    private boolean hasSelectedBundle() {
-        return this.bundles.stream().anyMatch(BundledTabs::isSelected);
-    }
 
     public static class Tab extends Button {
         private final BundledTabs bundle;

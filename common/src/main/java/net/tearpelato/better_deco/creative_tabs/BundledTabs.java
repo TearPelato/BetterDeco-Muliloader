@@ -52,6 +52,10 @@ public class BundledTabs {
         return Collections.unmodifiableList(this.displayItems);
     }
 
+    public boolean isEmpty() {
+        return this.displayItems.isEmpty();
+    }
+
     public void select() {
         this.selected = true;
     }
