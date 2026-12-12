@@ -6,7 +6,6 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
-import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.minecraft.client.Minecraft;
@@ -30,8 +29,6 @@ import net.tearpelato.better_deco.client.ClientBootstrap;
 import net.tearpelato.better_deco.client.model.ModModels;
 import net.tearpelato.better_deco.client.model.impl.ClientModelAccess;
 import net.tearpelato.better_deco.entity.custom.SeatEntity;
-import net.tearpelato.better_deco.network.FabricNetworkHandler;
-import net.tearpelato.better_deco.network.ModPackets;
 import net.tearpelato.better_deco.registries.ModKeybinds;
 import net.tearpelato.better_deco.registries.ModSounds;
 import net.tearpelato.better_deco.util.CutoutRenderLayerBlocks;
@@ -59,8 +56,6 @@ public class BetterDecoClient implements ClientModInitializer {
         });
 
 
-        ModPackets.init(payload -> ClientPlayNetworking.send(payload));
-        FabricNetworkHandler.registerClient();
 
         KeyBindingHelper.registerKeyBinding(ModKeybinds.KEY_MAPPING_G);
         ClientTickEvents.END_CLIENT_TICK.register(BetterDecoClient::onClientTick);

@@ -18,12 +18,12 @@ import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.crafting.RecipeHolder;
 import net.tearpelato.better_deco.Constants;
 import net.tearpelato.better_deco.mixin.GuiGraphicsInvoker;
-import net.tearpelato.better_deco.network.ModPackets;
 import net.tearpelato.better_deco.network.message.SelectRecipePayload;
 import net.tearpelato.better_deco.recipe.CountedIngredient;
 import net.tearpelato.better_deco.recipe.WorkbenchRecipe;
 import net.tearpelato.better_deco.screen.tooltip.ClientWorkbenchRecipeIngredientTooltip;
 import net.tearpelato.better_deco.screen.tooltip.ClientWorkbenchRecipeTooltip;
+import net.tearpelato.craftcorelib.api.network.Network;
 import org.lwjgl.glfw.GLFW;
 
 import java.util.*;
@@ -336,7 +336,7 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
         if (serverIndex < 0) return;
 
         menu.selectRecipe(serverIndex);
-        ModPackets.sendToServer(new SelectRecipePayload(menu.containerId, serverIndex));
+        Network.sendToServer(new SelectRecipePayload(menu.containerId, serverIndex));
     }
 
     private boolean isSelectedRecipe(int visibleIndex) {
@@ -380,7 +380,7 @@ public class WorkbenchScreen extends AbstractContainerScreen<WorkbenchMenu> {
 
         if (selected != -1 && (overSelectedRecipe || overOutputSlot)) {
             menu.selectRecipe(selected);
-            ModPackets.sendToServer(new SelectRecipePayload(menu.containerId, selected));
+            Network.sendToServer(new SelectRecipePayload(menu.containerId, selected));
             return true;
         }
 

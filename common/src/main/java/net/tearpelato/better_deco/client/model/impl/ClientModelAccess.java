@@ -8,7 +8,11 @@ import java.util.function.Function;
 public final class ClientModelAccess {
     private static Function<ResourceLocation, BakedModel> getter;
 
-    public static void init(Function<ResourceLocation, BakedModel> g) { getter = g; }
+    public static void init(Function<ResourceLocation, BakedModel> g) {
+        getter = g;
+    }
 
-    public static BakedModel get(ResourceLocation id) { return getter.apply(id); }
+    public static BakedModel get(ResourceLocation id) {
+        return getter.apply(id);
+    }
 }

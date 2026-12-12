@@ -19,13 +19,13 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.RecipeManager;
 import net.minecraft.world.level.Level;
 import net.tearpelato.better_deco.blockentity.WorkbenchBlockEntity;
-import net.tearpelato.better_deco.network.ModPackets;
 import net.tearpelato.better_deco.network.message.SyncCraftableRecipesPayload;
 import net.tearpelato.better_deco.recipe.CountedIngredient;
 import net.tearpelato.better_deco.recipe.WorkbenchRecipe;
 import net.tearpelato.better_deco.registries.ModMenuTypes;
 import net.tearpelato.better_deco.registries.ModRecipes;
 import net.tearpelato.better_deco.util.ModTags;
+import net.tearpelato.craftcorelib.api.network.Network;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.*;
@@ -189,7 +189,7 @@ public class WorkbenchMenu extends AbstractContainerMenu {
             craftableArray[i] = canCraftRecipes.get(i);
         }
 
-        ModPackets.sendToClient(serverPlayer,
+        Network.sendToPlayer(serverPlayer,
                 new SyncCraftableRecipesPayload(containerId, craftableArray));
     }
 

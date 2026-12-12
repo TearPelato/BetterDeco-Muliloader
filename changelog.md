@@ -6,6 +6,9 @@
 # Changes
 - Refactored Config registries
 - Changed release declaration of secrets
+- Updated dev env
+- Updated to CraftCoreLIB 1.2.0
+- Reworked network registries and handling with the new API
 
 # Fixes
 - Fixed creative tab order for some blocks

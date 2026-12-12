@@ -82,7 +82,7 @@ public class BetterDecoClient {
 
     @SubscribeEvent
     public static void registerKeybinding(RegisterKeyMappingsEvent event){
-        event.register(ModKeybinds.PRESS_G.get());
+        event.register(ModKeybinds.KEY_MAPPING_G);
     }
 
     @SubscribeEvent
@@ -101,7 +101,6 @@ public class BetterDecoClient {
                 }
             }
         }
-
         OfficeChairCamera.tick(mc);
     }
 
