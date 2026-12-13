@@ -30,7 +30,7 @@ public class DataGenerators {
         CommonBlockTagProvider blockTagProvider = generator.addProvider(event.includeServer(), new CommonBlockTagProvider(output, lookupProvider));
         generator.addProvider(event.includeServer(), new NeoForgeBlockStateProvider(output, existingFileHelper));
         generator.addProvider(event.includeServer(), new LootTableProvider(output, Collections.emptySet(),
-                List.of(new LootTableProvider.SubProviderEntry(NeoForgeBlockLootTableProvider::new, LootContextParamSets.BLOCK)), lookupProvider));
+                List.of(new LootTableProvider.SubProviderEntry(NeoForgeBlockLootProvider::new, LootContextParamSets.BLOCK)), lookupProvider));
         generator.addProvider(event.includeServer(), new CommonAdvancementsProvider(output, lookupProvider));
         generator.addProvider(event.includeServer(), new CommonItemTagProvider(output,lookupProvider));
 
