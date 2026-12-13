@@ -41,10 +41,20 @@ public class DeskBlock extends FurnitureHorizontalBlock
 
     protected ImmutableMap<BlockState, VoxelShape> generateShapes(ImmutableList<BlockState> states)
     {
-        final VoxelShape[] DESK_TOP = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(0, 14, 0, 16, 16, 16), Direction.SOUTH));
-        final VoxelShape[] DESK_BACK = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(0, 7, 0, 16, 14, 1), Direction.SOUTH));
-        final VoxelShape[] DESK_LEFT = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(0, 0, 0, 2, 14, 15), Direction.SOUTH));
-        final VoxelShape[] DESK_RIGHT = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(14, 0, 0, 16, 14, 15), Direction.SOUTH));
+        final VoxelShape[] DESK_TOP = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(0, 14, 0, 16, 16, 16), Direction.NORTH));
+        final VoxelShape[] DESK_BACK_SINGLE = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(3, 7, 13, 13, 14, 14), Direction.NORTH));
+        final VoxelShape[] DESK_BACK_MIDDLE = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(0,7,13,16,14,14),Direction.NORTH));
+        final VoxelShape[] DESK_BACK_LEFT = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(0,7,13,13,14,14),Direction.NORTH));
+            final VoxelShape[] DESK_BACK_RIGHT = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(2,7,13,16,14,14),Direction.NORTH));
+        final VoxelShape[] DESK_LEFT = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(13, 10, 3, 14, 14, 13), Direction.NORTH));
+        final VoxelShape[] DESK_RIGHT = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(2,10,3, 3, 14, 13), Direction.NORTH));
+
+        final VoxelShape[] DESK_LEG_LEFT_1 = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(13, 0, 13, 15, 14, 15), Direction.NORTH));
+        final VoxelShape[] DESK_LEG_LEFT_2 = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(13, 0, 1, 15,14, 3), Direction.NORTH));
+
+        final VoxelShape[] DESK_LEG_RIGHT_1 = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(1,0,13,3,14,15),Direction.NORTH));
+        final VoxelShape[] DESK_LEG_RIGHT_2 = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(1,0,1,3,14,3),Direction.NORTH));
+
 
         ImmutableMap.Builder<BlockState, VoxelShape> builder = new ImmutableMap.Builder<>();
         for(BlockState state : states)
@@ -53,18 +63,31 @@ public class DeskBlock extends FurnitureHorizontalBlock
             Type type = state.getValue(TYPE);
             List<VoxelShape> shapes = new ArrayList<>();
             shapes.add(DESK_TOP[direction.get2DDataValue()]);
-            shapes.add(DESK_BACK[direction.get2DDataValue()]);
             switch(type)
             {
                 case SINGLE:
                     shapes.add(DESK_LEFT[direction.get2DDataValue()]);
                     shapes.add(DESK_RIGHT[direction.get2DDataValue()]);
+                    shapes.add(DESK_LEG_LEFT_1[direction.get2DDataValue()]);
+                    shapes.add(DESK_LEG_LEFT_2[direction.get2DDataValue()]);
+                    shapes.add(DESK_LEG_RIGHT_1[direction.get2DDataValue()]);
+                    shapes.add(DESK_LEG_RIGHT_2[direction.get2DDataValue()]);
+                    shapes.add(DESK_BACK_SINGLE[direction.get2DDataValue()]);
                     break;
                 case LEFT:
                     shapes.add(DESK_LEFT[direction.get2DDataValue()]);
+                    shapes.add(DESK_LEG_LEFT_1[direction.get2DDataValue()]);
+                    shapes.add(DESK_LEG_LEFT_2[direction.get2DDataValue()]);
+                    shapes.add(DESK_BACK_LEFT[direction.get2DDataValue()]);
                     break;
                 case RIGHT:
                     shapes.add(DESK_RIGHT[direction.get2DDataValue()]);
+                    shapes.add(DESK_LEG_RIGHT_1[direction.get2DDataValue()]);
+                    shapes.add(DESK_LEG_RIGHT_2[direction.get2DDataValue()]);
+                    shapes.add(DESK_BACK_RIGHT[direction.get2DDataValue()]);
+                    break;
+                case MIDDLE:
+                    shapes.add(DESK_BACK_MIDDLE[direction.get2DDataValue()]);
                     break;
             }
             builder.put(state, VoxelShapeHelper.combineAll(shapes));

@@ -16,11 +16,10 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.tearpelato.better_deco.blockentity.DeskCabinetBlockEntity;
 import net.tearpelato.deco_lib.api.block_entity.BasicLootBlockEntity;
 import net.tearpelato.deco_lib.api.shape.VoxelShapeHelper;
-import net.tearpelato.better_deco.blockentity.DeskCabinetBlockEntity;
 import org.jetbrains.annotations.Nullable;
-
 
 import java.util.ArrayList;
 import java.util.List;
@@ -44,10 +43,11 @@ public class DeskCabinetBlock extends DeskBlock implements EntityBlock {
     protected ImmutableMap<BlockState, VoxelShape> generateShapes(ImmutableList<BlockState> states)
     {
         final VoxelShape[] DESK_TOP = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(0, 14, 0, 16, 16, 16), Direction.SOUTH));
-        final VoxelShape[] DESK_BACK = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(0, 2, 1, 16, 14, 3), Direction.SOUTH));
-        final VoxelShape[] DESK_LEFT = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(0, 0, 0, 2, 14, 15), Direction.SOUTH));
-        final VoxelShape[] DESK_RIGHT = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(14, 0, 0, 16, 14, 15), Direction.SOUTH));
-        final VoxelShape[] DESK_DRAWS = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(2, 2, 3, 14, 14, 15), Direction.SOUTH));
+        final VoxelShape[] DESK_DRAWER = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(3,3,2, 13, 14, 13), Direction.SOUTH));
+        final VoxelShape[] DESK_LEFT_1 = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(13, 0, 13, 15, 14, 15), Direction.SOUTH));
+        final VoxelShape[] DESK_LEFT_2 = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(13, 0, 1, 15, 14, 3), Direction.SOUTH));
+        final VoxelShape[] DESK_RIGHT_1 = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(1,0,13, 3, 14, 15), Direction.SOUTH));
+        final VoxelShape[] DESK_RIGHT_2 = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(1,0,1, 3, 14, 3), Direction.SOUTH));
 
         ImmutableMap.Builder<BlockState, VoxelShape> builder = new ImmutableMap.Builder<>();
         for(BlockState state : states)
@@ -56,19 +56,25 @@ public class DeskCabinetBlock extends DeskBlock implements EntityBlock {
             Type type = state.getValue(TYPE);
             List<VoxelShape> shapes = new ArrayList<>();
             shapes.add(DESK_TOP[direction.get2DDataValue()]);
-            shapes.add(DESK_BACK[direction.get2DDataValue()]);
-            shapes.add(DESK_DRAWS[direction.get2DDataValue()]);
+            shapes.add(DESK_DRAWER[direction.get2DDataValue()]);
+
             switch(type)
             {
                 case SINGLE:
-                    shapes.add(DESK_LEFT[direction.get2DDataValue()]);
-                    shapes.add(DESK_RIGHT[direction.get2DDataValue()]);
+                    shapes.add(DESK_TOP[direction.get2DDataValue()]);
+                    shapes.add(DESK_DRAWER[direction.get2DDataValue()]);
+                    shapes.add(DESK_LEFT_1[direction.get2DDataValue()]);
+                    shapes.add(DESK_LEFT_2[direction.get2DDataValue()]);
+                    shapes.add(DESK_RIGHT_1[direction.get2DDataValue()]);
+                    shapes.add(DESK_RIGHT_2[direction.get2DDataValue()]);
                     break;
                 case LEFT:
-                    shapes.add(DESK_LEFT[direction.get2DDataValue()]);
+                    shapes.add(DESK_RIGHT_1[direction.get2DDataValue()]);
+                    shapes.add(DESK_RIGHT_2[direction.get2DDataValue()]);
                     break;
                 case RIGHT:
-                    shapes.add(DESK_RIGHT[direction.get2DDataValue()]);
+                    shapes.add(DESK_LEFT_1[direction.get2DDataValue()]);
+                    shapes.add(DESK_LEFT_2[direction.get2DDataValue()]);
                     break;
             }
             builder.put(state, VoxelShapeHelper.combineAll(shapes));

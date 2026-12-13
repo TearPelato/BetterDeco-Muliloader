@@ -15,9 +15,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.tearpelato.better_deco.entity.custom.SeatEntity;
 import net.tearpelato.deco_lib.api.block.furniture.FurnitureHorizontalBlock;
 import net.tearpelato.deco_lib.api.shape.VoxelShapeHelper;
-import net.tearpelato.better_deco.entity.custom.SeatEntity;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -39,14 +39,23 @@ public class StoolBlock extends FurnitureHorizontalBlock {
 
     @Override
     protected ImmutableMap<BlockState, VoxelShape> generateShapes(ImmutableList<BlockState> states) {
-        final VoxelShape[] SHAPE = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(2, 0, 2, 14, 12, 14), Direction.NORTH));
+        final VoxelShape[] SEAT = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(2,10,2,14,12,14), Direction.NORTH));
+        final VoxelShape[] LEFT_LEG_1 = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(11,0,11,13,10,13), Direction.NORTH));
+        final VoxelShape[] LEFT_LEG_2 = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(11,0,3,13,10,5), Direction.NORTH));
+        final VoxelShape[] RIGHT_LEG_1 = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(3,0,11,5,10,13), Direction.NORTH));
+        final VoxelShape[] RIGHT_LEG_2 = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(3,0,3,5,10,5), Direction.NORTH));
+
 
         ImmutableMap.Builder<BlockState, VoxelShape> builder = new ImmutableMap.Builder<>();
         for(BlockState state : states)
         {
             Direction direction = state.getValue(DIRECTION);
             List<VoxelShape> shapes = new ArrayList<>();
-            shapes.add(SHAPE[direction.get2DDataValue()]);
+            shapes.add(SEAT[direction.get2DDataValue()]);
+            shapes.add(LEFT_LEG_1[direction.get2DDataValue()]);
+            shapes.add(LEFT_LEG_2[direction.get2DDataValue()]);
+            shapes.add(RIGHT_LEG_1[direction.get2DDataValue()]);
+            shapes.add(RIGHT_LEG_2[direction.get2DDataValue()]);
             builder.put(state, VoxelShapeHelper.combineAll(shapes));
         }
         return builder.build();
