@@ -124,13 +124,11 @@ public class TableBlock extends FurnitureHorizontalBlock
 
         int count = (n ? 1 : 0) + (e ? 1 : 0) + (s ? 1 : 0) + (w ? 1 : 0);
 
-        if (count == 0)
-        {
-            return state.setValue(TYPE, Type.DEFAULT);
+        if (count == 0) {
+            return state.setValue(TYPE, Type.DEFAULT).setValue(DIRECTION, Direction.SOUTH);
         }
-        if (count == 4)
-        {
-            return state.setValue(TYPE, Type.CENTER);
+        if (count == 4) {
+            return state.setValue(TYPE, Type.CENTER).setValue(DIRECTION, Direction.SOUTH);
         }
 
         for (Direction facing : Direction.Plane.HORIZONTAL)
@@ -147,7 +145,7 @@ public class TableBlock extends FurnitureHorizontalBlock
             }
         }
 
-        return state.setValue(TYPE, Type.DEFAULT);
+        return state.setValue(TYPE, Type.DEFAULT).setValue(DIRECTION, Direction.SOUTH);
     }
 
     private static boolean pick(Direction direction, boolean north, boolean east, boolean south, boolean west)

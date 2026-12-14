@@ -5,11 +5,11 @@
       "y": 270
     },
     "facing=east,type=corner_left": {
-      "model": "better_deco:block/birch_table_corner_left",
+      "model": "better_deco:block/birch_table_corner_left_alt",
       "y": 270
     },
     "facing=east,type=corner_right": {
-      "model": "better_deco:block/birch_table_corner_right",
+      "model": "better_deco:block/birch_table_corner_right_alt",
       "y": 270
     },
     "facing=east,type=default": {
@@ -17,23 +17,23 @@
       "y": 270
     },
     "facing=east,type=left": {
-      "model": "better_deco:block/birch_table_left",
+      "model": "better_deco:block/birch_table_left_alt",
       "y": 270
     },
     "facing=east,type=middle": {
-      "model": "better_deco:block/birch_table_middle",
+      "model": "better_deco:block/birch_table_middle_alt",
       "y": 270
     },
     "facing=east,type=middle_bottom": {
-      "model": "better_deco:block/birch_table_middle_bottom",
+      "model": "better_deco:block/birch_table_middle_bottom_alt",
       "y": 270
     },
     "facing=east,type=middle_top": {
-      "model": "better_deco:block/birch_table_middle_top",
+      "model": "better_deco:block/birch_table_middle_top_alt",
       "y": 270
     },
     "facing=east,type=right": {
-      "model": "better_deco:block/birch_table_right",
+      "model": "better_deco:block/birch_table_right_alt",
       "y": 270
     },
     "facing=north,type=center": {
@@ -113,11 +113,11 @@
       "y": 90
     },
     "facing=west,type=corner_left": {
-      "model": "better_deco:block/birch_table_corner_left",
+      "model": "better_deco:block/birch_table_corner_left_alt",
       "y": 90
     },
     "facing=west,type=corner_right": {
-      "model": "better_deco:block/birch_table_corner_right",
+      "model": "better_deco:block/birch_table_corner_right_alt",
       "y": 90
     },
     "facing=west,type=default": {
@@ -125,23 +125,23 @@
       "y": 90
     },
     "facing=west,type=left": {
-      "model": "better_deco:block/birch_table_left",
+      "model": "better_deco:block/birch_table_left_alt",
       "y": 90
     },
     "facing=west,type=middle": {
-      "model": "better_deco:block/birch_table_middle",
+      "model": "better_deco:block/birch_table_middle_alt",
       "y": 90
     },
     "facing=west,type=middle_bottom": {
-      "model": "better_deco:block/birch_table_middle_bottom",
+      "model": "better_deco:block/birch_table_middle_bottom_alt",
       "y": 90
     },
     "facing=west,type=middle_top": {
-      "model": "better_deco:block/birch_table_middle_top",
+      "model": "better_deco:block/birch_table_middle_top_alt",
       "y": 90
     },
     "facing=west,type=right": {
-      "model": "better_deco:block/birch_table_right",
+      "model": "better_deco:block/birch_table_right_alt",
       "y": 90
     }
   }

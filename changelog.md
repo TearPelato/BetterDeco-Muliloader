@@ -9,7 +9,9 @@
 - Updated dev env
 - Updated to CraftCoreLIB 1.2.0
 - Reworked network registries and handling with the new API
+- Changed mod Licence
 
 # Fixes
 - Fixed creative tab order for some blocks
 - Fixed EveryCompat blocks missing some tags
+- Fixed Kitchen Counter rotation on inventories

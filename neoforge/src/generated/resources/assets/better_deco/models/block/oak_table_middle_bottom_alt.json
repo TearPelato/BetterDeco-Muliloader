@@ -1,0 +1,7 @@
+{
+  "parent": "better_deco:block/table_middle_bottom_alt",
+  "textures": {
+    "particle": "minecraft:block/oak_planks",
+    "texture": "better_deco:block/oak_table"
+  }
+}

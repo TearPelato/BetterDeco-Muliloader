@@ -46,69 +46,69 @@ public class CommonModelsProvider {
 
     public void run() {
 
-        woodenKitchenCounter(ModBlocks.OAK_KITCHEN_COUNTER.get());
-        woodenKitchenCounter(ModBlocks.SPRUCE_KITCHEN_COUNTER.get());
-        woodenKitchenCounter(ModBlocks.BIRCH_KITCHEN_COUNTER.get());
-        woodenKitchenCounter(ModBlocks.JUNGLE_KITCHEN_COUNTER.get());
-        woodenKitchenCounter(ModBlocks.ACACIA_KITCHEN_COUNTER.get());
-        woodenKitchenCounter(ModBlocks.DARK_OAK_KITCHEN_COUNTER.get());
-        woodenKitchenCounter(ModBlocks.MANGROVE_KITCHEN_COUNTER.get());
-        woodenKitchenCounter(ModBlocks.CHERRY_KITCHEN_COUNTER.get());
-        woodenKitchenCounter(ModBlocks.BAMBOO_KITCHEN_COUNTER.get());
-        woodenKitchenCounter(ModBlocks.CRIMSON_KITCHEN_COUNTER.get());
-        woodenKitchenCounter(ModBlocks.WARPED_KITCHEN_COUNTER.get());
+        this.woodenKitchenCounter(ModBlocks.OAK_KITCHEN_COUNTER.get());
+        this.woodenKitchenCounter(ModBlocks.SPRUCE_KITCHEN_COUNTER.get());
+        this.woodenKitchenCounter(ModBlocks.BIRCH_KITCHEN_COUNTER.get());
+        this.woodenKitchenCounter(ModBlocks.JUNGLE_KITCHEN_COUNTER.get());
+        this.woodenKitchenCounter(ModBlocks.ACACIA_KITCHEN_COUNTER.get());
+        this.woodenKitchenCounter(ModBlocks.DARK_OAK_KITCHEN_COUNTER.get());
+        this.woodenKitchenCounter(ModBlocks.MANGROVE_KITCHEN_COUNTER.get());
+        this.woodenKitchenCounter(ModBlocks.CHERRY_KITCHEN_COUNTER.get());
+        this.woodenKitchenCounter(ModBlocks.BAMBOO_KITCHEN_COUNTER.get());
+        this.woodenKitchenCounter(ModBlocks.CRIMSON_KITCHEN_COUNTER.get());
+        this.woodenKitchenCounter(ModBlocks.WARPED_KITCHEN_COUNTER.get());
 
 
         //Kitchen Drawers
-        woodenKitchenDrawer(ModBlocks.OAK_KITCHEN_DRAWER.get());
-        woodenKitchenDrawer(ModBlocks.SPRUCE_KITCHEN_DRAWER.get());
-        woodenKitchenDrawer(ModBlocks.BIRCH_KITCHEN_DRAWER.get());
-        woodenKitchenDrawer(ModBlocks.JUNGLE_KITCHEN_DRAWER.get());
-        woodenKitchenDrawer(ModBlocks.ACACIA_KITCHEN_DRAWER.get());
-        woodenKitchenDrawer(ModBlocks.DARK_OAK_KITCHEN_DRAWER.get());
-        woodenKitchenDrawer(ModBlocks.MANGROVE_KITCHEN_DRAWER.get());
-        woodenKitchenDrawer(ModBlocks.CHERRY_KITCHEN_DRAWER.get());
-        woodenKitchenDrawer(ModBlocks.BAMBOO_KITCHEN_DRAWER.get());
-        woodenKitchenDrawer(ModBlocks.CRIMSON_KITCHEN_DRAWER.get());
-        woodenKitchenDrawer(ModBlocks.WARPED_KITCHEN_DRAWER.get());
+        this.woodenKitchenDrawer(ModBlocks.OAK_KITCHEN_DRAWER.get());
+        this.woodenKitchenDrawer(ModBlocks.SPRUCE_KITCHEN_DRAWER.get());
+        this.woodenKitchenDrawer(ModBlocks.BIRCH_KITCHEN_DRAWER.get());
+        this.woodenKitchenDrawer(ModBlocks.JUNGLE_KITCHEN_DRAWER.get());
+        this.woodenKitchenDrawer(ModBlocks.ACACIA_KITCHEN_DRAWER.get());
+        this.woodenKitchenDrawer(ModBlocks.DARK_OAK_KITCHEN_DRAWER.get());
+        this.woodenKitchenDrawer(ModBlocks.MANGROVE_KITCHEN_DRAWER.get());
+        this.woodenKitchenDrawer(ModBlocks.CHERRY_KITCHEN_DRAWER.get());
+        this.woodenKitchenDrawer(ModBlocks.BAMBOO_KITCHEN_DRAWER.get());
+        this.woodenKitchenDrawer(ModBlocks.CRIMSON_KITCHEN_DRAWER.get());
+        this.woodenKitchenDrawer(ModBlocks.WARPED_KITCHEN_DRAWER.get());
 
 
         //Sinks
-        woodenKitchenSink(ModBlocks.OAK_SINK.get());
-        woodenKitchenSink(ModBlocks.SPRUCE_SINK.get());
-        woodenKitchenSink(ModBlocks.BIRCH_SINK.get());
-        woodenKitchenSink(ModBlocks.JUNGLE_SINK.get());
-        woodenKitchenSink(ModBlocks.ACACIA_SINK.get());
-        woodenKitchenSink(ModBlocks.DARK_OAK_SINK.get());
-        woodenKitchenSink(ModBlocks.MANGROVE_SINK.get());
-        woodenKitchenSink(ModBlocks.CHERRY_SINK.get());
-        woodenKitchenSink(ModBlocks.BAMBOO_SINK.get());
-        woodenKitchenSink(ModBlocks.CRIMSON_SINK.get());
-        woodenKitchenSink(ModBlocks.WARPED_SINK.get());
+        this.woodenKitchenSink(ModBlocks.OAK_SINK.get());
+        this.woodenKitchenSink(ModBlocks.SPRUCE_SINK.get());
+        this.woodenKitchenSink(ModBlocks.BIRCH_SINK.get());
+        this.woodenKitchenSink(ModBlocks.JUNGLE_SINK.get());
+        this.woodenKitchenSink(ModBlocks.ACACIA_SINK.get());
+        this.woodenKitchenSink(ModBlocks.DARK_OAK_SINK.get());
+        this.woodenKitchenSink(ModBlocks.MANGROVE_SINK.get());
+        this.woodenKitchenSink(ModBlocks.CHERRY_SINK.get());
+        this.woodenKitchenSink(ModBlocks.BAMBOO_SINK.get());
+        this.woodenKitchenSink(ModBlocks.CRIMSON_SINK.get());
+        this.woodenKitchenSink(ModBlocks.WARPED_SINK.get());
 
-        woodenOven(ModBlocks.OAK_OVEN.get());
-        woodenOven(ModBlocks.SPRUCE_OVEN.get());
-        woodenOven(ModBlocks.BIRCH_OVEN.get());
-        woodenOven(ModBlocks.JUNGLE_OVEN.get());
-        woodenOven(ModBlocks.ACACIA_OVEN.get());
-        woodenOven(ModBlocks.DARK_OAK_OVEN.get());
-        woodenOven(ModBlocks.MANGROVE_OVEN.get());
-        woodenOven(ModBlocks.CHERRY_OVEN.get());
-        woodenOven(ModBlocks.BAMBOO_OVEN.get());
-        woodenOven(ModBlocks.CRIMSON_OVEN.get());
-        woodenOven(ModBlocks.WARPED_OVEN.get());
+        this.woodenOven(ModBlocks.OAK_OVEN.get());
+        this.woodenOven(ModBlocks.SPRUCE_OVEN.get());
+        this.woodenOven(ModBlocks.BIRCH_OVEN.get());
+        this.woodenOven(ModBlocks.JUNGLE_OVEN.get());
+        this.woodenOven(ModBlocks.ACACIA_OVEN.get());
+        this.woodenOven(ModBlocks.DARK_OAK_OVEN.get());
+        this.woodenOven(ModBlocks.MANGROVE_OVEN.get());
+        this.woodenOven(ModBlocks.CHERRY_OVEN.get());
+        this.woodenOven(ModBlocks.BAMBOO_OVEN.get());
+        this.woodenOven(ModBlocks.CRIMSON_OVEN.get());
+        this.woodenOven(ModBlocks.WARPED_OVEN.get());
 
-        woodenKitchenCabinet(ModBlocks.OAK_CABINET.get());
-        woodenKitchenCabinet(ModBlocks.SPRUCE_CABINET.get());
-        woodenKitchenCabinet(ModBlocks.BIRCH_CABINET.get());
-        woodenKitchenCabinet(ModBlocks.JUNGLE_CABINET.get());
-        woodenKitchenCabinet(ModBlocks.ACACIA_CABINET.get());
-        woodenKitchenCabinet(ModBlocks.DARK_OAK_CABINET.get());
-        woodenKitchenCabinet(ModBlocks.MANGROVE_CABINET.get());
-        woodenKitchenCabinet(ModBlocks.CHERRY_CABINET.get());
-        woodenKitchenCabinet(ModBlocks.BAMBOO_CABINET.get());
-        woodenKitchenCabinet(ModBlocks.CRIMSON_CABINET.get());
-        woodenKitchenCabinet(ModBlocks.WARPED_CABINET.get());
+        this.woodenKitchenCabinet(ModBlocks.OAK_CABINET.get());
+        this.woodenKitchenCabinet(ModBlocks.SPRUCE_CABINET.get());
+        this.woodenKitchenCabinet(ModBlocks.BIRCH_CABINET.get());
+        this.woodenKitchenCabinet(ModBlocks.JUNGLE_CABINET.get());
+        this.woodenKitchenCabinet(ModBlocks.ACACIA_CABINET.get());
+        this.woodenKitchenCabinet(ModBlocks.DARK_OAK_CABINET.get());
+        this.woodenKitchenCabinet(ModBlocks.MANGROVE_CABINET.get());
+        this.woodenKitchenCabinet(ModBlocks.CHERRY_CABINET.get());
+        this.woodenKitchenCabinet(ModBlocks.BAMBOO_CABINET.get());
+        this.woodenKitchenCabinet(ModBlocks.CRIMSON_CABINET.get());
+        this.woodenKitchenCabinet(ModBlocks.WARPED_CABINET.get());
 
         microwave(ModBlocks.LIGHT_MICROWAVE.get());
         microwave(ModBlocks.DARK_MICROWAVE.get());
@@ -145,366 +145,366 @@ public class CommonModelsProvider {
         jar(ModBlocks.CRIMSON_JAR.get());
         jar(ModBlocks.WARPED_JAR.get());
 
-        coloredKitchenCounter(ModBlocks.WHITE_KITCHEN_COUNTER.get());
-        coloredKitchenDrawer(ModBlocks.WHITE_KITCHEN_DRAWER.get());
-        coloredOven(ModBlocks.WHITE_OVEN.get());
-        coloredKitchenSink(ModBlocks.WHITE_SINK.get());
-        coloredKitchenCabinet(ModBlocks.WHITE_CABINET.get());
+        this.coloredKitchenCounter(ModBlocks.WHITE_KITCHEN_COUNTER.get());
+        this.coloredKitchenDrawer(ModBlocks.WHITE_KITCHEN_DRAWER.get());
+        this.coloredOven(ModBlocks.WHITE_OVEN.get());
+        this.coloredKitchenSink(ModBlocks.WHITE_SINK.get());
+        this.coloredKitchenCabinet(ModBlocks.WHITE_CABINET.get());
 
-        coloredKitchenCounter(ModBlocks.LIGHT_GRAY_KITCHEN_COUNTER.get());
-        coloredKitchenDrawer(ModBlocks.LIGHT_GRAY_KITCHEN_DRAWER.get());
-        coloredOven(ModBlocks.LIGHT_GRAY_OVEN.get());
-        coloredKitchenSink(ModBlocks.LIGHT_GRAY_SINK.get());
-        coloredKitchenCabinet(ModBlocks.LIGHT_GRAY_CABINET.get());
+        this.coloredKitchenCounter(ModBlocks.LIGHT_GRAY_KITCHEN_COUNTER.get());
+        this.coloredKitchenDrawer(ModBlocks.LIGHT_GRAY_KITCHEN_DRAWER.get());
+        this.coloredOven(ModBlocks.LIGHT_GRAY_OVEN.get());
+        this.coloredKitchenSink(ModBlocks.LIGHT_GRAY_SINK.get());
+        this.coloredKitchenCabinet(ModBlocks.LIGHT_GRAY_CABINET.get());
 
-        coloredKitchenCounter(ModBlocks.GRAY_KITCHEN_COUNTER.get());
-        coloredKitchenDrawer(ModBlocks.GRAY_KITCHEN_DRAWER.get());
-        coloredOven(ModBlocks.GRAY_OVEN.get());
-        coloredKitchenSink(ModBlocks.GRAY_SINK.get());
-        coloredKitchenCabinet(ModBlocks.GRAY_CABINET.get());
+        this.coloredKitchenCounter(ModBlocks.GRAY_KITCHEN_COUNTER.get());
+        this.coloredKitchenDrawer(ModBlocks.GRAY_KITCHEN_DRAWER.get());
+        this.coloredOven(ModBlocks.GRAY_OVEN.get());
+        this.coloredKitchenSink(ModBlocks.GRAY_SINK.get());
+        this.coloredKitchenCabinet(ModBlocks.GRAY_CABINET.get());
 
-        coloredKitchenCounter(ModBlocks.BLACK_KITCHEN_COUNTER.get());
-        coloredKitchenDrawer(ModBlocks.BLACK_KITCHEN_DRAWER.get());
-        coloredOven(ModBlocks.BLACK_OVEN.get());
-        coloredKitchenSink(ModBlocks.BLACK_SINK.get());
-        coloredKitchenCabinet(ModBlocks.BLACK_CABINET.get());
+        this.coloredKitchenCounter(ModBlocks.BLACK_KITCHEN_COUNTER.get());
+        this.coloredKitchenDrawer(ModBlocks.BLACK_KITCHEN_DRAWER.get());
+        this.coloredOven(ModBlocks.BLACK_OVEN.get());
+        this.coloredKitchenSink(ModBlocks.BLACK_SINK.get());
+        this.coloredKitchenCabinet(ModBlocks.BLACK_CABINET.get());
 
-        coloredKitchenCounter(ModBlocks.BROWN_KITCHEN_COUNTER.get());
-        coloredKitchenDrawer(ModBlocks.BROWN_KITCHEN_DRAWER.get());
-        coloredOven(ModBlocks.BROWN_OVEN.get());
-        coloredKitchenSink(ModBlocks.BROWN_SINK.get());
-        coloredKitchenCabinet(ModBlocks.BROWN_CABINET.get());
+        this.coloredKitchenCounter(ModBlocks.BROWN_KITCHEN_COUNTER.get());
+        this.coloredKitchenDrawer(ModBlocks.BROWN_KITCHEN_DRAWER.get());
+        this.coloredOven(ModBlocks.BROWN_OVEN.get());
+        this.coloredKitchenSink(ModBlocks.BROWN_SINK.get());
+        this.coloredKitchenCabinet(ModBlocks.BROWN_CABINET.get());
 
-        coloredKitchenCounter(ModBlocks.RED_KITCHEN_COUNTER.get());
-        coloredKitchenDrawer(ModBlocks.RED_KITCHEN_DRAWER.get());
-        coloredOven(ModBlocks.RED_OVEN.get());
-        coloredKitchenSink(ModBlocks.RED_SINK.get());
-        coloredKitchenCabinet(ModBlocks.RED_CABINET.get());
+        this.coloredKitchenCounter(ModBlocks.RED_KITCHEN_COUNTER.get());
+        this.coloredKitchenDrawer(ModBlocks.RED_KITCHEN_DRAWER.get());
+        this.coloredOven(ModBlocks.RED_OVEN.get());
+        this.coloredKitchenSink(ModBlocks.RED_SINK.get());
+        this.coloredKitchenCabinet(ModBlocks.RED_CABINET.get());
 
-        coloredKitchenCounter(ModBlocks.ORANGE_KITCHEN_COUNTER.get());
-        coloredKitchenDrawer(ModBlocks.ORANGE_KITCHEN_DRAWER.get());
-        coloredOven(ModBlocks.ORANGE_OVEN.get());
-        coloredKitchenSink(ModBlocks.ORANGE_SINK.get());
-        coloredKitchenCabinet(ModBlocks.ORANGE_CABINET.get());
+        this.coloredKitchenCounter(ModBlocks.ORANGE_KITCHEN_COUNTER.get());
+        this.coloredKitchenDrawer(ModBlocks.ORANGE_KITCHEN_DRAWER.get());
+        this.coloredOven(ModBlocks.ORANGE_OVEN.get());
+        this.coloredKitchenSink(ModBlocks.ORANGE_SINK.get());
+        this.coloredKitchenCabinet(ModBlocks.ORANGE_CABINET.get());
 
-        coloredKitchenCounter(ModBlocks.YELLOW_KITCHEN_COUNTER.get());
-        coloredKitchenDrawer(ModBlocks.YELLOW_KITCHEN_DRAWER.get());
-        coloredOven(ModBlocks.YELLOW_OVEN.get());
-        coloredKitchenSink(ModBlocks.YELLOW_SINK.get());
-        coloredKitchenCabinet(ModBlocks.YELLOW_CABINET.get());
+        this.coloredKitchenCounter(ModBlocks.YELLOW_KITCHEN_COUNTER.get());
+        this.coloredKitchenDrawer(ModBlocks.YELLOW_KITCHEN_DRAWER.get());
+        this.coloredOven(ModBlocks.YELLOW_OVEN.get());
+        this.coloredKitchenSink(ModBlocks.YELLOW_SINK.get());
+        this.coloredKitchenCabinet(ModBlocks.YELLOW_CABINET.get());
 
-        coloredKitchenCounter(ModBlocks.LIME_KITCHEN_COUNTER.get());
-        coloredKitchenDrawer(ModBlocks.LIME_KITCHEN_DRAWER.get());
-        coloredOven(ModBlocks.LIME_OVEN.get());
-        coloredKitchenSink(ModBlocks.LIME_SINK.get());
-        coloredKitchenCabinet(ModBlocks.LIME_CABINET.get());
+        this.coloredKitchenCounter(ModBlocks.LIME_KITCHEN_COUNTER.get());
+        this.coloredKitchenDrawer(ModBlocks.LIME_KITCHEN_DRAWER.get());
+        this.coloredOven(ModBlocks.LIME_OVEN.get());
+        this.coloredKitchenSink(ModBlocks.LIME_SINK.get());
+        this.coloredKitchenCabinet(ModBlocks.LIME_CABINET.get());
 
-        coloredKitchenCounter(ModBlocks.GREEN_KITCHEN_COUNTER.get());
-        coloredKitchenDrawer(ModBlocks.GREEN_KITCHEN_DRAWER.get());
-        coloredOven(ModBlocks.GREEN_OVEN.get());
-        coloredKitchenSink(ModBlocks.GREEN_SINK.get());
-        coloredKitchenCabinet(ModBlocks.GREEN_CABINET.get());
+        this.coloredKitchenCounter(ModBlocks.GREEN_KITCHEN_COUNTER.get());
+        this.coloredKitchenDrawer(ModBlocks.GREEN_KITCHEN_DRAWER.get());
+        this.coloredOven(ModBlocks.GREEN_OVEN.get());
+        this.coloredKitchenSink(ModBlocks.GREEN_SINK.get());
+        this.coloredKitchenCabinet(ModBlocks.GREEN_CABINET.get());
 
-        coloredKitchenCounter(ModBlocks.CYAN_KITCHEN_COUNTER.get());
-        coloredKitchenDrawer(ModBlocks.CYAN_KITCHEN_DRAWER.get());
-        coloredOven(ModBlocks.CYAN_OVEN.get());
-        coloredKitchenSink(ModBlocks.CYAN_SINK.get());
-        coloredKitchenCabinet(ModBlocks.CYAN_CABINET.get());
+        this.coloredKitchenCounter(ModBlocks.CYAN_KITCHEN_COUNTER.get());
+        this.coloredKitchenDrawer(ModBlocks.CYAN_KITCHEN_DRAWER.get());
+        this.coloredOven(ModBlocks.CYAN_OVEN.get());
+        this.coloredKitchenSink(ModBlocks.CYAN_SINK.get());
+        this.coloredKitchenCabinet(ModBlocks.CYAN_CABINET.get());
 
-        coloredKitchenCounter(ModBlocks.LIGHT_BLUE_KITCHEN_COUNTER.get());
-        coloredKitchenDrawer(ModBlocks.LIGHT_BLUE_KITCHEN_DRAWER.get());
-        coloredOven(ModBlocks.LIGHT_BLUE_OVEN.get());
-        coloredKitchenSink(ModBlocks.LIGHT_BLUE_SINK.get());
-        coloredKitchenCabinet(ModBlocks.LIGHT_BLUE_CABINET.get());
+        this.coloredKitchenCounter(ModBlocks.LIGHT_BLUE_KITCHEN_COUNTER.get());
+        this.coloredKitchenDrawer(ModBlocks.LIGHT_BLUE_KITCHEN_DRAWER.get());
+        this.coloredOven(ModBlocks.LIGHT_BLUE_OVEN.get());
+        this.coloredKitchenSink(ModBlocks.LIGHT_BLUE_SINK.get());
+        this.coloredKitchenCabinet(ModBlocks.LIGHT_BLUE_CABINET.get());
 
-        coloredKitchenCounter(ModBlocks.BLUE_KITCHEN_COUNTER.get());
-        coloredKitchenDrawer(ModBlocks.BLUE_KITCHEN_DRAWER.get());
-        coloredOven(ModBlocks.BLUE_OVEN.get());
-        coloredKitchenSink(ModBlocks.BLUE_SINK.get());
-        coloredKitchenCabinet(ModBlocks.BLUE_CABINET.get());
+        this.coloredKitchenCounter(ModBlocks.BLUE_KITCHEN_COUNTER.get());
+        this.coloredKitchenDrawer(ModBlocks.BLUE_KITCHEN_DRAWER.get());
+        this.coloredOven(ModBlocks.BLUE_OVEN.get());
+        this.coloredKitchenSink(ModBlocks.BLUE_SINK.get());
+        this.coloredKitchenCabinet(ModBlocks.BLUE_CABINET.get());
 
-        coloredKitchenCounter(ModBlocks.PURPLE_KITCHEN_COUNTER.get());
-        coloredKitchenDrawer(ModBlocks.PURPLE_KITCHEN_DRAWER.get());
-        coloredOven(ModBlocks.PURPLE_OVEN.get());
-        coloredKitchenSink(ModBlocks.PURPLE_SINK.get());
-        coloredKitchenCabinet(ModBlocks.PURPLE_CABINET.get());
+        this.coloredKitchenCounter(ModBlocks.PURPLE_KITCHEN_COUNTER.get());
+        this.coloredKitchenDrawer(ModBlocks.PURPLE_KITCHEN_DRAWER.get());
+        this.coloredOven(ModBlocks.PURPLE_OVEN.get());
+        this.coloredKitchenSink(ModBlocks.PURPLE_SINK.get());
+        this.coloredKitchenCabinet(ModBlocks.PURPLE_CABINET.get());
 
-        coloredKitchenCounter(ModBlocks.MAGENTA_KITCHEN_COUNTER.get());
-        coloredKitchenDrawer(ModBlocks.MAGENTA_KITCHEN_DRAWER.get());
-        coloredOven(ModBlocks.MAGENTA_OVEN.get());
-        coloredKitchenSink(ModBlocks.MAGENTA_SINK.get());
-        coloredKitchenCabinet(ModBlocks.MAGENTA_CABINET.get());
+        this.coloredKitchenCounter(ModBlocks.MAGENTA_KITCHEN_COUNTER.get());
+        this.coloredKitchenDrawer(ModBlocks.MAGENTA_KITCHEN_DRAWER.get());
+        this.coloredOven(ModBlocks.MAGENTA_OVEN.get());
+        this.coloredKitchenSink(ModBlocks.MAGENTA_SINK.get());
+        this.coloredKitchenCabinet(ModBlocks.MAGENTA_CABINET.get());
 
-        coloredKitchenCounter(ModBlocks.PINK_KITCHEN_COUNTER.get());
-        coloredKitchenDrawer(ModBlocks.PINK_KITCHEN_DRAWER.get());
-        coloredOven(ModBlocks.PINK_OVEN.get());
-        coloredKitchenSink(ModBlocks.PINK_SINK.get());
-        coloredKitchenCabinet(ModBlocks.PINK_CABINET.get());
+        this.coloredKitchenCounter(ModBlocks.PINK_KITCHEN_COUNTER.get());
+        this.coloredKitchenDrawer(ModBlocks.PINK_KITCHEN_DRAWER.get());
+        this.coloredOven(ModBlocks.PINK_OVEN.get());
+        this.coloredKitchenSink(ModBlocks.PINK_SINK.get());
+        this.coloredKitchenCabinet(ModBlocks.PINK_CABINET.get());
 
-         workbench(ModBlocks.WORKBENCH.get());
+        this.workbench(ModBlocks.WORKBENCH.get());
 
-        basin(ModBlocks.OAK_BASIN.get());
-        basin(ModBlocks.SPRUCE_BASIN.get());
-        basin(ModBlocks.BIRCH_BASIN.get());
-        basin(ModBlocks.JUNGLE_BASIN.get());
-        basin(ModBlocks.ACACIA_BASIN.get());
-        basin(ModBlocks.DARK_OAK_BASIN.get());
-        basin(ModBlocks.MANGROVE_BASIN.get());
-        basin(ModBlocks.CHERRY_BASIN.get());
-        basin(ModBlocks.BAMBOO_BASIN.get());
-        basin(ModBlocks.CRIMSON_BASIN.get());
-        basin(ModBlocks.WARPED_BASIN.get());
+        this.basin(ModBlocks.OAK_BASIN.get());
+        this.basin(ModBlocks.SPRUCE_BASIN.get());
+        this.basin(ModBlocks.BIRCH_BASIN.get());
+        this.basin(ModBlocks.JUNGLE_BASIN.get());
+        this.basin(ModBlocks.ACACIA_BASIN.get());
+        this.basin(ModBlocks.DARK_OAK_BASIN.get());
+        this.basin(ModBlocks.MANGROVE_BASIN.get());
+        this.basin(ModBlocks.CHERRY_BASIN.get());
+        this.basin(ModBlocks.BAMBOO_BASIN.get());
+        this.basin(ModBlocks.CRIMSON_BASIN.get());
+        this.basin(ModBlocks.WARPED_BASIN.get());
 
-        toilet(ModBlocks.OAK_TOILET.get());
-        toilet(ModBlocks.SPRUCE_TOILET.get());
-        toilet(ModBlocks.BIRCH_TOILET.get());
-        toilet(ModBlocks.JUNGLE_TOILET.get());
-        toilet(ModBlocks.ACACIA_TOILET.get());
-        toilet(ModBlocks.DARK_OAK_TOILET.get());
-        toilet(ModBlocks.MANGROVE_TOILET.get());
-        toilet(ModBlocks.CHERRY_TOILET.get());
-        toilet(ModBlocks.BAMBOO_TOILET.get());
-        toilet(ModBlocks.CRIMSON_TOILET.get());
-        toilet(ModBlocks.WARPED_TOILET.get());
+        this.toilet(ModBlocks.OAK_TOILET.get());
+        this.toilet(ModBlocks.SPRUCE_TOILET.get());
+        this.toilet(ModBlocks.BIRCH_TOILET.get());
+        this.toilet(ModBlocks.JUNGLE_TOILET.get());
+        this.toilet(ModBlocks.ACACIA_TOILET.get());
+        this.toilet(ModBlocks.DARK_OAK_TOILET.get());
+        this.toilet(ModBlocks.MANGROVE_TOILET.get());
+        this.toilet(ModBlocks.CHERRY_TOILET.get());
+        this.toilet(ModBlocks.BAMBOO_TOILET.get());
+        this.toilet(ModBlocks.CRIMSON_TOILET.get());
+        this.toilet(ModBlocks.WARPED_TOILET.get());
 
-        bath(ModBlocks.OAK_BATH.get());
-        bath(ModBlocks.SPRUCE_BATH.get());
-        bath(ModBlocks.BIRCH_BATH.get());
-        bath(ModBlocks.JUNGLE_BATH.get());
-        bath(ModBlocks.ACACIA_BATH.get());
-        bath(ModBlocks.DARK_OAK_BATH.get());
-        bath(ModBlocks.MANGROVE_BATH.get());
-        bath(ModBlocks.CHERRY_BATH.get());
-        bath(ModBlocks.BAMBOO_BATH.get());
-        bath(ModBlocks.CRIMSON_BATH.get());
-        bath(ModBlocks.WARPED_BATH.get());
+        this.bath(ModBlocks.OAK_BATH.get());
+        this.bath(ModBlocks.SPRUCE_BATH.get());
+        this.bath(ModBlocks.BIRCH_BATH.get());
+        this.bath(ModBlocks.JUNGLE_BATH.get());
+        this.bath(ModBlocks.ACACIA_BATH.get());
+        this.bath(ModBlocks.DARK_OAK_BATH.get());
+        this.bath(ModBlocks.MANGROVE_BATH.get());
+        this.bath(ModBlocks.CHERRY_BATH.get());
+        this.bath(ModBlocks.BAMBOO_BATH.get());
+        this.bath(ModBlocks.CRIMSON_BATH.get());
+        this.bath(ModBlocks.WARPED_BATH.get());
 
-        sofa(ModBlocks.WHITE_SOFA.get());
-        sofa(ModBlocks.LIGHT_GREY_SOFA.get());
-        sofa(ModBlocks.GREY_SOFA.get());
-        sofa(ModBlocks.BLACK_SOFA.get());
-        sofa(ModBlocks.BROWN_SOFA.get());
-        sofa(ModBlocks.RED_SOFA.get());
-        sofa(ModBlocks.ORANGE_SOFA.get());
-        sofa(ModBlocks.YELLOW_SOFA.get());
-        sofa(ModBlocks.LIME_SOFA.get());
-        sofa(ModBlocks.GREEN_SOFA.get());
-        sofa(ModBlocks.CYAN_SOFA.get());
-        sofa(ModBlocks.LIGHT_BLUE_SOFA.get());
-        sofa(ModBlocks.BLUE_SOFA.get());
-        sofa(ModBlocks.PURPLE_SOFA.get());
-        sofa(ModBlocks.MAGENTA_SOFA.get());
-        sofa(ModBlocks.PINK_SOFA.get());
+        this.sofa(ModBlocks.WHITE_SOFA.get());
+        this.sofa(ModBlocks.LIGHT_GREY_SOFA.get());
+        this.sofa(ModBlocks.GREY_SOFA.get());
+        this.sofa(ModBlocks.BLACK_SOFA.get());
+        this.sofa(ModBlocks.BROWN_SOFA.get());
+        this.sofa(ModBlocks.RED_SOFA.get());
+        this.sofa(ModBlocks.ORANGE_SOFA.get());
+        this.sofa(ModBlocks.YELLOW_SOFA.get());
+        this.sofa(ModBlocks.LIME_SOFA.get());
+        this.sofa(ModBlocks.GREEN_SOFA.get());
+        this.sofa(ModBlocks.CYAN_SOFA.get());
+        this.sofa(ModBlocks.LIGHT_BLUE_SOFA.get());
+        this.sofa(ModBlocks.BLUE_SOFA.get());
+        this.sofa(ModBlocks.PURPLE_SOFA.get());
+        this.sofa(ModBlocks.MAGENTA_SOFA.get());
+        this.sofa(ModBlocks.PINK_SOFA.get());
 
-        chair(ModBlocks.OAK_CHAIR.get());
-        chair(ModBlocks.SPRUCE_CHAIR.get());
-        chair(ModBlocks.BIRCH_CHAIR.get());
-        chair(ModBlocks.JUNGLE_CHAIR.get());
-        chair(ModBlocks.ACACIA_CHAIR.get());
-        chair(ModBlocks.DARK_OAK_CHAIR.get());
-        chair(ModBlocks.MANGROVE_CHAIR.get());
-        chair(ModBlocks.CHERRY_CHAIR.get());
-        chair(ModBlocks.BAMBOO_CHAIR.get());
-        chair(ModBlocks.CRIMSON_CHAIR.get());
-        chair(ModBlocks.WARPED_CHAIR.get());
+        this.chair(ModBlocks.OAK_CHAIR.get());
+        this.chair(ModBlocks.SPRUCE_CHAIR.get());
+        this.chair(ModBlocks.BIRCH_CHAIR.get());
+        this.chair(ModBlocks.JUNGLE_CHAIR.get());
+        this.chair(ModBlocks.ACACIA_CHAIR.get());
+        this.chair(ModBlocks.DARK_OAK_CHAIR.get());
+        this.chair(ModBlocks.MANGROVE_CHAIR.get());
+        this.chair(ModBlocks.CHERRY_CHAIR.get());
+        this.chair(ModBlocks.BAMBOO_CHAIR.get());
+        this.chair(ModBlocks.CRIMSON_CHAIR.get());
+        this.chair(ModBlocks.WARPED_CHAIR.get());
 
-        stool(ModBlocks.WHITE_STOOL.get());
-        stool(ModBlocks.LIGHT_GREY_STOOL.get());
-        stool(ModBlocks.GREY_STOOL.get());
-        stool(ModBlocks.BLACK_STOOL.get());
-        stool(ModBlocks.BROWN_STOOL.get());
-        stool(ModBlocks.RED_STOOL.get());
-        stool(ModBlocks.ORANGE_STOOL.get());
-        stool(ModBlocks.YELLOW_STOOL.get());
-        stool(ModBlocks.LIME_STOOL.get());
-        stool(ModBlocks.GREEN_STOOL.get());
-        stool(ModBlocks.CYAN_STOOL.get());
-        stool(ModBlocks.LIGHT_BLUE_STOOL.get());
-        stool(ModBlocks.BLUE_STOOL.get());
-        stool(ModBlocks.PURPLE_STOOL.get());
-        stool(ModBlocks.MAGENTA_STOOL.get());
-        stool(ModBlocks.PINK_STOOL.get());
+        this.stool(ModBlocks.WHITE_STOOL.get());
+        this.stool(ModBlocks.LIGHT_GREY_STOOL.get());
+        this.stool(ModBlocks.GREY_STOOL.get());
+        this.stool(ModBlocks.BLACK_STOOL.get());
+        this.stool(ModBlocks.BROWN_STOOL.get());
+        this.stool(ModBlocks.RED_STOOL.get());
+        this.stool(ModBlocks.ORANGE_STOOL.get());
+        this.stool(ModBlocks.YELLOW_STOOL.get());
+        this.stool(ModBlocks.LIME_STOOL.get());
+        this.stool(ModBlocks.GREEN_STOOL.get());
+        this.stool(ModBlocks.CYAN_STOOL.get());
+        this.stool(ModBlocks.LIGHT_BLUE_STOOL.get());
+        this.stool(ModBlocks.BLUE_STOOL.get());
+        this.stool(ModBlocks.PURPLE_STOOL.get());
+        this.stool(ModBlocks.MAGENTA_STOOL.get());
+        this.stool(ModBlocks.PINK_STOOL.get());
 
-        table(ModBlocks.OAK_TABLE.get());
-        table(ModBlocks.SPRUCE_TABLE.get());
-        table(ModBlocks.BIRCH_TABLE.get());
-        table(ModBlocks.JUNGLE_TABLE.get());
-        table(ModBlocks.ACACIA_TABLE.get());
-        table(ModBlocks.DARK_OAK_TABLE.get());
-        table(ModBlocks.MANGROVE_TABLE.get());
-        table(ModBlocks.CHERRY_TABLE.get());
-        table(ModBlocks.BAMBOO_TABLE.get());
-        table(ModBlocks.CRIMSON_TABLE.get());
-        table(ModBlocks.WARPED_TABLE.get());
-
-
-        desk(ModBlocks.OAK_DESK.get());
-        desk(ModBlocks.SPRUCE_DESK.get());
-        desk(ModBlocks.BIRCH_DESK.get());
-        desk(ModBlocks.JUNGLE_DESK.get());
-        desk(ModBlocks.ACACIA_DESK.get());
-        desk(ModBlocks.DARK_OAK_DESK.get());
-        desk(ModBlocks.MANGROVE_DESK.get());
-        desk(ModBlocks.CHERRY_DESK.get());
-        desk(ModBlocks.BAMBOO_DESK.get());
-        desk(ModBlocks.CRIMSON_DESK.get());
-        desk(ModBlocks.WARPED_DESK.get());
-
-        deskCabinet(ModBlocks.OAK_DESK_CABINET.get());
-        deskCabinet(ModBlocks.SPRUCE_DESK_CABINET.get());
-        deskCabinet(ModBlocks.BIRCH_DESK_CABINET.get());
-        deskCabinet(ModBlocks.JUNGLE_DESK_CABINET.get());
-        deskCabinet(ModBlocks.ACACIA_DESK_CABINET.get());
-        deskCabinet(ModBlocks.DARK_OAK_DESK_CABINET.get());
-        deskCabinet(ModBlocks.MANGROVE_DESK_CABINET.get());
-        deskCabinet(ModBlocks.CHERRY_DESK_CABINET.get());
-        deskCabinet(ModBlocks.BAMBOO_DESK_CABINET.get());
-        deskCabinet(ModBlocks.CRIMSON_DESK_CABINET.get());
-        deskCabinet(ModBlocks.WARPED_DESK_CABINET.get() );
+        this.table(ModBlocks.OAK_TABLE.get());
+        this.table(ModBlocks.SPRUCE_TABLE.get());
+        this.table(ModBlocks.BIRCH_TABLE.get());
+        this.table(ModBlocks.JUNGLE_TABLE.get());
+        this.table(ModBlocks.ACACIA_TABLE.get());
+        this.table(ModBlocks.DARK_OAK_TABLE.get());
+        this.table(ModBlocks.MANGROVE_TABLE.get());
+        this.table(ModBlocks.CHERRY_TABLE.get());
+        this.table(ModBlocks.BAMBOO_TABLE.get());
+        this.table(ModBlocks.CRIMSON_TABLE.get());
+        this.table(ModBlocks.WARPED_TABLE.get());
 
 
+        this.desk(ModBlocks.OAK_DESK.get());
+        this.desk(ModBlocks.SPRUCE_DESK.get());
+        this.desk(ModBlocks.BIRCH_DESK.get());
+        this.desk(ModBlocks.JUNGLE_DESK.get());
+        this.desk(ModBlocks.ACACIA_DESK.get());
+        this.desk(ModBlocks.DARK_OAK_DESK.get());
+        this.desk(ModBlocks.MANGROVE_DESK.get());
+        this.desk(ModBlocks.CHERRY_DESK.get());
+        this.desk(ModBlocks.BAMBOO_DESK.get());
+        this.desk(ModBlocks.CRIMSON_DESK.get());
+        this.desk(ModBlocks.WARPED_DESK.get());
 
-        coffeeTable(ModBlocks.OAK_COFFEE_TABLE.get());
-        coffeeTable(ModBlocks.SPRUCE_COFFEE_TABLE.get());
-        coffeeTable(ModBlocks.BIRCH_COFFEE_TABLE.get());
-        coffeeTable(ModBlocks.JUNGLE_COFFEE_TABLE.get());
-        coffeeTable(ModBlocks.ACACIA_COFFEE_TABLE.get());
-        coffeeTable(ModBlocks.DARK_OAK_COFFEE_TABLE.get());
-        coffeeTable(ModBlocks.MANGROVE_COFFEE_TABLE.get());
-        coffeeTable(ModBlocks.CHERRY_COFFEE_TABLE.get());
-        coffeeTable(ModBlocks.BAMBOO_COFFEE_TABLE.get());
-        coffeeTable(ModBlocks.CRIMSON_COFFEE_TABLE.get());
-        coffeeTable(ModBlocks.WARPED_COFFEE_TABLE.get());
+        this.deskCabinet(ModBlocks.OAK_DESK_CABINET.get());
+        this.deskCabinet(ModBlocks.SPRUCE_DESK_CABINET.get());
+        this.deskCabinet(ModBlocks.BIRCH_DESK_CABINET.get());
+        this.deskCabinet(ModBlocks.JUNGLE_DESK_CABINET.get());
+        this.deskCabinet(ModBlocks.ACACIA_DESK_CABINET.get());
+        this.deskCabinet(ModBlocks.DARK_OAK_DESK_CABINET.get());
+        this.deskCabinet(ModBlocks.MANGROVE_DESK_CABINET.get());
+        this.deskCabinet(ModBlocks.CHERRY_DESK_CABINET.get());
+        this.deskCabinet(ModBlocks.BAMBOO_DESK_CABINET.get());
+        this.deskCabinet(ModBlocks.CRIMSON_DESK_CABINET.get());
+        this.deskCabinet(ModBlocks.WARPED_DESK_CABINET.get() );
 
 
-        bedsideCabinet(ModBlocks.OAK_BEDSIDE.get());
-        bedsideCabinet(ModBlocks.SPRUCE_BEDSIDE.get());
-        bedsideCabinet(ModBlocks.BIRCH_BEDSIDE.get());
-        bedsideCabinet(ModBlocks.JUNGLE_BEDSIDE.get());
-        bedsideCabinet(ModBlocks.ACACIA_BEDSIDE.get());
-        bedsideCabinet(ModBlocks.DARK_OAK_BEDSIDE.get());
-        bedsideCabinet(ModBlocks.MANGROVE_BEDSIDE.get());
-        bedsideCabinet(ModBlocks.CHERRY_BEDSIDE.get());
-        bedsideCabinet(ModBlocks.BAMBOO_BEDSIDE.get());
-        bedsideCabinet(ModBlocks.CRIMSON_BEDSIDE.get());
-        bedsideCabinet(ModBlocks.WARPED_BEDSIDE.get());
 
-        lamp(ModBlocks.WHITE_LAMP.get());
-        lamp(ModBlocks.LIGHT_GRAY_LAMP.get());
-        lamp(ModBlocks.GRAY_LAMP.get());
-        lamp(ModBlocks.BLACK_LAMP.get());
-        lamp(ModBlocks.BROWN_LAMP.get());
-        lamp(ModBlocks.RED_LAMP.get());
-        lamp(ModBlocks.ORANGE_LAMP.get());
-        lamp(ModBlocks.YELLOW_LAMP.get());
-        lamp(ModBlocks.LIME_LAMP.get());
-        lamp(ModBlocks.GREEN_LAMP.get());
-        lamp(ModBlocks.CYAN_LAMP.get());
-        lamp(ModBlocks.LIGHT_BLUE_LAMP.get());
-        lamp(ModBlocks.BLUE_LAMP.get());
-        lamp(ModBlocks.PURPLE_LAMP.get());
-        lamp(ModBlocks.MAGENTA_LAMP.get());
-        lamp(ModBlocks.PINK_LAMP.get());
+        this.coffeeTable(ModBlocks.OAK_COFFEE_TABLE.get());
+        this.coffeeTable(ModBlocks.SPRUCE_COFFEE_TABLE.get());
+        this.coffeeTable(ModBlocks.BIRCH_COFFEE_TABLE.get());
+        this.coffeeTable(ModBlocks.JUNGLE_COFFEE_TABLE.get());
+        this.coffeeTable(ModBlocks.ACACIA_COFFEE_TABLE.get());
+        this.coffeeTable(ModBlocks.DARK_OAK_COFFEE_TABLE.get());
+        this.coffeeTable(ModBlocks.MANGROVE_COFFEE_TABLE.get());
+        this.coffeeTable(ModBlocks.CHERRY_COFFEE_TABLE.get());
+        this.coffeeTable(ModBlocks.BAMBOO_COFFEE_TABLE.get());
+        this.coffeeTable(ModBlocks.CRIMSON_COFFEE_TABLE.get());
+        this.coffeeTable(ModBlocks.WARPED_COFFEE_TABLE.get());
 
-        digitalClock(ModBlocks.WHITE_DIGITAL_CLOCK.get());
-        digitalClock(ModBlocks.LIGHT_GRAY_DIGITAL_CLOCK.get());
-        digitalClock(ModBlocks.GRAY_DIGITAL_CLOCK.get());
-        digitalClock(ModBlocks.BLACK_DIGITAL_CLOCK.get());
-        digitalClock(ModBlocks.BROWN_DIGITAL_CLOCK.get());
-        digitalClock(ModBlocks.RED_DIGITAL_CLOCK.get());
-        digitalClock(ModBlocks.ORANGE_DIGITAL_CLOCK.get());
-        digitalClock(ModBlocks.YELLOW_DIGITAL_CLOCK.get());
-        digitalClock(ModBlocks.LIME_DIGITAL_CLOCK.get());
-        digitalClock(ModBlocks.GREEN_DIGITAL_CLOCK.get());
-        digitalClock(ModBlocks.CYAN_DIGITAL_CLOCK.get());
-        digitalClock(ModBlocks.LIGHT_BLUE_DIGITAL_CLOCK.get());
-        digitalClock(ModBlocks.BLUE_DIGITAL_CLOCK.get());
-        digitalClock(ModBlocks.PURPLE_DIGITAL_CLOCK.get());
-        digitalClock(ModBlocks.MAGENTA_DIGITAL_CLOCK.get());
-        digitalClock(ModBlocks.PINK_DIGITAL_CLOCK.get());
 
-        woodenClock(ModBlocks.OAK_CLOCK.get());
-        woodenClock(ModBlocks.SPRUCE_CLOCK.get());
-        woodenClock(ModBlocks.BIRCH_CLOCK.get());
-        woodenClock(ModBlocks.JUNGLE_CLOCK.get());
-        woodenClock(ModBlocks.ACACIA_CLOCK.get());
-        woodenClock(ModBlocks.DARK_OAK_CLOCK.get());
-        woodenClock(ModBlocks.MANGROVE_CLOCK.get());
-        woodenClock(ModBlocks.CHERRY_CLOCK.get());
-        woodenClock(ModBlocks.BAMBOO_CLOCK.get());
-        woodenClock(ModBlocks.CRIMSON_CLOCK.get());
-        woodenClock(ModBlocks.WARPED_CLOCK.get());
+        this.bedsideCabinet(ModBlocks.OAK_BEDSIDE.get());
+        this.bedsideCabinet(ModBlocks.SPRUCE_BEDSIDE.get());
+        this.bedsideCabinet(ModBlocks.BIRCH_BEDSIDE.get());
+        this.bedsideCabinet(ModBlocks.JUNGLE_BEDSIDE.get());
+        this.bedsideCabinet(ModBlocks.ACACIA_BEDSIDE.get());
+        this.bedsideCabinet(ModBlocks.DARK_OAK_BEDSIDE.get());
+        this.bedsideCabinet(ModBlocks.MANGROVE_BEDSIDE.get());
+        this.bedsideCabinet(ModBlocks.CHERRY_BEDSIDE.get());
+        this.bedsideCabinet(ModBlocks.BAMBOO_BEDSIDE.get());
+        this.bedsideCabinet(ModBlocks.CRIMSON_BEDSIDE.get());
+        this.bedsideCabinet(ModBlocks.WARPED_BEDSIDE.get());
 
-        shelf(ModBlocks.OAK_SHELF.get());
-        shelf(ModBlocks.SPRUCE_SHELF.get());
-        shelf(ModBlocks.BIRCH_SHELF.get());
-        shelf(ModBlocks.JUNGLE_SHELF.get());
-        shelf(ModBlocks.ACACIA_SHELF.get());
-        shelf(ModBlocks.DARK_OAK_SHELF.get());
-        shelf(ModBlocks.MANGROVE_SHELF.get());
-        shelf(ModBlocks.CHERRY_SHELF.get());
-        shelf(ModBlocks.BAMBOO_SHELF.get());
-        shelf(ModBlocks.CRIMSON_SHELF.get());
-        shelf(ModBlocks.WARPED_SHELF.get());
+        this.lamp(ModBlocks.WHITE_LAMP.get());
+        this.lamp(ModBlocks.LIGHT_GRAY_LAMP.get());
+        this.lamp(ModBlocks.GRAY_LAMP.get());
+        this.lamp(ModBlocks.BLACK_LAMP.get());
+        this.lamp(ModBlocks.BROWN_LAMP.get());
+        this.lamp(ModBlocks.RED_LAMP.get());
+        this.lamp(ModBlocks.ORANGE_LAMP.get());
+        this.lamp(ModBlocks.YELLOW_LAMP.get());
+        this.lamp(ModBlocks.LIME_LAMP.get());
+        this.lamp(ModBlocks.GREEN_LAMP.get());
+        this.lamp(ModBlocks.CYAN_LAMP.get());
+        this.lamp(ModBlocks.LIGHT_BLUE_LAMP.get());
+        this.lamp(ModBlocks.BLUE_LAMP.get());
+        this.lamp(ModBlocks.PURPLE_LAMP.get());
+        this.lamp(ModBlocks.MAGENTA_LAMP.get());
+        this.lamp(ModBlocks.PINK_LAMP.get());
 
-        bench(ModBlocks.OAK_PARK_BENCH.get());
-        bench(ModBlocks.SPRUCE_PARK_BENCH.get());
-        bench(ModBlocks.BIRCH_PARK_BENCH.get());
-        bench(ModBlocks.JUNGLE_PARK_BENCH.get());
-        bench(ModBlocks.ACACIA_PARK_BENCH.get());
-        bench(ModBlocks.DARK_OAK_PARK_BENCH.get());
-        bench(ModBlocks.MANGROVE_PARK_BENCH.get());
-        bench(ModBlocks.CHERRY_PARK_BENCH.get());
-        bench(ModBlocks.BAMBOO_PARK_BENCH.get());
-        bench(ModBlocks.CRIMSON_PARK_BENCH.get());
-        bench(ModBlocks.WARPED_PARK_BENCH.get());
+        this.digitalClock(ModBlocks.WHITE_DIGITAL_CLOCK.get());
+        this.digitalClock(ModBlocks.LIGHT_GRAY_DIGITAL_CLOCK.get());
+        this.digitalClock(ModBlocks.GRAY_DIGITAL_CLOCK.get());
+        this.digitalClock(ModBlocks.BLACK_DIGITAL_CLOCK.get());
+        this.digitalClock(ModBlocks.BROWN_DIGITAL_CLOCK.get());
+        this.digitalClock(ModBlocks.RED_DIGITAL_CLOCK.get());
+        this.digitalClock(ModBlocks.ORANGE_DIGITAL_CLOCK.get());
+        this.digitalClock(ModBlocks.YELLOW_DIGITAL_CLOCK.get());
+        this.digitalClock(ModBlocks.LIME_DIGITAL_CLOCK.get());
+        this.digitalClock(ModBlocks.GREEN_DIGITAL_CLOCK.get());
+        this.digitalClock(ModBlocks.CYAN_DIGITAL_CLOCK.get());
+        this.digitalClock(ModBlocks.LIGHT_BLUE_DIGITAL_CLOCK.get());
+        this.digitalClock(ModBlocks.BLUE_DIGITAL_CLOCK.get());
+        this.digitalClock(ModBlocks.PURPLE_DIGITAL_CLOCK.get());
+        this.digitalClock(ModBlocks.MAGENTA_DIGITAL_CLOCK.get());
+        this.digitalClock(ModBlocks.PINK_DIGITAL_CLOCK.get());
 
-        stonePath(ModBlocks.STONE_PATH.get());
-        stonePath(ModBlocks.ANDESITE_PATH.get());
-        stonePath(ModBlocks.GRANITE_PATH.get());
-        stonePath(ModBlocks.DIORITE_PATH.get());
-        stonePath(ModBlocks.DEEPSLATE_PATH.get());
+        this.woodenClock(ModBlocks.OAK_CLOCK.get());
+        this.woodenClock(ModBlocks.SPRUCE_CLOCK.get());
+        this.woodenClock(ModBlocks.BIRCH_CLOCK.get());
+        this.woodenClock(ModBlocks.JUNGLE_CLOCK.get());
+        this.woodenClock(ModBlocks.ACACIA_CLOCK.get());
+        this.woodenClock(ModBlocks.DARK_OAK_CLOCK.get());
+        this.woodenClock(ModBlocks.MANGROVE_CLOCK.get());
+        this.woodenClock(ModBlocks.CHERRY_CLOCK.get());
+        this.woodenClock(ModBlocks.BAMBOO_CLOCK.get());
+        this.woodenClock(ModBlocks.CRIMSON_CLOCK.get());
+        this.woodenClock(ModBlocks.WARPED_CLOCK.get());
 
-        crate(ModBlocks.OAK_CRATE.get());
-        crate(ModBlocks.SPRUCE_CRATE.get());
-        crate(ModBlocks.BIRCH_CRATE.get());
-        crate(ModBlocks.JUNGLE_CRATE.get());
-        crate(ModBlocks.ACACIA_CRATE.get());
-        crate(ModBlocks.DARK_OAK_CRATE.get());
-        crate(ModBlocks.MANGROVE_CRATE.get());
-        crate(ModBlocks.CHERRY_CRATE.get());
-        crate(ModBlocks.BAMBOO_CRATE.get());
-        crate(ModBlocks.CRIMSON_CRATE.get());
-        crate(ModBlocks.WARPED_CRATE.get());
+        this.shelf(ModBlocks.OAK_SHELF.get());
+        this.shelf(ModBlocks.SPRUCE_SHELF.get());
+        this.shelf(ModBlocks.BIRCH_SHELF.get());
+        this.shelf(ModBlocks.JUNGLE_SHELF.get());
+        this.shelf(ModBlocks.ACACIA_SHELF.get());
+        this.shelf(ModBlocks.DARK_OAK_SHELF.get());
+        this.shelf(ModBlocks.MANGROVE_SHELF.get());
+        this.shelf(ModBlocks.CHERRY_SHELF.get());
+        this.shelf(ModBlocks.BAMBOO_SHELF.get());
+        this.shelf(ModBlocks.CRIMSON_SHELF.get());
+        this.shelf(ModBlocks.WARPED_SHELF.get());
 
-        glassTecque(ModBlocks.OAK_GLASS_TECQUE.get());
-        glassTecque(ModBlocks.SPRUCE_GLASS_TECQUE.get());
-        glassTecque(ModBlocks.BIRCH_GLASS_TECQUE.get());
-        glassTecque(ModBlocks.JUNGLE_GLASS_TECQUE.get());
-        glassTecque(ModBlocks.ACACIA_GLASS_TECQUE.get());
-        glassTecque(ModBlocks.DARK_OAK_GLASS_TECQUE.get());
-        glassTecque(ModBlocks.MANGROVE_GLASS_TECQUE.get());
-        glassTecque(ModBlocks.CHERRY_GLASS_TECQUE.get());
-        glassTecque(ModBlocks.BAMBOO_GLASS_TECQUE.get());
-        glassTecque(ModBlocks.CRIMSON_GLASS_TECQUE.get());
-        glassTecque(ModBlocks.WARPED_GLASS_TECQUE.get());
+        this.bench(ModBlocks.OAK_PARK_BENCH.get());
+        this.bench(ModBlocks.SPRUCE_PARK_BENCH.get());
+        this.bench(ModBlocks.BIRCH_PARK_BENCH.get());
+        this.bench(ModBlocks.JUNGLE_PARK_BENCH.get());
+        this.bench(ModBlocks.ACACIA_PARK_BENCH.get());
+        this.bench(ModBlocks.DARK_OAK_PARK_BENCH.get());
+        this.bench(ModBlocks.MANGROVE_PARK_BENCH.get());
+        this.bench(ModBlocks.CHERRY_PARK_BENCH.get());
+        this.bench(ModBlocks.BAMBOO_PARK_BENCH.get());
+        this.bench(ModBlocks.CRIMSON_PARK_BENCH.get());
+        this.bench(ModBlocks.WARPED_PARK_BENCH.get());
 
-        officeChair(ModBlocks.WHITE_OFFICE_CHAIR.get());
-        officeChair(ModBlocks.LIGHT_GRAY_OFFICE_CHAIR.get());
-        officeChair(ModBlocks.GRAY_OFFICE_CHAIR.get());
-        officeChair(ModBlocks.BLACK_OFFICE_CHAIR.get());
-        officeChair(ModBlocks.BROWN_OFFICE_CHAIR.get());
-        officeChair(ModBlocks.RED_OFFICE_CHAIR.get());
-        officeChair(ModBlocks.ORANGE_OFFICE_CHAIR.get());
-        officeChair(ModBlocks.YELLOW_OFFICE_CHAIR.get());
-        officeChair(ModBlocks.LIME_OFFICE_CHAIR.get());
-        officeChair(ModBlocks.GREEN_OFFICE_CHAIR.get());
-        officeChair(ModBlocks.CYAN_OFFICE_CHAIR.get());
-        officeChair(ModBlocks.LIGHT_BLUE_OFFICE_CHAIR.get());
-        officeChair(ModBlocks.BLUE_OFFICE_CHAIR.get());
-        officeChair(ModBlocks.PURPLE_OFFICE_CHAIR.get());
-        officeChair(ModBlocks.MAGENTA_OFFICE_CHAIR.get());
-        officeChair(ModBlocks.PINK_OFFICE_CHAIR.get());
+        this.stonePath(ModBlocks.STONE_PATH.get());
+        this.stonePath(ModBlocks.ANDESITE_PATH.get());
+        this.stonePath(ModBlocks.GRANITE_PATH.get());
+        this.stonePath(ModBlocks.DIORITE_PATH.get());
+        this.stonePath(ModBlocks.DEEPSLATE_PATH.get());
+
+        this.crate(ModBlocks.OAK_CRATE.get());
+        this.crate(ModBlocks.SPRUCE_CRATE.get());
+        this.crate(ModBlocks.BIRCH_CRATE.get());
+        this.crate(ModBlocks.JUNGLE_CRATE.get());
+        this.crate(ModBlocks.ACACIA_CRATE.get());
+        this.crate(ModBlocks.DARK_OAK_CRATE.get());
+        this.crate(ModBlocks.MANGROVE_CRATE.get());
+        this.crate(ModBlocks.CHERRY_CRATE.get());
+        this.crate(ModBlocks.BAMBOO_CRATE.get());
+        this.crate(ModBlocks.CRIMSON_CRATE.get());
+        this.crate(ModBlocks.WARPED_CRATE.get());
+
+        this.glassTecque(ModBlocks.OAK_GLASS_TECQUE.get());
+        this.glassTecque(ModBlocks.SPRUCE_GLASS_TECQUE.get());
+        this.glassTecque(ModBlocks.BIRCH_GLASS_TECQUE.get());
+        this.glassTecque(ModBlocks.JUNGLE_GLASS_TECQUE.get());
+        this.glassTecque(ModBlocks.ACACIA_GLASS_TECQUE.get());
+        this.glassTecque(ModBlocks.DARK_OAK_GLASS_TECQUE.get());
+        this.glassTecque(ModBlocks.MANGROVE_GLASS_TECQUE.get());
+        this.glassTecque(ModBlocks.CHERRY_GLASS_TECQUE.get());
+        this.glassTecque(ModBlocks.BAMBOO_GLASS_TECQUE.get());
+        this.glassTecque(ModBlocks.CRIMSON_GLASS_TECQUE.get());
+        this.glassTecque(ModBlocks.WARPED_GLASS_TECQUE.get());
+
+        this.officeChair(ModBlocks.WHITE_OFFICE_CHAIR.get());
+        this.officeChair(ModBlocks.LIGHT_GRAY_OFFICE_CHAIR.get());
+        this.officeChair(ModBlocks.GRAY_OFFICE_CHAIR.get());
+        this.officeChair(ModBlocks.BLACK_OFFICE_CHAIR.get());
+        this.officeChair(ModBlocks.BROWN_OFFICE_CHAIR.get());
+        this.officeChair(ModBlocks.RED_OFFICE_CHAIR.get());
+        this.officeChair(ModBlocks.ORANGE_OFFICE_CHAIR.get());
+        this.officeChair(ModBlocks.YELLOW_OFFICE_CHAIR.get());
+        this.officeChair(ModBlocks.LIME_OFFICE_CHAIR.get());
+        this.officeChair(ModBlocks.GREEN_OFFICE_CHAIR.get());
+        this.officeChair(ModBlocks.CYAN_OFFICE_CHAIR.get());
+        this.officeChair(ModBlocks.LIGHT_BLUE_OFFICE_CHAIR.get());
+        this.officeChair(ModBlocks.BLUE_OFFICE_CHAIR.get());
+        this.officeChair(ModBlocks.PURPLE_OFFICE_CHAIR.get());
+        this.officeChair(ModBlocks.MAGENTA_OFFICE_CHAIR.get());
+        this.officeChair(ModBlocks.PINK_OFFICE_CHAIR.get());
 
     }
 
@@ -1051,45 +1051,51 @@ public class CommonModelsProvider {
         ResourceLocation centerModel = new ModelTemplate(Optional.of(Constants.id("block/table_center")), Optional.of("_center"), TextureSlot.TEXTURE, TextureSlot.PARTICLE).create(block,textures,modelConsumer);
         ResourceLocation cornerLeftModel = new ModelTemplate(Optional.of(Constants.id("block/table_corner_left")), Optional.of("_corner_left"), TextureSlot.TEXTURE, TextureSlot.PARTICLE).create(block,textures,modelConsumer);
         ResourceLocation cornerRightModel = new ModelTemplate(Optional.of(Constants.id("block/table_corner_right")), Optional.of("_corner_right"), TextureSlot.TEXTURE, TextureSlot.PARTICLE).create(block,textures,modelConsumer);
-
+        ResourceLocation leftAltModel = new ModelTemplate(Optional.of(Constants.id("block/table_left_alt")), Optional.of("_left_alt"), TextureSlot.TEXTURE, TextureSlot.PARTICLE).create(block,textures,modelConsumer);
+        ResourceLocation rightAltModel = new ModelTemplate(Optional.of(Constants.id("block/table_right_alt")), Optional.of("_right_alt"), TextureSlot.TEXTURE, TextureSlot.PARTICLE).create(block,textures,modelConsumer);
+        ResourceLocation middleAltModel = new ModelTemplate(Optional.of(Constants.id("block/table_middle_alt")), Optional.of("_middle_alt"), TextureSlot.TEXTURE, TextureSlot.PARTICLE).create(block,textures,modelConsumer);
+        ResourceLocation middleTopAltModel = new ModelTemplate(Optional.of(Constants.id("block/table_middle_top_alt")), Optional.of("_middle_top_alt"), TextureSlot.TEXTURE, TextureSlot.PARTICLE).create(block,textures,modelConsumer);
+        ResourceLocation middleBottomAltModel = new ModelTemplate(Optional.of(Constants.id("block/table_middle_bottom_alt")), Optional.of("_middle_bottom_alt"), TextureSlot.TEXTURE, TextureSlot.PARTICLE).create(block,textures,modelConsumer);
+        ResourceLocation cornerLeftAltModel = new ModelTemplate(Optional.of(Constants.id("block/table_corner_left_alt")), Optional.of("_corner_left_alt"), TextureSlot.TEXTURE, TextureSlot.PARTICLE).create(block,textures,modelConsumer);
+        ResourceLocation cornerRightAltModel = new ModelTemplate(Optional.of(Constants.id("block/table_corner_right_alt")), Optional.of("_corner_right_alt"), TextureSlot.TEXTURE, TextureSlot.PARTICLE).create(block,textures,modelConsumer);
 
         PropertyDispatch dispatch = PropertyDispatch.properties(BlockStateProperties.HORIZONTAL_FACING, TableBlock.TYPE)
-                        .select(Direction.NORTH, TableBlock.Type.DEFAULT, Variant.variant().with(VariantProperties.MODEL, defaultModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
-                        .select(Direction.SOUTH, TableBlock.Type.DEFAULT, Variant.variant().with(VariantProperties.MODEL, defaultModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R0))
-                        .select(Direction.EAST, TableBlock.Type.DEFAULT, Variant.variant().with(VariantProperties.MODEL, defaultModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
-                        .select(Direction.WEST, TableBlock.Type.DEFAULT, Variant.variant().with(VariantProperties.MODEL, defaultModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
-                        .select(Direction.NORTH, TableBlock.Type.LEFT, Variant.variant().with(VariantProperties.MODEL, leftModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
-                        .select(Direction.SOUTH, TableBlock.Type.LEFT, Variant.variant().with(VariantProperties.MODEL, leftModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R0))
-                        .select(Direction.EAST, TableBlock.Type.LEFT, Variant.variant().with(VariantProperties.MODEL, leftModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
-                        .select(Direction.WEST, TableBlock.Type.LEFT, Variant.variant().with(VariantProperties.MODEL, leftModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
-                        .select(Direction.NORTH, TableBlock.Type.RIGHT, Variant.variant().with(VariantProperties.MODEL, rightModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
-                        .select(Direction.SOUTH, TableBlock.Type.RIGHT, Variant.variant().with(VariantProperties.MODEL, rightModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R0))
-                        .select(Direction.EAST, TableBlock.Type.RIGHT, Variant.variant().with(VariantProperties.MODEL, rightModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
-                        .select(Direction.WEST, TableBlock.Type.RIGHT, Variant.variant().with(VariantProperties.MODEL, rightModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
-                        .select(Direction.NORTH, TableBlock.Type.MIDDLE, Variant.variant().with(VariantProperties.MODEL, middleModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
-                        .select(Direction.SOUTH, TableBlock.Type.MIDDLE, Variant.variant().with(VariantProperties.MODEL, middleModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R0))
-                        .select(Direction.EAST, TableBlock.Type.MIDDLE, Variant.variant().with(VariantProperties.MODEL, middleModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
-                        .select(Direction.WEST, TableBlock.Type.MIDDLE, Variant.variant().with(VariantProperties.MODEL, middleModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
-                        .select(Direction.NORTH, TableBlock.Type.MIDDLE_TOP, Variant.variant().with(VariantProperties.MODEL, middleTopModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
-                        .select(Direction.SOUTH, TableBlock.Type.MIDDLE_TOP, Variant.variant().with(VariantProperties.MODEL, middleTopModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R0))
-                        .select(Direction.EAST, TableBlock.Type.MIDDLE_TOP, Variant.variant().with(VariantProperties.MODEL, middleTopModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
-                        .select(Direction.WEST, TableBlock.Type.MIDDLE_TOP, Variant.variant().with(VariantProperties.MODEL, middleTopModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
-                        .select(Direction.NORTH, TableBlock.Type.MIDDLE_BOTTOM, Variant.variant().with(VariantProperties.MODEL, middleBottomModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
-                        .select(Direction.SOUTH, TableBlock.Type.MIDDLE_BOTTOM, Variant.variant().with(VariantProperties.MODEL, middleBottomModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R0))
-                        .select(Direction.EAST, TableBlock.Type.MIDDLE_BOTTOM, Variant.variant().with(VariantProperties.MODEL, middleBottomModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
-                        .select(Direction.WEST, TableBlock.Type.MIDDLE_BOTTOM, Variant.variant().with(VariantProperties.MODEL, middleBottomModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
-                        .select(Direction.NORTH, TableBlock.Type.CENTER, Variant.variant().with(VariantProperties.MODEL, centerModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
-                        .select(Direction.SOUTH, TableBlock.Type.CENTER, Variant.variant().with(VariantProperties.MODEL, centerModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R0))
-                        .select(Direction.EAST, TableBlock.Type.CENTER, Variant.variant().with(VariantProperties.MODEL, centerModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
-                        .select(Direction.WEST, TableBlock.Type.CENTER, Variant.variant().with(VariantProperties.MODEL, centerModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
-                        .select(Direction.NORTH, TableBlock.Type.CORNER_LEFT, Variant.variant().with(VariantProperties.MODEL, cornerLeftModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
-                        .select(Direction.SOUTH, TableBlock.Type.CORNER_LEFT, Variant.variant().with(VariantProperties.MODEL, cornerLeftModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R0))
-                        .select(Direction.EAST, TableBlock.Type.CORNER_LEFT, Variant.variant().with(VariantProperties.MODEL, cornerLeftModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
-                        .select(Direction.WEST, TableBlock.Type.CORNER_LEFT, Variant.variant().with(VariantProperties.MODEL, cornerLeftModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
-                        .select(Direction.NORTH, TableBlock.Type.CORNER_RIGHT, Variant.variant().with(VariantProperties.MODEL, cornerRightModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
-                        .select(Direction.SOUTH, TableBlock.Type.CORNER_RIGHT, Variant.variant().with(VariantProperties.MODEL, cornerRightModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R0))
-                        .select(Direction.EAST, TableBlock.Type.CORNER_RIGHT, Variant.variant().with(VariantProperties.MODEL, cornerRightModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
-                        .select(Direction.WEST, TableBlock.Type.CORNER_RIGHT, Variant.variant().with(VariantProperties.MODEL, cornerRightModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90));
+                .select(Direction.NORTH, TableBlock.Type.DEFAULT, Variant.variant().with(VariantProperties.MODEL, defaultModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
+                .select(Direction.SOUTH, TableBlock.Type.DEFAULT, Variant.variant().with(VariantProperties.MODEL, defaultModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R0))
+                .select(Direction.EAST, TableBlock.Type.DEFAULT, Variant.variant().with(VariantProperties.MODEL, defaultModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
+                .select(Direction.WEST, TableBlock.Type.DEFAULT, Variant.variant().with(VariantProperties.MODEL, defaultModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
+                .select(Direction.NORTH, TableBlock.Type.LEFT, Variant.variant().with(VariantProperties.MODEL, leftModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
+                .select(Direction.SOUTH, TableBlock.Type.LEFT, Variant.variant().with(VariantProperties.MODEL, leftModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R0))
+                .select(Direction.EAST, TableBlock.Type.LEFT, Variant.variant().with(VariantProperties.MODEL, leftAltModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
+                .select(Direction.WEST, TableBlock.Type.LEFT, Variant.variant().with(VariantProperties.MODEL, leftAltModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
+                .select(Direction.NORTH, TableBlock.Type.RIGHT, Variant.variant().with(VariantProperties.MODEL, rightModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
+                .select(Direction.SOUTH, TableBlock.Type.RIGHT, Variant.variant().with(VariantProperties.MODEL, rightModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R0))
+                .select(Direction.EAST, TableBlock.Type.RIGHT, Variant.variant().with(VariantProperties.MODEL, rightAltModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
+                .select(Direction.WEST, TableBlock.Type.RIGHT, Variant.variant().with(VariantProperties.MODEL, rightAltModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
+                .select(Direction.NORTH, TableBlock.Type.MIDDLE, Variant.variant().with(VariantProperties.MODEL, middleModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
+                .select(Direction.SOUTH, TableBlock.Type.MIDDLE, Variant.variant().with(VariantProperties.MODEL, middleModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R0))
+                .select(Direction.EAST, TableBlock.Type.MIDDLE, Variant.variant().with(VariantProperties.MODEL, middleAltModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
+                .select(Direction.WEST, TableBlock.Type.MIDDLE, Variant.variant().with(VariantProperties.MODEL, middleAltModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
+                .select(Direction.NORTH, TableBlock.Type.MIDDLE_TOP, Variant.variant().with(VariantProperties.MODEL, middleTopModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
+                .select(Direction.SOUTH, TableBlock.Type.MIDDLE_TOP, Variant.variant().with(VariantProperties.MODEL, middleTopModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R0))
+                .select(Direction.EAST, TableBlock.Type.MIDDLE_TOP, Variant.variant().with(VariantProperties.MODEL, middleTopAltModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
+                .select(Direction.WEST, TableBlock.Type.MIDDLE_TOP, Variant.variant().with(VariantProperties.MODEL, middleTopAltModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
+                .select(Direction.NORTH, TableBlock.Type.MIDDLE_BOTTOM, Variant.variant().with(VariantProperties.MODEL, middleBottomModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
+                .select(Direction.SOUTH, TableBlock.Type.MIDDLE_BOTTOM, Variant.variant().with(VariantProperties.MODEL, middleBottomModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R0))
+                .select(Direction.EAST, TableBlock.Type.MIDDLE_BOTTOM, Variant.variant().with(VariantProperties.MODEL, middleBottomAltModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
+                .select(Direction.WEST, TableBlock.Type.MIDDLE_BOTTOM, Variant.variant().with(VariantProperties.MODEL, middleBottomAltModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
+                .select(Direction.NORTH, TableBlock.Type.CENTER, Variant.variant().with(VariantProperties.MODEL, centerModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
+                .select(Direction.SOUTH, TableBlock.Type.CENTER, Variant.variant().with(VariantProperties.MODEL, centerModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R0))
+                .select(Direction.EAST, TableBlock.Type.CENTER, Variant.variant().with(VariantProperties.MODEL, centerModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
+                .select(Direction.WEST, TableBlock.Type.CENTER, Variant.variant().with(VariantProperties.MODEL, centerModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
+                .select(Direction.NORTH, TableBlock.Type.CORNER_LEFT, Variant.variant().with(VariantProperties.MODEL, cornerLeftModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
+                .select(Direction.SOUTH, TableBlock.Type.CORNER_LEFT, Variant.variant().with(VariantProperties.MODEL, cornerLeftModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R0))
+                .select(Direction.EAST, TableBlock.Type.CORNER_LEFT, Variant.variant().with(VariantProperties.MODEL, cornerLeftAltModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
+                .select(Direction.WEST, TableBlock.Type.CORNER_LEFT, Variant.variant().with(VariantProperties.MODEL, cornerLeftAltModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
+                .select(Direction.NORTH, TableBlock.Type.CORNER_RIGHT, Variant.variant().with(VariantProperties.MODEL, cornerRightModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
+                .select(Direction.SOUTH, TableBlock.Type.CORNER_RIGHT, Variant.variant().with(VariantProperties.MODEL, cornerRightModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R0))
+                .select(Direction.EAST, TableBlock.Type.CORNER_RIGHT, Variant.variant().with(VariantProperties.MODEL, cornerRightAltModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
+                .select(Direction.WEST, TableBlock.Type.CORNER_RIGHT, Variant.variant().with(VariantProperties.MODEL, cornerRightAltModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90));
 
 
         blockStateConsumer.accept(MultiVariantGenerator.multiVariant(block).with(dispatch));
@@ -1522,7 +1528,6 @@ public class CommonModelsProvider {
 
 
         ResourceLocation officeChairBase = new ModelTemplate(Optional.of(Constants.id("block/office_chair_base")),Optional.of("_base"), TextureSlot.PARTICLE,TextureSlot.TEXTURE).create(block,textures,modelConsumer);
-        ResourceLocation officeChairTop = new ModelTemplate(Optional.of(Constants.id("block/office_chair_top")),Optional.of("_top"), TextureSlot.PARTICLE,TextureSlot.TEXTURE).create(block,textures,modelConsumer);
         ResourceLocation officeChair = new ModelTemplate(Optional.of(Constants.id("block/office_chair")), Optional.empty(), TextureSlot.PARTICLE, TextureSlot.TEXTURE).create(block, textures, modelConsumer);
 
         PropertyDispatch dispatch = PropertyDispatch.property(BlockStateProperties.HORIZONTAL_FACING)
