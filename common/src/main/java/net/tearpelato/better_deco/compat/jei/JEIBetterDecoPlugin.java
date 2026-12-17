@@ -3,10 +3,12 @@ package net.tearpelato.better_deco.compat.jei;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.helpers.IGuiHelper;
+import mezz.jei.api.recipe.types.IRecipeType;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
+import mezz.jei.api.runtime.IJeiRuntime;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientPacketListener;
 import net.minecraft.core.RegistryAccess;
@@ -23,15 +25,38 @@ import net.tearpelato.better_deco.registries.ModRecipes;
 import net.tearpelato.better_deco.screen.custom.FreezerScreen;
 import net.tearpelato.better_deco.screen.custom.MicrowaveScreen;
 import net.tearpelato.better_deco.screen.custom.OvenScreen;
+import net.tearpelato.better_deco.util.ClientRecipes;
 
+import java.util.HashSet;
 import java.util.List;
 import java.util.Objects;
+import java.util.Set;
 
 @JeiPlugin
 public class JEIBetterDecoPlugin implements IModPlugin {
+
+    private static IJeiRuntime runtime;
+    private static final Set<Object> added = new HashSet<>();
+
     @Override
     public Identifier getPluginUid() {
+        Constants.LOGGER.info("[BetterDeco] JEI getPluginUid chiamato");
         return Constants.id("jei_plugin");
+    }
+
+    @Override
+    public void onRuntimeAvailable(IJeiRuntime rt) {
+        runtime = rt;
+        added.clear();
+        ClientRecipes.onUpdate = JEIBetterDecoPlugin::refresh;
+        refresh();
+    }
+
+    @Override
+    public void onRuntimeUnavailable() {
+        runtime = null;
+        added.clear();
+        ClientRecipes.onUpdate = () -> {};
     }
 
     @Override
@@ -48,7 +73,8 @@ public class JEIBetterDecoPlugin implements IModPlugin {
 
     @Override
     public void registerRecipes(IRecipeRegistration registration) {
-        registration.addRecipes(OvenRecipeCategory.TYPE.get(), this.getRecipes(ModRecipes.OVEN_TYPE.get()));
+        var oven = this.getRecipes(ModRecipes.OVEN_TYPE.get());
+        Constants.LOGGER.info("[BetterDeco] JEI oven recipes: {}", oven.size());
         registration.addRecipes(MicrowaveRecipeCategory.TYPE.get(), this.getRecipes(ModRecipes.MICROWAVE_TYPE.get()));
         registration.addRecipes(WorkbenchCategory.TYPE.get(), this.getRecipes(ModRecipes.WORKBENCH_TYPE.get()));
         registration.addRecipes(FreezerCategory.TYPE.get(), this.getRecipes(ModRecipes.FREEZER_TYPE.get()));
@@ -144,6 +170,28 @@ public class JEIBetterDecoPlugin implements IModPlugin {
     {
         ClientPacketListener listener = Objects.requireNonNull(Minecraft.getInstance().getConnection());
         return listener.registryAccess();
+    }
+
+    private static void refresh() {
+        if (runtime == null) return;
+        ClientRecipes.get().ifPresent(cr -> {
+            add(cr, OvenRecipeCategory.TYPE.get(), ModRecipes.OVEN_TYPE.get());
+            add(cr, MicrowaveRecipeCategory.TYPE.get(), ModRecipes.MICROWAVE_TYPE.get());
+            add(cr, FreezerCategory.TYPE.get(), ModRecipes.FREEZER_TYPE.get());
+            add(cr, CuttingBoardCategory.TYPE.get(), ModRecipes.CUTTING_BOARD_TYPE.get());
+            add(cr, ToasterCategory.TYPE.get(), ModRecipes.TOASTER_TYPE.get());
+
+            var wb = cr.workbenchRecipes();
+            if (!wb.isEmpty() && added.add(WorkbenchCategory.TYPE.get())) {
+                runtime.getRecipeManager().addRecipes(WorkbenchCategory.TYPE.get(), wb);
+            }
+        });
+    }
+
+    private static <T extends Recipe<?>> void add(ClientRecipes cr, IRecipeType<RecipeHolder<T>> jeiType, RecipeType<T> mcType) {
+        List<RecipeHolder<T>> list = cr.getByType(mcType);
+        if (list.isEmpty() || !added.add(jeiType)) return;
+        runtime.getRecipeManager().addRecipes(jeiType, list);
     }
 
 }

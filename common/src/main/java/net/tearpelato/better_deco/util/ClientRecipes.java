@@ -3,12 +3,13 @@ package net.tearpelato.better_deco.util;
 import com.google.common.collect.ImmutableList;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.crafting.Recipe;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.minecraft.world.item.crafting.RecipeType;
 import net.tearpelato.better_deco.Constants;
 import net.tearpelato.better_deco.recipe.WorkbenchRecipe;
 
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
 
 /**
  * Author: MrCrayfish
@@ -16,12 +17,25 @@ import java.util.Optional;
  */
 public class ClientRecipes {
 
+    public static volatile Runnable onUpdate = ()-> {};
+
     private List<ItemStack> workbenchResults = List.of();
     private List<RecipeHolder<WorkbenchRecipe>> workbenchRecipes = List.of();
+    private Map<RecipeType<?>, List<RecipeHolder<?>>> recipes = Map.of();
 
     public void accept(List<RecipeHolder<WorkbenchRecipe>> recipes) {
-        Constants.LOG.info("ClientRecipes.accept size={}", recipes.size());
+        Constants.LOGGER.info("ClientRecipes.accept size={}", recipes.size());
         this.workbenchRecipes = ImmutableList.copyOf(recipes);
+        onUpdate.run();
+    }
+
+    public void acceptRecipes(List<RecipeHolder<?>> recipes) {
+        Map<RecipeType<?>, List<RecipeHolder<?>>> m = new HashMap<>();
+        for (RecipeHolder<?> h : recipes) {
+            m.computeIfAbsent(h.value().getType(), k -> new ArrayList<>()).add(h);
+        }
+        this.recipes = m;
+        onUpdate.run();
     }
 
     public List<ItemStack> workbenchResults() {
@@ -34,6 +48,11 @@ public class ClientRecipes {
 
     public interface Access {
         ClientRecipes clientRecipes();
+    }
+
+    @SuppressWarnings("unchecked")
+    public <T extends Recipe<?>> List<RecipeHolder<T>> getByType(RecipeType<T> type) {
+        return (List<RecipeHolder<T>>) (List<?>) this.recipes.getOrDefault(type, List.of());
     }
 
     public static Optional<ClientRecipes> get() {
