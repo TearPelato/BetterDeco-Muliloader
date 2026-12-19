@@ -1528,6 +1528,7 @@ public class CommonModelsProvider {
 
 
         ResourceLocation officeChairBase = new ModelTemplate(Optional.of(Constants.id("block/office_chair_base")),Optional.of("_base"), TextureSlot.PARTICLE,TextureSlot.TEXTURE).create(block,textures,modelConsumer);
+        ResourceLocation officeChairTop = new ModelTemplate(Optional.of(Constants.id("block/office_chair_top")),Optional.of("_top"), TextureSlot.PARTICLE,TextureSlot.TEXTURE).create(block,textures,modelConsumer);
         ResourceLocation officeChair = new ModelTemplate(Optional.of(Constants.id("block/office_chair")), Optional.empty(), TextureSlot.PARTICLE, TextureSlot.TEXTURE).create(block, textures, modelConsumer);
 
         PropertyDispatch dispatch = PropertyDispatch.property(BlockStateProperties.HORIZONTAL_FACING)

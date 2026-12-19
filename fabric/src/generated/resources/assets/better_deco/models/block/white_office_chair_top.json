@@ -1,0 +1,7 @@
+{
+  "parent": "better_deco:block/office_chair_top",
+  "textures": {
+    "particle": "minecraft:block/white_wool",
+    "texture": "better_deco:block/white_office_chair"
+  }
+}
