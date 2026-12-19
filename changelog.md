@@ -9,9 +9,11 @@
 - Updated dev env
 - Updated to CraftCoreLIB 1.2.0
 - Reworked network registries and handling with the new API
-- Changed mod Licence
+- Changed mod Licence: All the code stuffs are under MIT, Assets are under ARR
+- Reworked coloured blocks furniture with new patterns and new palettes
 
 # Fixes
 - Fixed creative tab order for some blocks
 - Fixed EveryCompat blocks missing some tags
 - Fixed Kitchen Counter rotation on inventories
+- Fixed Cherry Jar getting Crimson texture
