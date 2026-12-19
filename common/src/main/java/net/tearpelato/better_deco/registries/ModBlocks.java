@@ -2,15 +2,15 @@ package net.tearpelato.better_deco.registries;
 
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.WoodType;
-import net.tearpelato.better_deco.block.*;
-import net.tearpelato.craftcorelib.api.registry.ObjectRegistries;
 import net.tearpelato.better_deco.Constants;
 import net.tearpelato.better_deco.block.*;
 import net.tearpelato.better_deco.block.type.MetalType;
 import net.tearpelato.better_deco.block.type.StoneType;
+import net.tearpelato.craftcorelib.api.registry.ObjectRegistries;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -127,7 +127,7 @@ public class ModBlocks {
     public static final ObjectRegistries<JarBlock> MANGROVE_JAR = register("mangrove_jar",
             ()-> new JarBlock(WoodType.MANGROVE,BlockBehaviour.Properties.of().strength(1.0F)));
     public static final ObjectRegistries<JarBlock> CHERRY_JAR = register("cherry_jar",
-            ()-> new JarBlock(WoodType.CRIMSON,BlockBehaviour.Properties.of().strength(1.0F)));
+            ()-> new JarBlock(WoodType.CHERRY,BlockBehaviour.Properties.of().strength(1.0F)));
     public static final ObjectRegistries<JarBlock> BAMBOO_JAR = register("bamboo_jar",
             ()-> new JarBlock(WoodType.BAMBOO,BlockBehaviour.Properties.of().strength(1.0F)));
     public static final ObjectRegistries<JarBlock> CRIMSON_JAR = register("crimson_jar",
@@ -387,7 +387,7 @@ public class ModBlocks {
 
     //Counters
     public static final ObjectRegistries<KitchenCounterBlock> OAK_KITCHEN_COUNTER = register("oak_kitchen_counter",
-            ()-> new KitchenCounterBlock(WoodType.OAK,BlockBehaviour.Properties.of().strength(2.0f).sound(SoundType.WOOD).noOcclusion()));
+            ()-> new KitchenCounterBlock(WoodType.OAK,BlockBehaviour.Properties.of().mapColor(Blocks.OAK_PLANKS.defaultMapColor()).strength(2.0f).sound(SoundType.WOOD).forceSolidOn()));
     public static final ObjectRegistries<KitchenCounterBlock> SPRUCE_KITCHEN_COUNTER = register("spruce_kitchen_counter",
             ()-> new KitchenCounterBlock(WoodType.SPRUCE,BlockBehaviour.Properties.of().strength(2.0f).sound(SoundType.WOOD).noOcclusion()));
     public static final ObjectRegistries<KitchenCounterBlock> BIRCH_KITCHEN_COUNTER = register("birch_kitchen_counter",
