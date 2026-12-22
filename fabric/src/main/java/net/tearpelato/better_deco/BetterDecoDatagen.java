@@ -15,7 +15,6 @@ public class BetterDecoDatagen implements DataGeneratorEntrypoint {
                 FabricBlockStateProvider::new;
         pack.addProvider(factory);
         pack.addProvider(CommonRecipeProvider::new);
-        //pack.addProvider(FabricLootTableProvider::new);
         pack.addProvider(FabricBlockLootProvider::new);
         pack.addProvider(CommonAdvancementsProvider::new);
         pack.addProvider(CommonItemTagProvider::new);

@@ -24,3 +24,5 @@ libs
 common/repo
 neoforge/repo
 fabric/repo
+fabric/src/generated/resources/.cache
+neoforge/src/generated/resources/.cache

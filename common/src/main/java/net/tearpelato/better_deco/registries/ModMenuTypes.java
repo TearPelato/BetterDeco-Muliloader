@@ -1,10 +1,9 @@
 package net.tearpelato.better_deco.registries;
 
 import net.minecraft.world.inventory.MenuType;
-import net.tearpelato.better_deco.screen.custom.*;
-import net.tearpelato.craftcorelib.api.registry.ObjectRegistries;
 import net.tearpelato.better_deco.Constants;
 import net.tearpelato.better_deco.screen.custom.*;
+import net.tearpelato.craftcorelib.api.registry.ObjectRegistries;
 
 public class ModMenuTypes {
 
@@ -26,6 +25,9 @@ public class ModMenuTypes {
 
     public static final ObjectRegistries<MenuType<WorkbenchMenu>> FURNI_WORKBENCH =
             ObjectRegistries.registerMenu(Constants.id("workbench"), WorkbenchMenu::new);
+
+    public static final ObjectRegistries<MenuType<TrashCanMenu>> TRASH_CAN_MENU =
+            ObjectRegistries.registerMenuData(Constants.id("trash_can_meny"), TrashCanMenu::new);
 
     public static void init() {}
     

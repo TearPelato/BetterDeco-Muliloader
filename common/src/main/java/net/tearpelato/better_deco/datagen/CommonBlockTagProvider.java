@@ -344,6 +344,9 @@ public class CommonBlockTagProvider extends IntrinsicHolderTagsProvider<Block> {
                   .add(ModBlocks.LIGHT_MICROWAVE.get())
                   .add(ModBlocks.DARK_MICROWAVE.get())
 
+                  .add(ModBlocks.LIGHT_TRASH_CAN.get())
+                  .add(ModBlocks.DARK_TRASH_CAN.get())
+
                   .add(ModBlocks.TOASTER_DARK.get())
                   .add(ModBlocks.TOASTER_LIGHT.get())
 

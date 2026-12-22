@@ -34,7 +34,7 @@ public class ClientBootstrap {
         register.apply(ModMenuTypes.MICROWAVE_MENU.get(), MicrowaveScreen::new);
         register.apply(ModMenuTypes.OVEN_MENU.get(), OvenScreen::new);
         register.apply(ModMenuTypes.FREEZER_MENU.get(), FreezerScreen::new);
-
+        register.apply(ModMenuTypes.TRASH_CAN_MENU.get(), TrashCanScreen::new);
     }
 
     public static void registerBlockEntityRenderers(BlockEntityRendererRegister register)

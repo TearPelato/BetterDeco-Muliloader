@@ -248,6 +248,9 @@
   "block.better_deco.fridge_dark": "Fridge (Dark)",
   "block.better_deco.fridge_light": "Fridge (Light)",
 
+  "block.better_deco.dark_trash_can": "Trash Can (Dark)",
+  "block.better_deco.light_trash_can": "Trash Can (Light)",
+
   "block.better_deco.freezer_dark": "Freezer (Dark)",
   "block.better_deco.freezer_light": "Freezer (Light)",
 
@@ -487,6 +490,8 @@
   "better_deco.configuration.bath_capacity": "Capacity of Bath (in Buckets)",
   "better_deco.configuration.toilet_capacity": "Capacity of Toilet (in Buckets)",
   "better_deco.configuration.rotation_speed": "Rotation Speed",
+  "better_deco.configuration.trash_can": "Trash Can",
+  "better_deco.configuration.auto_delete": "Auto Delete",
 
 
   "text.better_deco.recipe.search": "Search...",
@@ -534,6 +539,10 @@
   "container.better_deco.shelf": "Shelf",
   "container.better_deco.crate": "Crate",
   "category.better_deco.cutting_board": "Cutting Board",
-  "category.better_deco.toaster": "Toaster"
+  "category.better_deco.toaster": "Toaster",
+  "container.better_deco.trash_can": "Trash Can",
+  "container.better_deco.trash_can.button.clear": "Clear",
+  "container.better_deco.trash_can.clear.button.disabled": "Clear Disabled",
+  "container.better_deco.trash_can.clear.button.enabled": "Clear Enabled"
 
 }

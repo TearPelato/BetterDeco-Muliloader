@@ -6,6 +6,7 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.properties.WoodType;
+import net.minecraft.world.level.material.MapColor;
 import net.tearpelato.better_deco.Constants;
 import net.tearpelato.better_deco.block.*;
 import net.tearpelato.better_deco.block.type.MetalType;
@@ -20,7 +21,13 @@ public class ModBlocks {
     public static final List<ObjectRegistries<? extends Block>> BLOCKS = new ArrayList<>();
     
 
-    //Test
+    public static final ObjectRegistries<TrashCanBlock> LIGHT_TRASH_CAN = ObjectRegistries.registerBlock(Constants.id("light_trash_can"),
+            ()-> new TrashCanBlock(MetalType.LIGHT,BlockBehaviour.Properties.of().strength(2.0F).sound(SoundType.METAL).mapColor(MapColor.METAL)));
+
+    public static final ObjectRegistries<TrashCanBlock> DARK_TRASH_CAN = ObjectRegistries.registerBlock(Constants.id("dark_trash_can"),
+            ()-> new TrashCanBlock(MetalType.DARK,BlockBehaviour.Properties.of().strength(2.0F).sound(SoundType.METAL).mapColor(MapColor.METAL)));
+
+
     public static final ObjectRegistries<WorkbenchBlock> WORKBENCH = register("workbench",
             ()-> new WorkbenchBlock(BlockBehaviour.Properties.of().strength(2.0f).sound(SoundType.WOOD)));
 

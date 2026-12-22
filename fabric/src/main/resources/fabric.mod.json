@@ -28,6 +28,9 @@
     ],
     "jei_mod_plugin": [
       "net.tearpelato.better_deco.compat.jei.JEIBetterDecoPlugin"
+    ],
+    "everycomp": [
+      "net.tearpelato.better_deco.compat.EveryCompatImpl"
     ]
   },
   "mixins": [

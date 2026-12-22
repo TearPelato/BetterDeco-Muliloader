@@ -422,5 +422,14 @@ public class ModBlockEntities {
                     ModBlocks.BROWN_OFFICE_CHAIR.get()
             });
 
+    public static final ObjectRegistries<BlockEntityType<TrashCanBlockEntity>> TRASH_CAN = ObjectRegistries.registerBlockEntity(Constants.id("trash_can"),
+            TrashCanBlockEntity::new, ()-> new Block[]{
+                    ModBlocks.LIGHT_TRASH_CAN.get(),
+                    ModBlocks.DARK_TRASH_CAN.get()
+
+
+
+            });
+
     public static void init(){}
 }

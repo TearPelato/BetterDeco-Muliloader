@@ -12,6 +12,7 @@ public class ModConfigs {
     public static ConfigValue<Integer> capacityBath;
     public static ConfigValue<Integer> capacityToilet;
     public static ConfigValue<Double> rotationSpeedOfficeChair;
+    public static ConfigValue<Boolean> autoDelete;
 
     public static final ConfigBuilder BUILDER = new ConfigBuilder(Constants.MOD_ID, ConfigType.SERVER);
 
@@ -41,6 +42,10 @@ public class ModConfigs {
 
         BUILDER.start("office_chair");
         rotationSpeedOfficeChair = BUILDER.defineDouble("rotation_speed",4.0,1.0,10.0);
+        BUILDER.end();
+
+        BUILDER.start("trash_can");
+        autoDelete = BUILDER.defineBoolean("auto_delete", true);
         BUILDER.end();
 
         BUILDER.end();

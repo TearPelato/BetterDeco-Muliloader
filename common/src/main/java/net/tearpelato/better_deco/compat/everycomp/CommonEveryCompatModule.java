@@ -3,7 +3,7 @@ package net.tearpelato.better_deco.compat.everycomp;
 import net.mehvahdjukaar.every_compat.ECRegistry;
 import net.mehvahdjukaar.every_compat.api.PaletteStrategies;
 import net.mehvahdjukaar.every_compat.api.SimpleEntrySet;
-import net.mehvahdjukaar.every_compat.api.SimpleModule;
+import net.mehvahdjukaar.every_compat.modules.EveryCompatModule;
 import net.mehvahdjukaar.moonlight.api.resources.RecipeTemplate;
 import net.mehvahdjukaar.moonlight.api.resources.recipe.BlockTypeSwapIngredient;
 import net.mehvahdjukaar.moonlight.api.set.BlockType;
@@ -29,7 +29,7 @@ import org.jetbrains.annotations.NotNull;
 import java.util.ArrayList;
 import java.util.List;
 
-public class CommonEveryCompatModule extends SimpleModule {
+public class CommonEveryCompatModule extends EveryCompatModule {
 
     public final SimpleEntrySet<WoodType, KitchenCounterBlock> kitchenCounter;
     public final SimpleEntrySet<WoodType, KitchenDrawerBlock> kitchenDrawer;
@@ -59,7 +59,7 @@ public class CommonEveryCompatModule extends SimpleModule {
     private static CommonEveryCompatModule INSTANCE;
 
     public CommonEveryCompatModule() {
-        super(Constants.MOD_ID, "bd", Constants.MOD_ID);
+        super(Constants.MOD_ID, "bd");
         INSTANCE = this;
 
         kitchenCounter = SimpleEntrySet.builder(WoodType.class, "kitchen_counter",
@@ -92,7 +92,7 @@ public class CommonEveryCompatModule extends SimpleModule {
                 .copyParentDrop()
                 .defaultRecipe()
                 .addNonAnimatedTextureM(modRes("block/oak_kitchen_oven"),modRes("block/oak_kitchen_oven_m"))
-                .addTile(getModTile("oven"))
+                .addTile(ModBlockEntities.OVEN::get)
                 .noTab()
                 .addTag(BlockTags.MINEABLE_WITH_AXE)
                 .build();
@@ -116,7 +116,7 @@ public class CommonEveryCompatModule extends SimpleModule {
                 .copyParentDrop()
                 .defaultRecipe()
                 .addNonAnimatedTextureM(modRes("block/oak_kitchen_cabinet"), modRes("block/oak_kitchen_cabinet_m"))
-                .addTile(getModTile("cabinet"))
+                .addTile(ModBlockEntities.CUSTOM_CABINET_BE::get)
                 .noTab()
                 .addTag(BlockTags.MINEABLE_WITH_AXE)
                 .build();
@@ -128,7 +128,7 @@ public class CommonEveryCompatModule extends SimpleModule {
                 .copyParentDrop()
                 .defaultRecipe()
                 .addTexture(modRes("block/oak_cutting_board"), PaletteStrategies.PLANKS_STANDARD)
-                .addTile(getModTile("cutting_board"))
+                .addTile(ModBlockEntities.CUTTING_BOARD::get)
                 .noTab()
                 .addTag(BlockTags.MINEABLE_WITH_AXE)
                 .build();
@@ -140,7 +140,7 @@ public class CommonEveryCompatModule extends SimpleModule {
                 .copyParentDrop()
                 .defaultRecipe()
                 .addNonAnimatedTextureM(modRes("block/oak_jar"), modRes("block/oak_jar_m"))
-                .addTile(getModTile("jar"))
+                .addTile(ModBlockEntities.JAR::get)
                 .noTab()
                 .addTag(BlockTags.MINEABLE_WITH_AXE)
                 .build();
@@ -165,7 +165,7 @@ public class CommonEveryCompatModule extends SimpleModule {
                 .copyParentDrop()
                 .defaultRecipe()
                 .addNonAnimatedTextureM(modRes("block/oak_desk_drawer"), modRes("block/oak_desk_drawer_m"))
-                .addTile(getModTile("desk_cabinet"))
+                .addTile(ModBlockEntities.DESK_CABINET::get)
                 .noTab()
                 .addTag(BlockTags.MINEABLE_WITH_AXE)
                 .build();

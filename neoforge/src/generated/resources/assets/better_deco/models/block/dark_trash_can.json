@@ -1,0 +1,7 @@
+{
+  "parent": "better_deco:block/trash_can",
+  "textures": {
+    "particle": "minecraft:block/gray_concrete",
+    "texture": "better_deco:block/dark_trash_can"
+  }
+}

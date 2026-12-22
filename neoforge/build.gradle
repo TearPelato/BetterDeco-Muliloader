@@ -26,6 +26,7 @@ neoForge {
         }
         data {
             data()
+            jvmArgument '-XX:-OmitStackTraceInFastThrow'
             programArguments.addAll '--mod', project.mod_id, '--all', '--output', file('src/generated/resources/').getAbsolutePath(), '--existing', file('src/main/resources/').getAbsolutePath()
         }
         server {
@@ -71,8 +72,8 @@ dependencies {
     compileOnly ("net.mehvahdjukaar:everycomp-neoforge:${everycomp_version}:neoforge") { transitive = false }
     compileOnly ("net.mehvahdjukaar:moonlight-neoforge:${moonlight_version}") { transitive = false }
 
-    implementation "curse.maven:every-compat-628539:8680544"
-    implementation "curse.maven:selene-499980:8821083"
+    implementation "curse.maven:every-compat-628539:10458537"
+    implementation "curse.maven:selene-499980:9960768"
     implementation "curse.maven:biomes-o-plenty-220318:7251965"
     implementation "curse.maven:terrablender-neoforge-940057:6054947"
     implementation "curse.maven:glitchcore-955399:5660740"

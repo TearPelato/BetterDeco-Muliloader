@@ -380,6 +380,9 @@ public class CommonBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.TOASTER_LIGHT.get());
         dropSelf(ModBlocks.TOASTER_DARK.get());
 
+        dropSelf(ModBlocks.LIGHT_TRASH_CAN.get());
+        dropSelf(ModBlocks.DARK_TRASH_CAN.get());
+
         dropSelf(ModBlocks.STONE_PATH.get());
         dropSelf(ModBlocks.ANDESITE_PATH.get());
         dropSelf(ModBlocks.GRANITE_PATH.get());
