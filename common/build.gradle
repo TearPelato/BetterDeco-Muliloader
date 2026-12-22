@@ -22,7 +22,8 @@ dependencies {
     compileOnly("net.tearpelato:craftcorelib-common-26.3:${craftcorelib_version}")
     //Dev Experimental version impl of CraftCoreLIB
     //compileOnly fileTree(dir: rootProject.file("libs"), include: "craftcorelib-common-*.jar")
-
+    compileOnly("net.liukrast:blocknet-common-26.3:0.3.0")
+    jarJar("net.liukrast:blocknet-common-26.3:0.3.0")
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
 }
 
