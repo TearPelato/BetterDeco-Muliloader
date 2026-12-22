@@ -427,6 +427,25 @@ public class ModBlockEntities {
 
             });
 
+    public static final ObjectRegistries<BlockEntityType<ChairBlockEntity>> CHAIR =
+            ObjectRegistries.registerBlockEntity(Constants.id("chair"), ChairBlockEntity::new, ()-> new Block[]{
+                    ModBlocks.OAK_CHAIR.get(),
+                    ModBlocks.SPRUCE_CHAIR.get(),
+                    ModBlocks.BIRCH_CHAIR.get(),
+                    ModBlocks.JUNGLE_CHAIR.get(),
+                    ModBlocks.ACACIA_CHAIR.get(),
+                    ModBlocks.DARK_OAK_CHAIR.get(),
+                    ModBlocks.MANGROVE_CHAIR.get(),
+                    ModBlocks.CHERRY_CHAIR.get(),
+                    ModBlocks.BAMBOO_CHAIR.get(),
+                    ModBlocks.CRIMSON_CHAIR.get(),
+                    ModBlocks.WARPED_CHAIR.get(),
+                    ModBlocks.PALE_OAK_CHAIR.get(),
+                    ModBlocks.POPLAR_CHAIR.get()
+
+            });
+
+
     public static final ObjectRegistries<BlockEntityType<ToasterBlockEntity>> TOASTER =
             ObjectRegistries.registerBlockEntity(Constants.id("toaster"), ToasterBlockEntity::new, ()-> new Block[]{
                     ModBlocks.TOASTER_LIGHT.get(),
