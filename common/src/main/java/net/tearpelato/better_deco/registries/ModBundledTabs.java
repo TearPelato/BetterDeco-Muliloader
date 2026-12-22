@@ -1,5 +1,6 @@
 package net.tearpelato.better_deco.registries;
 
+import net.liukrast.blocknet.registry.BlockNetItems;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.tearpelato.better_deco.creative_tabs.BundledTabs;
@@ -29,6 +30,7 @@ public class ModBundledTabs {
             .title(Component.translatable("bundled_tabs.item"))
             .icon(()-> new ItemStack(ModItems.KITCHEN_KNIFE.get()))
             .displayItems((provider, output) -> {
+                output.accept(BlockNetItems.WRENCH.get());
                 output.accept(ModItems.KITCHEN_KNIFE.get());
                 output.accept(ModItems.SLICED_BREAD.get());
                 output.accept(ModItems.COOKED_SLICED_BREAD.get());
