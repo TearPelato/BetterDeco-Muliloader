@@ -3,6 +3,7 @@ package net.tearpelato.better_deco.util;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
 import net.tearpelato.better_deco.Constants;
 
 public class ModTags {
@@ -21,6 +22,15 @@ public class ModTags {
 
         private static TagKey<Item> createTag(String name) {
             return TagKey.create(Registries.ITEM, Constants.id(name));
+        }
+    }
+
+    public static class Blocks {
+        public static final TagKey<Block> TUCKABLE = createTag("tuckable");
+
+
+        private static TagKey<Block> createTag(String name) {
+            return TagKey.create(Registries.BLOCK, Constants.id(name));
         }
     }
 }

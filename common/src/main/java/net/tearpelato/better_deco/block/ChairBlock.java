@@ -15,11 +15,13 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.WoodType;
+import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.tearpelato.better_deco.blockentity.ChairBlockEntity;
 import net.tearpelato.better_deco.entity.custom.SeatEntity;
+import net.tearpelato.better_deco.util.ModTags;
 import net.tearpelato.deco_lib.api.block.furniture.FurnitureHorizontalBlock;
 import net.tearpelato.deco_lib.api.shape.VoxelShapeHelper;
 import org.jspecify.annotations.Nullable;
@@ -86,13 +88,40 @@ public class ChairBlock extends FurnitureHorizontalBlock implements EntityBlock 
     }
 
     @Override
+    protected void neighborChanged(BlockState state, Level level, BlockPos pos, Block block, @Nullable Orientation orientation, boolean p_60514_)
+    {
+        if(!this.canTuck(state, level, pos) && state.getValue(TUCKED))
+        {
+            level.setBlock(pos, state.setValue(TUCKED, false), UPDATE_ALL);
+        }
+    }
+
+    @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        return SeatEntity.create(level,pos, 0.1, player, state.getValue(DIRECTION));
+        if (player.isCrouching()) {
+            if (!this.canTuck(state, level, pos)) {
+                return InteractionResult.PASS;
+            }
+            level.setBlock(pos, state.setValue(TUCKED, !state.getValue(TUCKED)), UPDATE_ALL);
+            return InteractionResult.SUCCESS;
+        }
+
+        if (state.getValue(TUCKED)) {
+            return InteractionResult.CONSUME;
+        }
+
+        return SeatEntity.create(level, pos, 0.1, player, state.getValue(DIRECTION));
     }
 
 
     @Override
     public @Nullable BlockEntity newBlockEntity(BlockPos blockPos, BlockState blockState) {
         return new ChairBlockEntity(blockPos,blockState);
+    }
+
+    protected boolean canTuck(BlockState state, Level level, BlockPos pos)
+    {
+        BlockPos front = pos.relative(state.getValue(DIRECTION).getOpposite());
+        return level.getBlockState(front).is(ModTags.Blocks.TUCKABLE);
     }
 }

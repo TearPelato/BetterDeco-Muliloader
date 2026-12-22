@@ -1,17 +1,32 @@
 {
   "variants": {
-    "facing=east": {
+    "facing=east,tucked=false": {
       "model": "better_deco:block/warped_chair",
       "y": 90
     },
-    "facing=north": {
+    "facing=east,tucked=true": {
+      "model": "better_deco:block/warped_chair",
+      "y": 90
+    },
+    "facing=north,tucked=false": {
       "model": "better_deco:block/warped_chair"
     },
-    "facing=south": {
+    "facing=north,tucked=true": {
+      "model": "better_deco:block/warped_chair"
+    },
+    "facing=south,tucked=false": {
       "model": "better_deco:block/warped_chair",
       "y": 180
     },
-    "facing=west": {
+    "facing=south,tucked=true": {
+      "model": "better_deco:block/warped_chair",
+      "y": 180
+    },
+    "facing=west,tucked=false": {
+      "model": "better_deco:block/warped_chair",
+      "y": 270
+    },
+    "facing=west,tucked=true": {
       "model": "better_deco:block/warped_chair",
       "y": 270
     }

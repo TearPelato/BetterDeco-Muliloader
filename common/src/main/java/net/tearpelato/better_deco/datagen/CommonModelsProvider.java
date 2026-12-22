@@ -20,12 +20,12 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.DoorHingeSide;
 import net.minecraft.world.level.block.state.properties.WoodType;
-import net.tearpelato.craftcorelib.api.datagen.CoreGenerator;
 import net.tearpelato.better_deco.Constants;
 import net.tearpelato.better_deco.block.*;
 import net.tearpelato.better_deco.block.type.MetalType;
 import net.tearpelato.better_deco.block.type.StoneType;
 import net.tearpelato.better_deco.registries.ModBlocks;
+import net.tearpelato.craftcorelib.api.datagen.CoreGenerator;
 
 import java.util.Optional;
 
@@ -1008,11 +1008,15 @@ public class CommonModelsProvider extends CoreGenerator {
         Identifier model = template.create(block, textures, this.context.models()::put);
 
         this.context.blocks().put(block, MultiVariantGenerator.dispatch(block)
-                .with(PropertyDispatch.initial(BlockStateProperties.HORIZONTAL_FACING)
-                        .select(Direction.NORTH, new MultiVariant(WeightedList.of(new Variant(model))).with(VariantMutator.Y_ROT.withValue(Quadrant.R0)))
-                        .select(Direction.SOUTH, new MultiVariant(WeightedList.of(new Variant(model))).with(VariantMutator.Y_ROT.withValue(Quadrant.R180)))
-                        .select(Direction.EAST, new MultiVariant(WeightedList.of(new Variant(model))).with(VariantMutator.Y_ROT.withValue(Quadrant.R90)))
-                        .select(Direction.WEST, new MultiVariant(WeightedList.of(new Variant(model))).with(VariantMutator.Y_ROT.withValue(Quadrant.R270)))));
+                .with(PropertyDispatch.initial(BlockStateProperties.HORIZONTAL_FACING, ChairBlock.TUCKED)
+                        .select(Direction.NORTH,false, new MultiVariant(WeightedList.of(new Variant(model))).with(VariantMutator.Y_ROT.withValue(Quadrant.R0)))
+                        .select(Direction.SOUTH,false, new MultiVariant(WeightedList.of(new Variant(model))).with(VariantMutator.Y_ROT.withValue(Quadrant.R180)))
+                        .select(Direction.EAST,false, new MultiVariant(WeightedList.of(new Variant(model))).with(VariantMutator.Y_ROT.withValue(Quadrant.R90)))
+                        .select(Direction.WEST,false, new MultiVariant(WeightedList.of(new Variant(model))).with(VariantMutator.Y_ROT.withValue(Quadrant.R270)))
+                        .select(Direction.NORTH,true, new MultiVariant(WeightedList.of(new Variant(model))).with(VariantMutator.Y_ROT.withValue(Quadrant.R0)))
+                        .select(Direction.SOUTH,true, new MultiVariant(WeightedList.of(new Variant(model))).with(VariantMutator.Y_ROT.withValue(Quadrant.R180)))
+                        .select(Direction.EAST,true, new MultiVariant(WeightedList.of(new Variant(model))).with(VariantMutator.Y_ROT.withValue(Quadrant.R90)))
+                        .select(Direction.WEST,true, new MultiVariant(WeightedList.of(new Variant(model))).with(VariantMutator.Y_ROT.withValue(Quadrant.R270)))));
 
         this.registerItemWithModel(block, model);
     }

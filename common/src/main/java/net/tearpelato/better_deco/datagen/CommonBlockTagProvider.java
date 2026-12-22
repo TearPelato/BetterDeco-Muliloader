@@ -8,6 +8,7 @@ import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Block;
 import net.tearpelato.better_deco.Constants;
 import net.tearpelato.better_deco.registries.ModBlocks;
+import net.tearpelato.better_deco.util.ModTags;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -271,6 +272,20 @@ public class CommonBlockTagProvider extends TagsProvider<Block> {
 
           ;
 
+          tag(ModTags.Blocks.TUCKABLE)
+                  .add(Constants.getBlockResKey(ModBlocks.OAK_TABLE.get()))
+                  .add(Constants.getBlockResKey(ModBlocks.SPRUCE_TABLE.get()))
+                  .add(Constants.getBlockResKey(ModBlocks.BIRCH_TABLE.get()))
+                  .add(Constants.getBlockResKey(ModBlocks.JUNGLE_TABLE.get()))
+                  .add(Constants.getBlockResKey(ModBlocks.ACACIA_TABLE.get()))
+                  .add(Constants.getBlockResKey(ModBlocks.DARK_OAK_TABLE.get()))
+                  .add(Constants.getBlockResKey(ModBlocks.MANGROVE_TABLE.get()))
+                  .add(Constants.getBlockResKey(ModBlocks.CHERRY_TABLE.get()))
+                  .add(Constants.getBlockResKey(ModBlocks.BAMBOO_TABLE.get()))
+                  .add(Constants.getBlockResKey(ModBlocks.CRIMSON_TABLE.get()))
+                  .add(Constants.getBlockResKey(ModBlocks.WARPED_TABLE.get()))
+                  .add(Constants.getBlockResKey(ModBlocks.PALE_OAK_TABLE.get()))
+                  .add(Constants.getBlockResKey(ModBlocks.POPLAR_TABLE.get()));
 
 
     }
