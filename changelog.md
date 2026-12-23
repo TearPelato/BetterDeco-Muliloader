@@ -11,6 +11,7 @@
 - Reworked network registries and handling with the new API
 - Changed mod Licence: All the code stuffs are under MIT, Assets are under ARR
 - Reworked coloured blocks furniture with new patterns and new palettes
+- Updated Bread texture by Mynameisteno
 
 # Fixes
 - Fixed creative tab order for some blocks
