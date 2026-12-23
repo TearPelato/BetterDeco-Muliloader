@@ -11,7 +11,6 @@ import net.tearpelato.better_deco.blockentity.DigitalClockBlockEntity;
 public class DigitalClockRenderState extends BlockEntityRenderState {
     public Direction facing;
     public FormattedCharSequence timeText;
-    public ChatFormatting color;
     public int colorInt;
     public Level level;
     public BlockPos lightPosition;

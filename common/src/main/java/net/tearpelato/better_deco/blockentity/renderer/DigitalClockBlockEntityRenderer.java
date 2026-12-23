@@ -19,6 +19,7 @@ import net.minecraft.world.phys.Vec3;
 import net.tearpelato.better_deco.block.DigitalClockBlock;
 import net.tearpelato.better_deco.blockentity.DigitalClockBlockEntity;
 import net.tearpelato.better_deco.blockentity.renderer.render_state.DigitalClockRenderState;
+import net.tearpelato.better_deco.blockentity.util.ClockFormat;
 import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 
@@ -51,13 +52,12 @@ public class DigitalClockBlockEntityRenderer implements BlockEntityRenderer<Digi
         if (!(blockState.getBlock() instanceof DigitalClockBlock))
             return;
 
+        state.be = blockEntity;
         state.facing = blockState.getValue(DigitalClockBlock.DIRECTION);
-        state.timeText = FormattedCharSequence.forward(DigitalClockBlockEntity.getFormattedTime(Minecraft.getInstance().level.getGameTime()), Style.EMPTY.withColor(blockEntity.getFromColor(blockEntity.getTextColor())));
-        state.color = DigitalClockBlockEntity.getFromColor(blockEntity.getTextColor());
+        state.timeText = FormattedCharSequence.forward(blockEntity.getFormattedTime(Minecraft.getInstance().level.getGameTime()), Style.EMPTY.withColor(blockEntity.getTextColor()));
         state.lightPosition = blockEntity.getBlockPos();
         state.level = blockEntity.getLevel();
-        state.be = blockEntity;
-        state.colorInt = blockEntity.getFromColorAsInt(blockEntity.getTextColor());
+        state.colorInt = blockEntity.getTextColor();
     }
 
     @Override
@@ -74,7 +74,12 @@ public class DigitalClockBlockEntityRenderer implements BlockEntityRenderer<Digi
         poseStack.translate(-4.2 * 0.0625, -5.0 * 0.0625, 1.55 * 0.0625);
 
         float baseScale = 0.010416667F * 1.5F;
-        poseStack.scale(baseScale, -baseScale, baseScale);
+
+        int textWidth = this.font.width(state.timeText);
+        float maxWidth = 26.5F;
+        float textScale = textWidth > maxWidth ? maxWidth / textWidth : 1.0F;
+
+        poseStack.scale(baseScale * textScale, -baseScale * textScale, baseScale);
 
         Font.PreparedText preparedText = this.font.prepareText(
                 state.timeText, 0, 0, state.colorInt, false, false, 0

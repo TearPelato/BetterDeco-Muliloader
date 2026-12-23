@@ -83,7 +83,7 @@ public class DigitalClockBlock extends FurnitureHorizontalBlock implements Entit
         if (dyeColor != null) {
             if (!level.isClientSide()) {
                 if (level.getBlockEntity(pos) instanceof DigitalClockBlockEntity digitalClock) {
-                    digitalClock.setTextColor(dyeColor);
+                    digitalClock.getTextColor();
                     if (!player.isCreative()) {
                         stack.shrink(1);
                     }
