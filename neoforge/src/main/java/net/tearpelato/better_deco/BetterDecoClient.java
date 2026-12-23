@@ -1,5 +1,8 @@
 package net.tearpelato.better_deco;
 
+import net.liukrast.blocknet.api.client.BlockNetIcon;
+import net.liukrast.blocknet.api.client.BlockNetIcons;
+import net.liukrast.blocknet.api.client.RegisterBlockNetVisualsEvent;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.MenuAccess;
@@ -19,6 +22,7 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import net.neoforged.neoforge.event.OnDatapackSyncEvent;
+import net.tearpelato.better_deco.registries.ModCategories;
 import net.tearpelato.deco_lib.core.registries.helper.ScreenRegister;
 import net.tearpelato.better_deco.block.ToiletBlock;
 import net.tearpelato.better_deco.client.ClientBootstrap;
@@ -117,4 +121,9 @@ public class BetterDecoClient {
         }
     }
 
+    @SubscribeEvent
+    public static void registerBlockNetVisuals(RegisterBlockNetVisualsEvent event) {
+        event.registerIcon(ModCategories.BEHAVIOUR, BlockNetIcons.WRENCH);
+        event.registerIcon(ModCategories.VISUALS, BlockNetIcons.EYE);
+    }
 }
