@@ -12,6 +12,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
+import net.tearpelato.better_deco.block.ChairBlock;
 import net.tearpelato.better_deco.registries.ModBlockEntities;
 import net.tearpelato.better_deco.registries.ModCategories;
 
@@ -20,11 +21,15 @@ import java.util.List;
 public class ChairBlockEntity extends BlockEntity implements BlockNetConfigurable {
     private final BlockNetSettings settings = new BlockNetSettings();
 
-    private final BooleanSetting tucked =  settings.add("tucked", new BooleanSetting(ModCategories.BEHAVIOUR, false));
+    private final BooleanSetting tucked = settings.add("tucked", new BooleanSetting(ModCategories.BEHAVIOUR, false));
 
     public ChairBlockEntity(BlockPos worldPosition, BlockState blockState) {
         super(ModBlockEntities.CHAIR.get(), worldPosition, blockState);
 
+    }
+
+    public boolean allowTucking() {
+        return tucked.get();
     }
 
     @Override
@@ -35,7 +40,10 @@ public class ChairBlockEntity extends BlockEntity implements BlockNetConfigurabl
     @Override
     public void onSettingsChanged() {
         setChanged();
-        level.sendBlockUpdated(worldPosition, getBlockState(), getBlockState(), Block.UPDATE_CLIENTS);
+       if(!tucked.get() && getBlockState().getValue(ChairBlock.TUCKED)) {
+           level.setBlock(worldPosition,getBlockState().setValue(ChairBlock.TUCKED, false), Block.UPDATE_ALL);
+       }
+       level.sendBlockUpdated(worldPosition, getBlockState(),getBlockState(),Block.UPDATE_ALL);
     }
 
     @Override

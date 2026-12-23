@@ -106,10 +106,14 @@ public class ChairBlock extends FurnitureHorizontalBlock implements EntityBlock 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         if (player.isCrouching()) {
-            if (!this.canTuck(state, level, pos)) {
+            boolean tucked = state.getValue(TUCKED);
+            boolean allowed = level.getBlockEntity(pos) instanceof ChairBlockEntity chair
+                    && chair.allowTucking();
+
+            if (!tucked && (!allowed || !this.canTuck(state, level, pos))) {
                 return InteractionResult.PASS;
             }
-            level.setBlock(pos, state.setValue(TUCKED, !state.getValue(TUCKED)), UPDATE_ALL);
+            level.setBlock(pos, state.setValue(TUCKED, !tucked), UPDATE_ALL);
             return InteractionResult.SUCCESS;
         }
 
@@ -126,7 +130,7 @@ public class ChairBlock extends FurnitureHorizontalBlock implements EntityBlock 
         return new ChairBlockEntity(blockPos,blockState);
     }
 
-    protected boolean canTuck(BlockState state, Level level, BlockPos pos)
+    public boolean canTuck(BlockState state, Level level, BlockPos pos)
     {
         BlockPos front = pos.relative(state.getValue(DIRECTION).getOpposite());
         return level.getBlockState(front).is(ModTags.Blocks.TUCKABLE);
