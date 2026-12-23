@@ -28,8 +28,8 @@ dependencies {
     //Dev Experimental version impl of CraftCoreLIB
     //implementation fileTree(dir: rootProject.file("libs"), include: "craftcorelib-fabric-*.jar")
 
-    implementation("net.liukrast:blocknet-fabric-26.3:0.3.0")
-    include("net.liukrast:blocknet-fabric-26.3:0.3.0")
+    implementation("net.liukrast:blocknet-fabric-26.3:0.3.1")
+    include("net.liukrast:blocknet-fabric-26.3:0.3.1")
 
     implementation "fuzs.forgeconfigapiport:forgeconfigapiport-fabric:21.1.6"
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"

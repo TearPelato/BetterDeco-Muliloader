@@ -59,8 +59,8 @@ dependencies {
     implementation("net.tearpelato:craftcorelib-neoforge-26.3:${craftcorelib_version}")
     //Dev Experimental version impl of CraftCoreLIB
     //implementation fileTree(dir: rootProject.file("libs"), include: "craftcorelib-neoforge-*.jar")
-    implementation("net.liukrast:blocknet-neoforge-26.3:0.3.0")
-    jarJar("net.liukrast:blocknet-neoforge-26.3:0.3.0")
+    implementation("net.liukrast:blocknet-neoforge-26.3:0.3.1")
+    jarJar("net.liukrast:blocknet-neoforge-26.3:0.3.1")
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"
     runtimeOnly "mezz.jei:jei-${minecraft_version}-neoforge:${jei_version}"
 
