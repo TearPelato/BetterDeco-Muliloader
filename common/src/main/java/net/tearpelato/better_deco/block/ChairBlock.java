@@ -65,7 +65,14 @@ public class ChairBlock extends FurnitureHorizontalBlock implements EntityBlock 
             shapes.add(FRONT_RIGHT_LEG[direction.get2DDataValue()]);
             shapes.add(BACK_RIGHT_LEG[direction.get2DDataValue()]);
             shapes.add(BACK_LEFT_LEG[direction.get2DDataValue()]);
-            builder.put(state, VoxelShapeHelper.combineAll(shapes));
+           VoxelShape shape = VoxelShapeHelper.combineAll(shapes);
+
+           if(state.getValue(TUCKED)) {
+               Direction toTable = direction.getOpposite();
+               shape = shape.move(toTable.getStepX()*0.5,0,toTable.getStepZ()*0.5);
+           }
+
+           builder.put(state, shape);
         }
         return builder.build();
     }

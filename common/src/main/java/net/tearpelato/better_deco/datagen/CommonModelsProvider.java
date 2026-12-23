@@ -1004,21 +1004,21 @@ public class CommonModelsProvider extends CoreGenerator {
                 .put(TextureSlot.PARTICLE, new Material(Identifier.withDefaultNamespace("block/" + type.name() + "_planks")))
                 .put(TextureSlot.TEXTURE, new Material(Constants.id("block/" + type.name() + "_chair")));
 
-        ModelTemplate template = getModel(Constants.id("block/chair"));
-        Identifier model = template.create(block, textures, this.context.models()::put);
+        Identifier chairModel = new ModelTemplate(Optional.of(Constants.id("block/chair")), Optional.empty(),TextureSlot.TEXTURE, TextureSlot.PARTICLE).create(block, textures, this.context.models()::put);
+        Identifier chairTuckedModel = new ModelTemplate(Optional.of(Constants.id("block/chair_tucked")), Optional.of("_tucked"), TextureSlot.TEXTURE,TextureSlot.PARTICLE).create(block,textures, this.context.models()::put);
 
         this.context.blocks().put(block, MultiVariantGenerator.dispatch(block)
                 .with(PropertyDispatch.initial(BlockStateProperties.HORIZONTAL_FACING, ChairBlock.TUCKED)
-                        .select(Direction.NORTH,false, new MultiVariant(WeightedList.of(new Variant(model))).with(VariantMutator.Y_ROT.withValue(Quadrant.R0)))
-                        .select(Direction.SOUTH,false, new MultiVariant(WeightedList.of(new Variant(model))).with(VariantMutator.Y_ROT.withValue(Quadrant.R180)))
-                        .select(Direction.EAST,false, new MultiVariant(WeightedList.of(new Variant(model))).with(VariantMutator.Y_ROT.withValue(Quadrant.R90)))
-                        .select(Direction.WEST,false, new MultiVariant(WeightedList.of(new Variant(model))).with(VariantMutator.Y_ROT.withValue(Quadrant.R270)))
-                        .select(Direction.NORTH,true, new MultiVariant(WeightedList.of(new Variant(model))).with(VariantMutator.Y_ROT.withValue(Quadrant.R0)))
-                        .select(Direction.SOUTH,true, new MultiVariant(WeightedList.of(new Variant(model))).with(VariantMutator.Y_ROT.withValue(Quadrant.R180)))
-                        .select(Direction.EAST,true, new MultiVariant(WeightedList.of(new Variant(model))).with(VariantMutator.Y_ROT.withValue(Quadrant.R90)))
-                        .select(Direction.WEST,true, new MultiVariant(WeightedList.of(new Variant(model))).with(VariantMutator.Y_ROT.withValue(Quadrant.R270)))));
+                        .select(Direction.NORTH,false, new MultiVariant(WeightedList.of(new Variant(chairModel))).with(VariantMutator.Y_ROT.withValue(Quadrant.R0)))
+                        .select(Direction.SOUTH,false, new MultiVariant(WeightedList.of(new Variant(chairModel))).with(VariantMutator.Y_ROT.withValue(Quadrant.R180)))
+                        .select(Direction.EAST,false, new MultiVariant(WeightedList.of(new Variant(chairModel))).with(VariantMutator.Y_ROT.withValue(Quadrant.R90)))
+                        .select(Direction.WEST,false, new MultiVariant(WeightedList.of(new Variant(chairModel))).with(VariantMutator.Y_ROT.withValue(Quadrant.R270)))
+                        .select(Direction.NORTH,true, new MultiVariant(WeightedList.of(new Variant(chairTuckedModel))).with(VariantMutator.Y_ROT.withValue(Quadrant.R0)))
+                        .select(Direction.SOUTH,true, new MultiVariant(WeightedList.of(new Variant(chairTuckedModel))).with(VariantMutator.Y_ROT.withValue(Quadrant.R180)))
+                        .select(Direction.EAST,true, new MultiVariant(WeightedList.of(new Variant(chairTuckedModel))).with(VariantMutator.Y_ROT.withValue(Quadrant.R90)))
+                        .select(Direction.WEST,true, new MultiVariant(WeightedList.of(new Variant(chairTuckedModel))).with(VariantMutator.Y_ROT.withValue(Quadrant.R270)))));
 
-        this.registerItemWithModel(block, model);
+        this.registerItemWithModel(block, chairModel);
     }
 
     protected void stool(StoolBlock block) {

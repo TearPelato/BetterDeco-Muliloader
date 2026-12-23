@@ -5,21 +5,21 @@
       "y": 90
     },
     "facing=east,tucked=true": {
-      "model": "better_deco:block/birch_chair",
+      "model": "better_deco:block/birch_chair_tucked",
       "y": 90
     },
     "facing=north,tucked=false": {
       "model": "better_deco:block/birch_chair"
     },
     "facing=north,tucked=true": {
-      "model": "better_deco:block/birch_chair"
+      "model": "better_deco:block/birch_chair_tucked"
     },
     "facing=south,tucked=false": {
       "model": "better_deco:block/birch_chair",
       "y": 180
     },
     "facing=south,tucked=true": {
-      "model": "better_deco:block/birch_chair",
+      "model": "better_deco:block/birch_chair_tucked",
       "y": 180
     },
     "facing=west,tucked=false": {
@@ -27,7 +27,7 @@
       "y": 270
     },
     "facing=west,tucked=true": {
-      "model": "better_deco:block/birch_chair",
+      "model": "better_deco:block/birch_chair_tucked",
       "y": 270
     }
   }
