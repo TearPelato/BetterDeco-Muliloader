@@ -527,6 +527,8 @@
   "container.better_deco.shelf": "Shelf",
   "container.better_deco.crate": "Crate",
   "category.better_deco.cutting_board": "Cutting Board",
-  "category.better_deco.toaster": "Toaster"
+  "category.better_deco.toaster": "Toaster",
+  "better_deco.clock_format.h24": "Format: h24",
+  "better_deco.clock_format.h12": "Format: h12"
 
 }

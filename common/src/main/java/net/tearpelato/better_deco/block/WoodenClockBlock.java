@@ -2,7 +2,6 @@ package net.tearpelato.better_deco.block;
 
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
-import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -16,9 +15,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.tearpelato.better_deco.blockentity.WoodenClockBlockEntity;
 import net.tearpelato.deco_lib.api.block.furniture.FurnitureHorizontalBlock;
 import net.tearpelato.deco_lib.api.shape.VoxelShapeHelper;
-import net.tearpelato.better_deco.blockentity.WoodenClockBlockEntity;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -57,15 +56,14 @@ public class WoodenClockBlock extends FurnitureHorizontalBlock implements Entity
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (!level.isClientSide()) {
-            BlockEntity blockEntity = level.getBlockEntity(pos);
-            if(blockEntity instanceof WoodenClockBlockEntity woodenClockBE) {
-                player.sendOverlayMessage(Component.literal(woodenClockBE.getFormattedTime(Minecraft.getInstance().level.getGameTime())));
+        if (!level.isClientSide()
+                && level.getBlockEntity(pos) instanceof WoodenClockBlockEntity clock) {
+            String time = clock.getFormattedTime(level.getDefaultClockTime());
+            int color = clock.getTextColor() & 0xFFFFFF;
 
-            }
+            player.sendOverlayMessage(Component.literal(time).withColor(color));
         }
-
-        return super.useWithoutItem(state, level, pos, player, hitResult);
+        return InteractionResult.SUCCESS;
     }
 
     @Override
