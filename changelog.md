@@ -1,7 +1,6 @@
 # Additions
-- Added office chair
-- Made lamp connect even if their attached to a wall
-- Adjusted several Hitbox
+- Added Office Chairs
+- Added Trash Cans
 
 # Changes
 - Refactored Config registries
@@ -11,6 +10,8 @@
 - Reworked network registries and handling with the new API
 - Changed mod Licence: All the code stuffs are under MIT, Assets are under ARR
 - Reworked coloured blocks furniture with new patterns and new palettes
+- Made lamp connect even if their attached to a wall
+- Adjusted several Hitbox
 - Updated Bread texture by Mynameisteno
 
 # Fixes
@@ -18,3 +19,4 @@
 - Fixed EveryCompat blocks missing some tags
 - Fixed Kitchen Counter rotation on inventories
 - Fixed Cherry Jar getting Crimson texture
+- Fixed EveryCompat error while startup on NeoForge
