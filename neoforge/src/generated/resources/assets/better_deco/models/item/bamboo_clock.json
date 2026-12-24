@@ -1,3 +1,7 @@
 {
-  "parent": "better_deco:block/bamboo_clock"
+  "parent": "better_deco:item/wooden_clock",
+  "textures": {
+    "particle": "minecraft:block/bamboo_planks",
+    "texture": "better_deco:block/bamboo_clock"
+  }
 }

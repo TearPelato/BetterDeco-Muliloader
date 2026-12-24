@@ -132,8 +132,8 @@ public class CommonModelsProvider {
         cuttingBoard(ModBlocks.WARPED_CUTTING_BOARD.get());
 
         registerItemModel(ModItems.KITCHEN_KNIFE.get(),ResourceLocation.withDefaultNamespace("item/handheld"),Constants.id("item/knife"));
-        registerItemModel(ModItems.SLICED_BREAD.get(),ResourceLocation.withDefaultNamespace("item/handheld"),Constants.id("item/sliced_bread"));
-        registerItemModel(ModItems.COOKED_SLICED_BREAD.get(),ResourceLocation.withDefaultNamespace("item/handheld"),Constants.id("item/cooked_sliced_bread"));
+        registerItemModel(ModItems.SLICED_BREAD.get(),ResourceLocation.withDefaultNamespace("item/generated"),Constants.id("item/sliced_bread"));
+        registerItemModel(ModItems.COOKED_SLICED_BREAD.get(),ResourceLocation.withDefaultNamespace("item/generated"),Constants.id("item/cooked_sliced_bread"));
 
         jar(ModBlocks.OAK_JAR.get());
         jar(ModBlocks.SPRUCE_JAR.get());
@@ -1358,6 +1358,10 @@ public class CommonModelsProvider {
         ModelTemplate template = getModel(Constants.id("block/wooden_clock"));
         ResourceLocation model = template.create(block, textures, modelConsumer);
 
+        ModelTemplate itemTemplate = getModel(Constants.id("item/wooden_clock"));
+        ResourceLocation itemModel = itemTemplate.create(ModelLocationUtils.getModelLocation(block.asItem()), textures, modelConsumer);
+
+
         PropertyDispatch dispatch = PropertyDispatch.property(BlockStateProperties.HORIZONTAL_FACING)
                 .select(Direction.NORTH, Variant.variant().with(VariantProperties.MODEL, model).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
                 .select(Direction.SOUTH, Variant.variant().with(VariantProperties.MODEL, model).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R0))
@@ -1365,7 +1369,7 @@ public class CommonModelsProvider {
                 .select(Direction.WEST,  Variant.variant().with(VariantProperties.MODEL, model).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90));
 
         blockStateConsumer.accept(MultiVariantGenerator.multiVariant(block).with(dispatch));
-        registerItemModel(block, model);
+       // registerItemModel(block, itemModel);
     }
 
     private void workbench(WorkbenchBlock block) {

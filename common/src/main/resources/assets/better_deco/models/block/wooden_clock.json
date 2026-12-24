@@ -2,9 +2,6 @@
 	"format_version": "1.21.11",
 	"credit": "Made with Blockbench",
 	"texture_size": [32, 32],
-	"textures": {
-		"particle": "better_deco:block/oak_clock"
-	},
 	"elements": [
 		{
 			"from": [4, 4, 15],
@@ -69,34 +66,6 @@
 				"west": {"uv": [10, 5, 11, 6], "texture": "#texture"},
 				"up": {"uv": [10, 7, 4, 6], "texture": "#texture"},
 				"down": {"uv": [10, 7, 4, 8], "texture": "#texture"}
-			}
-		},
-		{
-			"name": "hand_1",
-			"from": [7, 6, 14.9],
-			"to": [8, 11, 14.9],
-			"rotation": {"angle": 0, "axis": "y", "origin": [6, 7, 15]},
-			"faces": {
-				"north": {"uv": [8, 8, 8.5, 10.5], "texture": "#texture"},
-				"east": {"uv": [0, 0, 0, 2.5], "texture": "#texture"},
-				"south": {"uv": [8.5, 8, 9, 10.5], "texture": "#texture"},
-				"west": {"uv": [0, 0, 0, 2.5], "texture": "#texture"},
-				"up": {"uv": [0.5, 0, 0, 0], "texture": "#texture"},
-				"down": {"uv": [0.5, 0, 0, 0], "texture": "#texture"}
-			}
-		},
-		{
-			"name": "hand_2",
-			"from": [7, 6, 14.9],
-			"to": [8, 9, 14.9],
-			"rotation": {"angle": 0, "axis": "y", "origin": [6, 7, 15]},
-			"faces": {
-				"north": {"uv": [10, 6, 10.5, 7.5], "texture": "#texture"},
-				"east": {"uv": [0, 0, 0, 1.5], "texture": "#texture"},
-				"south": {"uv": [10, 7.5, 10.5, 9], "texture": "#texture"},
-				"west": {"uv": [0, 0, 0, 1.5], "texture": "#texture"},
-				"up": {"uv": [0.5, 0, 0, 0], "texture": "#texture"},
-				"down": {"uv": [0.5, 0, 0, 0], "texture": "#texture"}
 			}
 		}
 	],
