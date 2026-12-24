@@ -798,7 +798,7 @@ public class ModBlocks {
 
     //Tables
     public static final ObjectRegistries<TableBlock> OAK_TABLE = register("oak_table",
-            ()-> new TableBlock(WoodType.OAK,BlockBehaviour.Properties.of().strength(2f).sound(SoundType.WOOD)));
+            ()-> new TableBlock(WoodType.OAK,BlockBehaviour.Properties.of().strength(2f).sound(SoundType.WOOD).noOcclusion()));
     public static final ObjectRegistries<TableBlock> SPRUCE_TABLE = register("spruce_table",
             ()-> new TableBlock(WoodType.SPRUCE,BlockBehaviour.Properties.of().strength(2f).sound(SoundType.WOOD)));
     public static final ObjectRegistries<TableBlock> BIRCH_TABLE = register("birch_table",

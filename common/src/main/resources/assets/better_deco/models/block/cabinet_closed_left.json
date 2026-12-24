@@ -1,4 +1,5 @@
 {
+	"ambientocclusion": "false",
 	"format_version": "1.21.11",
 	"credit": "Model generated using MrCrayfish's Model Creator (https://mrcrayfish.com/tools?id=mc)",
 	"texture_size": [64, 64],

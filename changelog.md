@@ -20,3 +20,4 @@
 - Fixed Kitchen Counter rotation on inventories
 - Fixed Cherry Jar getting Crimson texture
 - Fixed EveryCompat error while startup on NeoForge
+- Fixed some blocks had darker areas when placed

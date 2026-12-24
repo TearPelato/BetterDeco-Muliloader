@@ -1,4 +1,5 @@
 {
+	"ambientocclusion": "false",
 	"render_type": "minecraft:cutout",
 	"format_version": "26.3",
 	"credit": "Made with Blockbench",
