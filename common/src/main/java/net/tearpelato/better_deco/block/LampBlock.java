@@ -23,14 +23,14 @@ import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.tearpelato.deco_lib.api.block.furniture.FurnitureHorizontalBlock;
-import net.tearpelato.deco_lib.api.shape.VoxelShapeHelper;
+import net.tearpelato.craftcorelib.api.world.level.block.BaseHorizontalBlock;
+import net.tearpelato.craftcorelib.api.world.level.client.shape.VoxelShapeHelper;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-public class LampBlock extends FurnitureHorizontalBlock {
+public class LampBlock extends BaseHorizontalBlock {
 
     public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
     private final DyeColor color;

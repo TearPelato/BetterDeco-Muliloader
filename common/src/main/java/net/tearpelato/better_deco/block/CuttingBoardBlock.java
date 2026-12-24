@@ -24,12 +24,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.tearpelato.deco_lib.api.block.furniture.FurnitureHorizontalBlock;
-import net.tearpelato.deco_lib.api.shape.VoxelShapeHelper;
 import net.tearpelato.better_deco.blockentity.CuttingBoardBlockEntity;
 import net.tearpelato.better_deco.recipe.CuttingBoardRecipe;
 import net.tearpelato.better_deco.registries.ModRecipes;
 import net.tearpelato.better_deco.util.ModTags;
+import net.tearpelato.craftcorelib.api.world.level.block.BaseHorizontalBlock;
+import net.tearpelato.craftcorelib.api.world.level.client.shape.VoxelShapeHelper;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -37,7 +37,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-public class CuttingBoardBlock extends FurnitureHorizontalBlock implements EntityBlock {
+public class CuttingBoardBlock extends BaseHorizontalBlock implements EntityBlock {
    private WoodType woodType;
     public CuttingBoardBlock(WoodType type, Properties properties) {
         super(properties);

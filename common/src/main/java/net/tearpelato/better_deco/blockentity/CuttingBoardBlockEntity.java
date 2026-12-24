@@ -12,11 +12,10 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.level.block.state.BlockState;
-import net.tearpelato.deco_lib.api.block_entity.BasicLootBlockEntity;
 import net.tearpelato.better_deco.registries.ModBlockEntities;
+import net.tearpelato.craftcorelib.api.world.level.blockentity.BasicLootBlockEntity;
 
 public class CuttingBoardBlockEntity extends BasicLootBlockEntity {
-
     public CuttingBoardBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.CUTTING_BOARD.get(), pos, state);
     }

@@ -17,14 +17,14 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.tearpelato.deco_lib.api.block.furniture.FurnitureHorizontalBlock;
 import net.tearpelato.better_deco.blockentity.JarBlockEntity;
+import net.tearpelato.craftcorelib.api.world.level.block.BaseHorizontalBlock;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
 import java.util.stream.Collectors;
 
-public class JarBlock extends FurnitureHorizontalBlock implements EntityBlock {
+public class JarBlock extends BaseHorizontalBlock implements EntityBlock {
 
     private WoodType woodType;
 

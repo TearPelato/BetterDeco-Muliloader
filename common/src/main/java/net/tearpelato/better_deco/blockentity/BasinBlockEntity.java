@@ -3,9 +3,9 @@ package net.tearpelato.better_deco.blockentity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
-import net.tearpelato.deco_lib.api.fluid.block_entity.FluidContainerBlockEntity;
 import net.tearpelato.better_deco.ModConfigs;
 import net.tearpelato.better_deco.registries.ModBlockEntities;
+import net.tearpelato.craftcorelib.api.world.level.blockentity.fluid.FluidContainerBlockEntity;
 import org.lwjgl.system.NonnullDefault;
 
 @NonnullDefault

@@ -28,16 +28,16 @@ import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.tearpelato.deco_lib.api.block.furniture.FurnitureHorizontalBlock;
-import net.tearpelato.deco_lib.api.fluid.block_entity.FluidContainerBlockEntity;
-import net.tearpelato.deco_lib.api.fluid.util.FluidInteractionUtil;
-import net.tearpelato.deco_lib.api.shape.VoxelShapeHelper;
 import net.tearpelato.better_deco.blockentity.BasinBlockEntity;
+import net.tearpelato.craftcorelib.api.world.level.block.BaseHorizontalBlock;
+import net.tearpelato.craftcorelib.api.world.level.blockentity.fluid.FluidContainerBlockEntity;
+import net.tearpelato.craftcorelib.api.world.level.client.shape.VoxelShapeHelper;
+import net.tearpelato.craftcorelib.api.world.level.client.util.fluid.FluidInteractionUtil;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
 
-public class BasinBlock extends FurnitureHorizontalBlock implements SimpleWaterloggedBlock, EntityBlock {
+public class BasinBlock extends BaseHorizontalBlock implements SimpleWaterloggedBlock, EntityBlock {
 
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final BooleanProperty HAS_WATER = ModBlockStateProperties.HAS_WATER;

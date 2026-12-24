@@ -14,13 +14,13 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.tearpelato.deco_lib.api.block.furniture.FurnitureHorizontalBlock;
-import net.tearpelato.deco_lib.api.shape.VoxelShapeHelper;
+import net.tearpelato.craftcorelib.api.world.level.block.BaseHorizontalBlock;
+import net.tearpelato.craftcorelib.api.world.level.client.shape.VoxelShapeHelper;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class CoffeeTableBlock extends FurnitureHorizontalBlock
+public class CoffeeTableBlock extends BaseHorizontalBlock
 {
 
     public final ImmutableMap<BlockState, VoxelShape> SHAPES;

@@ -21,18 +21,18 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.tearpelato.craftcorelib.CraftCoreLIBConstants;
-import net.tearpelato.deco_lib.api.block.furniture.block_entity.FurnitureHorizontalEntityBlock;
-import net.tearpelato.deco_lib.api.shape.VoxelShapeHelper;
 import net.tearpelato.better_deco.block.type.MetalType;
 import net.tearpelato.better_deco.blockentity.MicrowaveBlockEntity;
 import net.tearpelato.better_deco.registries.ModBlockEntities;
+import net.tearpelato.craftcorelib.CraftCoreLIBConstants;
+import net.tearpelato.craftcorelib.api.world.level.blockentity.CoreHorizontalBlockEntity;
+import net.tearpelato.craftcorelib.api.world.level.client.shape.VoxelShapeHelper;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.HashMap;
 import java.util.Map;
 
-public class MicrowaveBlock extends FurnitureHorizontalEntityBlock {
+public class MicrowaveBlock extends CoreHorizontalBlockEntity {
     public static final MapCodec<MicrowaveBlock> CODEC = RecordCodecBuilder.mapCodec(builder->{
         return builder.group(MetalType.CODEC.fieldOf("metal_type").forGetter(block-> {
             return block.type;

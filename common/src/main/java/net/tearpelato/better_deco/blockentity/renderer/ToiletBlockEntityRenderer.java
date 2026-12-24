@@ -13,9 +13,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
-import net.tearpelato.deco_lib.api.fluid.renderer.FluidContainerRenderer;
 import net.tearpelato.better_deco.block.ToiletBlock;
 import net.tearpelato.better_deco.blockentity.ToiletBlockEntity;
+import net.tearpelato.craftcorelib.api.world.level.client.renderer.FluidContainerRenderer;
 import org.lwjgl.system.NonnullDefault;
 
 @NonnullDefault

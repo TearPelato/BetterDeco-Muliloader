@@ -17,8 +17,8 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.tearpelato.better_deco.blockentity.DeskCabinetBlockEntity;
-import net.tearpelato.deco_lib.api.block_entity.BasicLootBlockEntity;
-import net.tearpelato.deco_lib.api.shape.VoxelShapeHelper;
+import net.tearpelato.craftcorelib.api.world.level.blockentity.BasicLootBlockEntity;
+import net.tearpelato.craftcorelib.api.world.level.client.shape.VoxelShapeHelper;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;

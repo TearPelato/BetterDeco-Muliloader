@@ -32,19 +32,19 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.tearpelato.deco_lib.api.block.furniture.FurnitureHorizontalBlock;
-import net.tearpelato.deco_lib.api.fluid.block_entity.FluidContainerBlockEntity;
-import net.tearpelato.deco_lib.api.fluid.util.FluidInteractionUtil;
-import net.tearpelato.deco_lib.api.shape.VoxelShapeHelper;
+import net.tearpelato.craftcorelib.api.world.level.block.BaseHorizontalBlock;
 import net.tearpelato.better_deco.blockentity.ToiletBlockEntity;
 import net.tearpelato.better_deco.entity.custom.SeatEntity;
 import net.tearpelato.better_deco.registries.ModEntities;
+import net.tearpelato.craftcorelib.api.world.level.blockentity.fluid.FluidContainerBlockEntity;
+import net.tearpelato.craftcorelib.api.world.level.client.shape.VoxelShapeHelper;
+import net.tearpelato.craftcorelib.api.world.level.client.util.fluid.FluidInteractionUtil;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Arrays;
 import java.util.List;
 
-public class ToiletBlock extends FurnitureHorizontalBlock implements SimpleWaterloggedBlock, EntityBlock {
+public class ToiletBlock extends BaseHorizontalBlock implements SimpleWaterloggedBlock, EntityBlock {
     public static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
     public static final BooleanProperty HAS_WATER = ModBlockStateProperties.HAS_WATER;
     private WoodType woodType;

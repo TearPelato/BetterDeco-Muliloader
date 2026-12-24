@@ -25,14 +25,14 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.tearpelato.craftcorelib.CraftCoreLIBConstants;
-import net.tearpelato.deco_lib.api.block.furniture.FurnitureHorizontalBlock;
-import net.tearpelato.deco_lib.api.shape.VoxelShapeHelper;
+import net.tearpelato.craftcorelib.api.world.level.block.BaseHorizontalBlock;
 import net.tearpelato.better_deco.blockentity.OvenBlockEntity;
 import net.tearpelato.better_deco.registries.ModBlockEntities;
+import net.tearpelato.craftcorelib.api.world.level.client.shape.VoxelShapeHelper;
 import org.jetbrains.annotations.Nullable;
 
 
-public class OvenBlock extends FurnitureHorizontalBlock implements EntityBlock
+public class OvenBlock extends BaseHorizontalBlock implements EntityBlock
 {
     public final ImmutableMap<BlockState, VoxelShape> SHAPES;
     private WoodType woodType;

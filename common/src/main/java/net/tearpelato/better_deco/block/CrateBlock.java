@@ -21,16 +21,16 @@ import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.tearpelato.deco_lib.api.block.furniture.FurnitureHorizontalBlock;
-import net.tearpelato.deco_lib.api.block_entity.BasicLootBlockEntity;
-import net.tearpelato.deco_lib.api.shape.VoxelShapeHelper;
 import net.tearpelato.better_deco.blockentity.CrateBlockEntity;
+import net.tearpelato.craftcorelib.api.world.level.block.BaseHorizontalBlock;
+import net.tearpelato.craftcorelib.api.world.level.blockentity.BasicLootBlockEntity;
+import net.tearpelato.craftcorelib.api.world.level.client.shape.VoxelShapeHelper;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class CrateBlock extends FurnitureHorizontalBlock implements EntityBlock
+public class CrateBlock extends BaseHorizontalBlock implements EntityBlock
 {
     public static final BooleanProperty OPEN = BlockStateProperties.OPEN;
 

@@ -6,8 +6,8 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.tearpelato.deco_lib.api.util.BlockEntityUtil;
 import net.tearpelato.better_deco.registries.ModBlockEntities;
+import net.tearpelato.craftcorelib.api.world.level.client.util.BlockEntityUtils;
 import org.jetbrains.annotations.Nullable;
 
 public class WoodenClockBlockEntity extends BlockEntity {
@@ -35,7 +35,7 @@ public class WoodenClockBlockEntity extends BlockEntity {
     }
 
     public void sync() {
-        BlockEntityUtil.sendUpdate(this);
+        BlockEntityUtils.sendUpdate(this);
         setChanged();
     }
 }

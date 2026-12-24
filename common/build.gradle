@@ -20,8 +20,6 @@ dependencies {
     compileOnly group: 'org.spongepowered', name: 'mixin', version: '0.8.5'
     compileOnly group: 'io.github.llamalad7', name: 'mixinextras-common', version: '0.3.5'
     annotationProcessor group: 'io.github.llamalad7', name: 'mixinextras-common', version: '0.3.5'
-    implementation("net.tearpelato:deco_lib-common-1.21.1:${deco_lib_version}")
-    jarJar("net.tearpelato:deco_lib-common-1.21.1:${deco_lib_version}")
     implementation("net.tearpelato:craftcorelib-common-1.21.1:${craftcorelib_version}")
 
     compileOnly "mezz.jei:jei-${minecraft_version}-common-api:${jei_version}"

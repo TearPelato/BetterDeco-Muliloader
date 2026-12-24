@@ -18,16 +18,16 @@ import net.minecraft.world.level.block.state.properties.*;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.tearpelato.deco_lib.api.block.furniture.FurnitureHorizontalBlock;
-import net.tearpelato.deco_lib.api.shape.VoxelShapeHelper;
 import net.tearpelato.better_deco.blockentity.CabinetBlockEntity;
+import net.tearpelato.craftcorelib.api.world.level.block.BaseHorizontalBlock;
+import net.tearpelato.craftcorelib.api.world.level.client.shape.VoxelShapeHelper;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 
 
-public class CabinetBlock extends FurnitureHorizontalBlock implements EntityBlock {
+public class CabinetBlock extends BaseHorizontalBlock implements EntityBlock {
     public static final BooleanProperty OPEN = BooleanProperty.create("open");
     public static final EnumProperty<DoorHingeSide> HANDLE = BlockStateProperties.DOOR_HINGE;
 

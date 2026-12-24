@@ -59,10 +59,6 @@ public class BundledTabSelector {
         ScreenRenderEvent.SCROLL.register(this::onScroll);
         ScreenRenderEvent.ON_CLOSE.register(this::onClose);
 
-
-
-
-
     }
 
 

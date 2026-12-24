@@ -21,11 +21,11 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
-import net.tearpelato.deco_lib.api.block_entity.BasicLootBlockEntity;
 import net.tearpelato.better_deco.recipe.FreezerRecipe;
 import net.tearpelato.better_deco.registries.ModBlockEntities;
 import net.tearpelato.better_deco.registries.ModRecipes;
 import net.tearpelato.better_deco.screen.custom.FreezerMenu;
+import net.tearpelato.craftcorelib.api.world.level.blockentity.BasicLootBlockEntity;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;

@@ -8,8 +8,8 @@ import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.tearpelato.deco_lib.api.util.BlockEntityUtil;
 import net.tearpelato.better_deco.registries.ModBlockEntities;
+import net.tearpelato.craftcorelib.api.world.level.client.util.BlockEntityUtils;
 import org.jetbrains.annotations.Nullable;
 
 public class DigitalClockBlockEntity extends BlockEntity {
@@ -31,7 +31,6 @@ public class DigitalClockBlockEntity extends BlockEntity {
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        // Salva i dati extra
         tag.putString("TextColor", this.textColor.getName());
     }
 
@@ -47,7 +46,7 @@ public class DigitalClockBlockEntity extends BlockEntity {
     }
 
     public void sync() {
-        BlockEntityUtil.sendUpdate(this);
+        BlockEntityUtils.sendUpdate(this);
         setChanged();
     }
 

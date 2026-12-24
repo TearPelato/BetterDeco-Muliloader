@@ -16,16 +16,16 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.tearpelato.deco_lib.api.block.furniture.FurnitureHorizontalBlock;
-import net.tearpelato.deco_lib.api.shape.VoxelShapeHelper;
+import net.tearpelato.craftcorelib.api.world.level.block.BaseHorizontalBlock;
 import net.tearpelato.better_deco.blockentity.WoodenClockBlockEntity;
+import net.tearpelato.craftcorelib.api.world.level.client.shape.VoxelShapeHelper;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
-public class WoodenClockBlock extends FurnitureHorizontalBlock implements EntityBlock {
+public class WoodenClockBlock extends BaseHorizontalBlock implements EntityBlock {
 
     public final WoodType woodType;
 

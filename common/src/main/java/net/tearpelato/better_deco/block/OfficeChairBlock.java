@@ -25,14 +25,14 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.tearpelato.better_deco.blockentity.OfficeChairBlockEntity;
 import net.tearpelato.better_deco.entity.custom.SeatEntity;
 import net.tearpelato.better_deco.registries.ModBlockEntities;
-import net.tearpelato.deco_lib.api.block.furniture.block_entity.FurnitureHorizontalEntityBlock;
-import net.tearpelato.deco_lib.api.shape.VoxelShapeHelper;
+import net.tearpelato.craftcorelib.api.world.level.blockentity.CoreHorizontalBlockEntity;
+import net.tearpelato.craftcorelib.api.world.level.client.shape.VoxelShapeHelper;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class OfficeChairBlock extends FurnitureHorizontalEntityBlock {
+public class OfficeChairBlock extends CoreHorizontalBlockEntity {
     public static final MapCodec<OfficeChairBlock> CODEC = RecordCodecBuilder.mapCodec(builder->{
         return builder.group(DyeColor.CODEC.fieldOf("dye_color").forGetter(block->{
             return block.color;

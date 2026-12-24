@@ -25,8 +25,6 @@ dependencies {
     }
     modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
-    modImplementation("net.tearpelato:deco_lib-fabric-1.21.1:${deco_lib_version}")
-    include("net.tearpelato:deco_lib-fabric-1.21.1:${deco_lib_version}")
     modImplementation("net.tearpelato:craftcorelib-fabric-1.21.1:${craftcorelib_version}")
 
   /*  modImplementation "curse.maven:menulogue-682371:5705587"

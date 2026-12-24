@@ -25,18 +25,18 @@ import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.tearpelato.deco_lib.api.block.furniture.FurnitureHorizontalBlock;
-import net.tearpelato.deco_lib.api.shape.VoxelShapeHelper;
 import net.tearpelato.better_deco.block.type.MetalType;
 import net.tearpelato.better_deco.blockentity.ToasterBlockEntity;
 import net.tearpelato.better_deco.registries.ModBlockEntities;
+import net.tearpelato.craftcorelib.api.world.level.block.BaseHorizontalBlock;
+import net.tearpelato.craftcorelib.api.world.level.client.shape.VoxelShapeHelper;
 import org.jetbrains.annotations.Nullable;
 
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class ToasterBlock extends FurnitureHorizontalBlock implements EntityBlock {
+public class ToasterBlock extends BaseHorizontalBlock implements EntityBlock {
 
     public final ImmutableMap<BlockState, VoxelShape> SHAPES;
     public final MetalType type;
