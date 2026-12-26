@@ -14,6 +14,7 @@
 - Made lamp connect even if their attached to a wall
 - Adjusted several Hitbox
 - Updated Bread texture by Mynameisteno
+- Shift-RightClick on a block with fluid now drains the fluid inside
 
 # Fixes
 - Fixed creative tab order for some blocks

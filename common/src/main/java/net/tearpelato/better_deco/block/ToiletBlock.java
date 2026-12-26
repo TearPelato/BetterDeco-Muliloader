@@ -119,6 +119,10 @@ public class ToiletBlock extends BaseHorizontalBlock implements SimpleWaterlogge
         if (world.isClientSide) return ItemInteractionResult.SUCCESS;
         BlockEntity be = world.getBlockEntity(pos);
         if (!(be instanceof ToiletBlockEntity sink)) return ItemInteractionResult.FAIL;
+        if (stack.isEmpty() && player.isCrouching()) {
+            sink.drain();
+            return ItemInteractionResult.sidedSuccess(world.isClientSide);
+        }
 
         if (isEmptyBucket) return handleBucket(sink, player, hand, stack);
         return fillFromItemStack(sink, player, hand, stack);

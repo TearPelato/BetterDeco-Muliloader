@@ -148,7 +148,10 @@ public class BathBlock extends BaseHorizontalBlock implements SimpleWaterloggedB
         if (world.isClientSide) return ItemInteractionResult.SUCCESS;
         BlockEntity be = world.getBlockEntity(pos);
         if (!(be instanceof BathBlockEntity sink)) return ItemInteractionResult.FAIL;
-
+        if (stack.isEmpty() && player.isCrouching()) {
+            sink.drain();
+            return ItemInteractionResult.sidedSuccess(world.isClientSide);
+        }
         if (stack.isEmpty()) return fillFromNearbyFluid(sink, world, pos);
         Item item = stack.getItem();
         if (item == Items.BUCKET) return handleBucket(sink, player, hand, stack);
