@@ -38,6 +38,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.tearpelato.better_deco.blockentity.BathBlockEntity;
+import net.tearpelato.better_deco.entity.custom.SeatEntity;
 import net.tearpelato.craftcorelib.api.world.level.block.BaseHorizontalBlock;
 import net.tearpelato.craftcorelib.api.world.level.blockentity.fluid.FluidContainerBlockEntity;
 import net.tearpelato.craftcorelib.api.world.level.client.shape.VoxelShapeHelper;
@@ -140,7 +141,7 @@ public class BathBlock extends BaseHorizontalBlock implements SimpleWaterloggedB
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        return InteractionResult.PASS;
+        return SeatEntity.create(level, pos, -0.1, player, state.getValue(DIRECTION));
     }
 
     @Override

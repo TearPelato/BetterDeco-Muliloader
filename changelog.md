@@ -15,6 +15,7 @@
 - Adjusted several Hitbox
 - Updated Bread texture by Mynameisteno
 - Shift-RightClick on a block with fluid now drains the fluid inside
+- Allow Players to sit inside bath blocks
 
 # Fixes
 - Fixed creative tab order for some blocks
