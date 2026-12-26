@@ -1,17 +1,11 @@
 package net.tearpelato.better_deco;
 
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.gui.screens.Screen;
-import net.minecraft.client.gui.screens.inventory.MenuAccess;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.resources.model.ModelResourceLocation;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.inventory.AbstractContainerMenu;
-import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.DyeColor;
 import net.minecraft.world.level.Level;
 import net.neoforged.api.distmarker.Dist;
@@ -22,16 +16,16 @@ import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.*;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import net.tearpelato.better_deco.block.ToiletBlock;
+import net.tearpelato.better_deco.blockentity.renderer.*;
 import net.tearpelato.better_deco.blockentity.renderer.camera.OfficeChairCamera;
 import net.tearpelato.better_deco.client.ClientBootstrap;
 import net.tearpelato.better_deco.client.model.ModModels;
 import net.tearpelato.better_deco.client.model.impl.ClientModelAccess;
 import net.tearpelato.better_deco.compat.everycomp.CommonEveryCompatModule;
+import net.tearpelato.better_deco.entity.client.SeatRender;
 import net.tearpelato.better_deco.entity.custom.SeatEntity;
-import net.tearpelato.better_deco.registries.ModKeybinds;
-import net.tearpelato.better_deco.registries.ModSounds;
-import net.tearpelato.deco_lib.core.registries.helper.ScreenRegister;
-import org.apache.commons.lang3.function.TriFunction;
+import net.tearpelato.better_deco.registries.*;
+import net.tearpelato.better_deco.screen.custom.*;
 
 @EventBusSubscriber(modid = Constants.MOD_ID, value = Dist.CLIENT)
 public class BetterDecoClient {
@@ -57,20 +51,15 @@ public class BetterDecoClient {
     @SubscribeEvent
     private static void onRegisterRenderers(EntityRenderersEvent.RegisterRenderers event)
     {
-        ClientBootstrap.registerEntityRenderers(event::registerEntityRenderer);
-        ClientBootstrap.registerBlockEntityRenderers(event::registerBlockEntityRenderer);
+        event.registerEntityRenderer(ModEntities.SEAT_ENTITY.get(), SeatRender::new);
+        registerBlockEntityRenderer(event);
     }
 
 
     @SubscribeEvent
     private static void onRegisterMenuScreens(RegisterMenuScreensEvent event)
     {
-        ClientBootstrap.registerScreens(new ScreenRegister() {
-            @Override
-            public <T extends AbstractContainerMenu, U extends Screen & MenuAccess<T>> void apply(MenuType<T> type, TriFunction<T, Inventory, Component, U> factory) {
-                event.register(type, factory::apply);
-            }
-        });
+        registerScreens(event);
     }
 
     @SubscribeEvent
@@ -108,4 +97,37 @@ public class BetterDecoClient {
     public static void onFrame(RenderFrameEvent.Pre event) {
         OfficeChairCamera.frame(Minecraft.getInstance());
     }
+
+
+
+    public static void registerBlockEntityRenderer(EntityRenderersEvent.RegisterRenderers event){
+        event.registerBlockEntityRenderer(ModBlockEntities.GLASS_TECQUE.get(), TecqueBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.KITCHEN_SINK.get(), KitchenSinkBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.SHELF_BE.get(), ShelfBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.DIGITAL_CLOCK.get(), DigitalClockBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.MICROWAVE.get(), MicrowaveBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.CUTTING_BOARD.get(), CuttingBoardBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.JAR.get(), JarBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.BASIN.get(), BasinBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.TOILET.get(), ToiletBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.BATH.get(), BathBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.TOASTER.get(), ToasterBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.OFFICE_CHAIR.get(), OfficeChairBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.WOODEN_CLOCK.get(), WoodenClockBlockEntityRenderer::new);
+    }
+    
+    public static void registerScreens(RegisterMenuScreensEvent event) {
+        event.register(ModMenuTypes.TECQUE_MENU.get(), TecqueScreen::new);
+        event.register(ModMenuTypes.FURNI_WORKBENCH.get(), WorkbenchScreen::new);
+        event.register(ModMenuTypes.SHELF_MENU.get(), ShelfScreen::new);
+        event.register(ModMenuTypes.MICROWAVE_MENU.get(), MicrowaveScreen::new);
+        event.register(ModMenuTypes.OVEN_MENU.get(), OvenScreen::new);
+        event.register(ModMenuTypes.FREEZER_MENU.get(), FreezerScreen::new);
+        event.register(ModMenuTypes.TRASH_CAN_MENU.get(), TrashCanScreen::new);
+        
+        
+        
+    }
+
+
 }
