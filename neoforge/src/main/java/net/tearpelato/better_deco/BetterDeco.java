@@ -24,6 +24,7 @@ public class BetterDeco {
         ModSounds.init();
         ModRecipes.init();
         ModConfigs.init();
+        ModTriggers.init();
 
         eventBus.addListener(this::register);
 

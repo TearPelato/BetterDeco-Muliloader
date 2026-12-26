@@ -12,7 +12,7 @@
     }
   },
   "display": {
-    "background": "better_deco:",
+    "background": "better_deco:textures/gui/advancement/background/oak.png",
     "description": {
       "translate": "advancement.better_deco.craft_workbench.description"
     },

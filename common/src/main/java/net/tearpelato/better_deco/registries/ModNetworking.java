@@ -2,8 +2,11 @@ package net.tearpelato.better_deco.registries;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.crafting.RecipeHolder;
+import net.tearpelato.better_deco.block.ToiletBlock;
 import net.tearpelato.better_deco.network.message.CraftRecipePayload;
+import net.tearpelato.better_deco.network.message.SeatKeyPayload;
 import net.tearpelato.better_deco.network.message.SelectRecipePayload;
 import net.tearpelato.better_deco.network.message.SyncCraftableRecipesPayload;
 import net.tearpelato.better_deco.recipe.WorkbenchRecipe;
@@ -51,5 +54,16 @@ public class ModNetworking {
 
                 }))
                 .register();
+
+        NetworkBuilder.create(SeatKeyPayload.TYPE, SeatKeyPayload.CODEC)
+                .handleServer((packet,ctx)-> ctx.enqueue(()->{
+                    ServerPlayer player = ctx.serverPlayer();
+                    Entity seat = player.getVehicle();
+                    if (seat != null && player.level().getBlockState(seat.blockPosition()).getBlock() instanceof ToiletBlock) {
+                        ModTriggers.SIT_KEY.get().trigger(player);
+                    }
+                }))
+                .register();
+
     }
 }

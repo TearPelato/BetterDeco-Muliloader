@@ -1,6 +1,7 @@
 # Additions
 - Added Office Chairs
 - Added Trash Cans
+- New Advancements
 
 # Changes
 - Refactored Config registries
@@ -21,3 +22,4 @@
 - Fixed Cherry Jar getting Crimson texture
 - Fixed EveryCompat error while startup on NeoForge
 - Fixed some blocks had darker areas when placed
+- Fixed Advancement Background

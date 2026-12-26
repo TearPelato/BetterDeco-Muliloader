@@ -14,6 +14,7 @@ import net.neoforged.fml.ModList;
 import net.neoforged.fml.common.EventBusSubscriber;
 import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
 import net.neoforged.neoforge.client.event.*;
+import net.neoforged.neoforge.network.PacketDistributor;
 import net.neoforged.neoforge.registries.RegisterEvent;
 import net.tearpelato.better_deco.block.ToiletBlock;
 import net.tearpelato.better_deco.blockentity.renderer.*;
@@ -24,6 +25,7 @@ import net.tearpelato.better_deco.client.model.impl.ClientModelAccess;
 import net.tearpelato.better_deco.compat.everycomp.CommonEveryCompatModule;
 import net.tearpelato.better_deco.entity.client.SeatRender;
 import net.tearpelato.better_deco.entity.custom.SeatEntity;
+import net.tearpelato.better_deco.network.message.SeatKeyPayload;
 import net.tearpelato.better_deco.registries.*;
 import net.tearpelato.better_deco.screen.custom.*;
 
@@ -87,7 +89,9 @@ public class BetterDecoClient {
 
                 if (level.getBlockState(seatPos).getBlock() instanceof ToiletBlock) {
                     player.playSound(ModSounds.FART.get(), 0.5f, 1.0f);
+                    PacketDistributor.sendToServer(SeatKeyPayload.INSTANCE);
                 }
+
             }
         }
         OfficeChairCamera.tick(mc);

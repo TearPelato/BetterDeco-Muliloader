@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientLifecycleEvents;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
 import net.fabricmc.fabric.api.client.model.loading.v1.ModelLoadingPlugin;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.WorldRenderEvents;
 import net.minecraft.client.Minecraft;
@@ -25,6 +26,7 @@ import net.tearpelato.better_deco.client.model.ModModels;
 import net.tearpelato.better_deco.client.model.impl.ClientModelAccess;
 import net.tearpelato.better_deco.entity.client.SeatRender;
 import net.tearpelato.better_deco.entity.custom.SeatEntity;
+import net.tearpelato.better_deco.network.message.SeatKeyPayload;
 import net.tearpelato.better_deco.registries.*;
 import net.tearpelato.better_deco.screen.custom.*;
 import net.tearpelato.better_deco.util.CutoutRenderLayerBlocks;
@@ -65,6 +67,7 @@ public class BetterDecoClient implements ClientModInitializer {
 
                 if (level.getBlockState(seatPos).getBlock() instanceof ToiletBlock) {
                     player.playSound(ModSounds.FART.get(), 0.5f, 1.0f);
+                    ClientPlayNetworking.send(SeatKeyPayload.INSTANCE);
                 }
             }
         }

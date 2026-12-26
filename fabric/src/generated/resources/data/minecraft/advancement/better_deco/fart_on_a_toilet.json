@@ -1,0 +1,27 @@
+{
+  "parent": "minecraft:better_deco/craft_workbench",
+  "criteria": {
+    "fart_on_a_toilet": {
+      "trigger": "better_deco:seat_key"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.better_deco.fart_on_a_toilet.desc"
+    },
+    "hidden": true,
+    "icon": {
+      "count": 1,
+      "id": "better_deco:oak_toilet"
+    },
+    "title": {
+      "translate": "advancement.better_deco.fart_on_a_toilet"
+    }
+  },
+  "requirements": [
+    [
+      "fart_on_a_toilet"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

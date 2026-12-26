@@ -24,6 +24,7 @@ public class BetterDeco implements ModInitializer {
         ModSounds.init();
         ModRecipes.init();
         ModConfigs.init();
+        ModTriggers.init();
 
         ObjectRegistries.createAll(Constants.MOD_ID);
 

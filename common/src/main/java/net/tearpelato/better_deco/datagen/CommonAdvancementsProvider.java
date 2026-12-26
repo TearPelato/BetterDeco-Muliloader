@@ -12,10 +12,13 @@ import net.minecraft.data.advancements.AdvancementSubProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.tearpelato.better_deco.Constants;
+import net.tearpelato.better_deco.datagen.custom.SeatKeyTrigger;
 import net.tearpelato.better_deco.registries.ModBlocks;
+import net.tearpelato.better_deco.registries.ModTriggers;
 import net.tearpelato.better_deco.util.ModTags;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.Consumer;
 
@@ -32,7 +35,7 @@ public class CommonAdvancementsProvider extends AdvancementProvider {
                     ModBlocks.WORKBENCH.get(),
                     Component.translatable("advancement.better_deco.craft_workbench.title"),
                     Component.translatable("advancement.better_deco.craft_workbench.description"),
-                    Constants.id(""),
+                    Constants.id("textures/gui/advancement/background/oak.png"),
                     AdvancementType.TASK,
                     true,
                     true,
@@ -70,6 +73,16 @@ public class CommonAdvancementsProvider extends AdvancementProvider {
                             ItemPredicate.Builder.item().of(ModTags.Items.ELECTRONIC_FURNITURES).build()))
                     .save(consumer, "better_deco/craft_electronic_furnitures");
 
+
+            AdvancementHolder fart = Advancement.Builder.advancement()
+                    .parent(root)
+                    .display(ModBlocks.OAK_TOILET.get(),
+                            Component.translatable("advancement.better_deco.fart_on_a_toilet"),
+                            Component.translatable("advancement.better_deco.fart_on_a_toilet.desc"),
+                            null, AdvancementType.TASK,true,true,true)
+                    .addCriterion("fart_on_a_toilet", ModTriggers.SIT_KEY.get().createCriterion(
+                            new SeatKeyTrigger.TriggerInstance(Optional.empty())
+                    )).save(consumer, "better_deco/fart_on_a_toilet");
 
         }
     }

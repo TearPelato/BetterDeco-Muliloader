@@ -543,6 +543,8 @@
   "container.better_deco.trash_can": "Trash Can",
   "container.better_deco.trash_can.button.clear": "Clear",
   "container.better_deco.trash_can.clear.button.disabled": "Clear Disabled",
-  "container.better_deco.trash_can.clear.button.enabled": "Clear Enabled"
+  "container.better_deco.trash_can.clear.button.enabled": "Clear Enabled",
+  "advancement.better_deco.fart_on_a_toilet": "Mysterious Sound",
+  "advancement.better_deco.fart_on_a_toilet.desc": "Sit on a toilet and fart with G key"
 
 }

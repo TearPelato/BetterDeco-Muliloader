@@ -42,8 +42,7 @@
     "fabric-api": "*",
     "minecraft": "${minecraft_version}",
     "java": ">=${java_version}",
-    "craftcorelib": ">=${craftcorelib_version}",
-    "deco_lib": ">=${deco_lib_version}"
+    "craftcorelib": ">=${craftcorelib_version}"
   },
 
   "custom": {
