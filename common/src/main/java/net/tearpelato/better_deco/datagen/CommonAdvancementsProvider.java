@@ -6,11 +6,13 @@ import net.minecraft.advancements.AdvancementType;
 import net.minecraft.advancements.critereon.InventoryChangeTrigger;
 import net.minecraft.advancements.critereon.ItemPredicate;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.advancements.AdvancementProvider;
 import net.minecraft.data.advancements.AdvancementSubProvider;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
 import net.tearpelato.better_deco.Constants;
 import net.tearpelato.better_deco.datagen.custom.SeatKeyTrigger;
 import net.tearpelato.better_deco.registries.ModBlocks;
@@ -30,6 +32,12 @@ public class CommonAdvancementsProvider extends AdvancementProvider {
     public static class BetterDecoAdvancements implements AdvancementSubProvider {
         @Override
         public void generate(HolderLookup.Provider provider, Consumer<AdvancementHolder> consumer) {
+            Item[] furnitures = BuiltInRegistries.BLOCK.stream()
+                    .filter(block-> block !=ModBlocks.WORKBENCH.get())
+                    .map(Block::asItem)
+                    .toArray(Item[]::new);
+
+
 
             AdvancementHolder root = Advancement.Builder.recipeAdvancement().display(
                     ModBlocks.WORKBENCH.get(),
@@ -55,12 +63,7 @@ public class CommonAdvancementsProvider extends AdvancementProvider {
                             true,true,false
             )
                     .addCriterion("craftFurniture", InventoryChangeTrigger.TriggerInstance.hasItems(
-                            ItemPredicate.Builder.item().of(
-                                    ModBlocks.BLOCKS.stream()
-                                            .filter(entry-> entry!= ModBlocks.WORKBENCH)
-                                            .map(entry -> entry.get().asItem())
-                                            .toArray(Item[]::new)
-                            ).build()))
+                            ItemPredicate.Builder.item().of(furnitures).build()))
                     .save(consumer, "better_deco/craft_furniture");
 
             AdvancementHolder craft_electronic_furnitures = Advancement.Builder.advancement()

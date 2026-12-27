@@ -1,0 +1,7 @@
+{
+  "parent": "better_deco:block/cooker",
+  "textures": {
+    "particle": "minecraft:",
+    "texture": "better_deco:block/light_cooker"
+  }
+}

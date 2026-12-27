@@ -23,9 +23,14 @@ public class ModBlocks {
 
     public static final ObjectRegistries<TrashCanBlock> LIGHT_TRASH_CAN = ObjectRegistries.registerBlock(Constants.id("light_trash_can"),
             ()-> new TrashCanBlock(MetalType.LIGHT,BlockBehaviour.Properties.of().strength(2.0F).sound(SoundType.METAL).mapColor(MapColor.METAL)));
-
     public static final ObjectRegistries<TrashCanBlock> DARK_TRASH_CAN = ObjectRegistries.registerBlock(Constants.id("dark_trash_can"),
             ()-> new TrashCanBlock(MetalType.DARK,BlockBehaviour.Properties.of().strength(2.0F).sound(SoundType.METAL).mapColor(MapColor.METAL)));
+
+    public static final ObjectRegistries<CookerBlock> LIGHT_COOKER = ObjectRegistries.registerBlock(Constants.id("light_cooker"),
+            ()-> new CookerBlock(MetalType.LIGHT, BlockBehaviour.Properties.of().strength(1.5f).sound(SoundType.METAL).mapColor(MapColor.METAL)));
+    public static final ObjectRegistries<CookerBlock> DARK_COOKER = ObjectRegistries.registerBlock(Constants.id("dark_cooker"),
+            ()-> new CookerBlock(MetalType.DARK, BlockBehaviour.Properties.of().strength(1.5f).sound(SoundType.METAL).mapColor(MapColor.METAL)));
+
 
 
     public static final ObjectRegistries<WorkbenchBlock> WORKBENCH = register("workbench",

@@ -116,8 +116,12 @@ public class CommonModelsProvider {
         fridge(ModBlocks.FRIDGE_DARK.get());
         toaster(ModBlocks.TOASTER_LIGHT.get());
         toaster(ModBlocks.TOASTER_DARK.get());
+
         this.trashCan(ModBlocks.LIGHT_TRASH_CAN.get());
         this.trashCan(ModBlocks.DARK_TRASH_CAN.get());
+
+        this.cooker(ModBlocks.LIGHT_COOKER.get());
+        this.cooker(ModBlocks.DARK_COOKER.get());
 
         cuttingBoard(ModBlocks.OAK_CUTTING_BOARD.get());
         cuttingBoard(ModBlocks.SPRUCE_CUTTING_BOARD.get());
@@ -1566,6 +1570,25 @@ public class CommonModelsProvider {
         blockStateConsumer.accept(MultiVariantGenerator.multiVariant(block).with(dispatch));
         registerItemModel(block, model);
 
+    }
+
+    private void cooker(CookerBlock block) {
+        MetalType type = block.getType();
+        TextureMapping textures = new TextureMapping();
+        textures.put(TextureSlot.PARTICLE, ResourceLocation.withDefaultNamespace(""));
+        textures.put(TextureSlot.TEXTURE, Constants.id("block/"+type.getName()+"_cooker"));
+
+        ModelTemplate template = getModel(Constants.id("block/cooker"));
+        ResourceLocation model = template.create(block,textures,modelConsumer);
+
+        PropertyDispatch dispatch = PropertyDispatch.property(BlockStateProperties.HORIZONTAL_FACING)
+                .select(Direction.NORTH, Variant.variant().with(VariantProperties.MODEL,model).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
+                .select(Direction.SOUTH, Variant.variant().with(VariantProperties.MODEL,model).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R0))
+                .select(Direction.EAST, Variant.variant().with(VariantProperties.MODEL,model).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
+                .select(Direction.WEST, Variant.variant().with(VariantProperties.MODEL,model).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90));
+
+        blockStateConsumer.accept(MultiVariantGenerator.multiVariant(block).with(dispatch));
+        registerItemModel(block, model);
     }
 
 

@@ -7,6 +7,7 @@ import net.minecraft.data.tags.IntrinsicHolderTagsProvider;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.world.level.block.Block;
 import net.tearpelato.better_deco.registries.ModBlocks;
+import net.tearpelato.better_deco.util.ModTags;
 
 import java.util.concurrent.CompletableFuture;
 
@@ -448,7 +449,64 @@ public class CommonBlockTagProvider extends IntrinsicHolderTagsProvider<Block> {
 
           ;
 
+        tag(ModTags.Blocks.COOKER_PLACEABLE)
+                .add(ModBlocks.OAK_KITCHEN_COUNTER.get())
+                .add(ModBlocks.SPRUCE_KITCHEN_COUNTER.get())
+                .add(ModBlocks.BIRCH_KITCHEN_COUNTER.get())
+                .add(ModBlocks.JUNGLE_KITCHEN_COUNTER.get())
+                .add(ModBlocks.ACACIA_KITCHEN_COUNTER.get())
+                .add(ModBlocks.DARK_OAK_KITCHEN_COUNTER.get())
+                .add(ModBlocks.MANGROVE_KITCHEN_COUNTER.get())
+                .add(ModBlocks.CHERRY_KITCHEN_COUNTER.get())
+                .add(ModBlocks.BAMBOO_KITCHEN_COUNTER.get())
+                .add(ModBlocks.CRIMSON_KITCHEN_COUNTER.get())
+                .add(ModBlocks.WARPED_KITCHEN_COUNTER.get())
+                .add(ModBlocks.OAK_OVEN.get())
+                .add(ModBlocks.SPRUCE_OVEN.get())
+                .add(ModBlocks.BIRCH_OVEN.get())
+                .add(ModBlocks.JUNGLE_OVEN.get())
+                .add(ModBlocks.ACACIA_OVEN.get())
+                .add(ModBlocks.DARK_OAK_OVEN.get())
+                .add(ModBlocks.MANGROVE_OVEN.get())
+                .add(ModBlocks.CHERRY_OVEN.get())
+                .add(ModBlocks.BAMBOO_OVEN.get())
+                .add(ModBlocks.CRIMSON_OVEN.get())
+                .add(ModBlocks.WARPED_OVEN.get())
 
+                .add(ModBlocks.WHITE_KITCHEN_COUNTER.get())
+                .add(ModBlocks.LIGHT_GRAY_KITCHEN_COUNTER.get())
+                .add(ModBlocks.GRAY_KITCHEN_COUNTER.get())
+                .add(ModBlocks.BLACK_KITCHEN_COUNTER.get())
+                .add(ModBlocks.BROWN_KITCHEN_COUNTER.get())
+                .add(ModBlocks.RED_KITCHEN_COUNTER.get())
+                .add(ModBlocks.ORANGE_KITCHEN_COUNTER.get())
+                .add(ModBlocks.YELLOW_KITCHEN_COUNTER.get())
+                .add(ModBlocks.LIME_KITCHEN_COUNTER.get())
+                .add(ModBlocks.GREEN_KITCHEN_COUNTER.get())
+                .add(ModBlocks.CYAN_KITCHEN_COUNTER.get())
+                .add(ModBlocks.LIGHT_BLUE_KITCHEN_COUNTER.get())
+                .add(ModBlocks.BLUE_KITCHEN_COUNTER.get())
+                .add(ModBlocks.PURPLE_KITCHEN_COUNTER.get())
+                .add(ModBlocks.MAGENTA_KITCHEN_COUNTER.get())
+                .add(ModBlocks.PINK_KITCHEN_COUNTER.get())
+                .add(ModBlocks.WHITE_OVEN.get())
+                .add(ModBlocks.LIGHT_GRAY_OVEN.get())
+                .add(ModBlocks.GRAY_OVEN.get())
+                .add(ModBlocks.BLACK_OVEN.get())
+                .add(ModBlocks.BROWN_OVEN.get())
+                .add(ModBlocks.RED_OVEN.get())
+                .add(ModBlocks.ORANGE_OVEN.get())
+                .add(ModBlocks.YELLOW_OVEN.get())
+                .add(ModBlocks.LIME_OVEN.get())
+                .add(ModBlocks.GREEN_OVEN.get())
+                .add(ModBlocks.CYAN_OVEN.get())
+                .add(ModBlocks.LIGHT_BLUE_OVEN.get())
+                .add(ModBlocks.BLUE_OVEN.get())
+                .add(ModBlocks.PURPLE_OVEN.get())
+                .add(ModBlocks.MAGENTA_OVEN.get())
+                .add(ModBlocks.PINK_OVEN.get())
+                
+                ;
 
     }
 }

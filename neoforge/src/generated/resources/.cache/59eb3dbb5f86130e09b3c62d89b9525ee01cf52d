@@ -1,4 +1,4 @@
-// 1.21.1	2026-12-20T20:01:26.4261757	Loot Tables
+// 1.21.1	2026-12-27T23:55:17.210338	Loot Tables
 c960760c1f59c9357137ea82119a6aad0ee1e688 data/better_deco/loot_table/blocks/acacia_basin.json
 fceb576f27dd459dbe9f7a6db8922c82f60b608e data/better_deco/loot_table/blocks/acacia_bath.json
 a3a550e985f91cd952484fe2aba00e9eee359c7a data/better_deco/loot_table/blocks/acacia_bedside.json
@@ -145,6 +145,7 @@ b5120f010f0110ad97be978c7a0e809478550627 data/better_deco/loot_table/blocks/cyan
 21267896165da853429fad81630276f20afde499 data/better_deco/loot_table/blocks/cyan_sink.json
 fac5119e0c5bde27b5b7d58a2bf534282d8b3398 data/better_deco/loot_table/blocks/cyan_sofa.json
 dd58fcfe112ea53fb92e0ef36842cffaa26cd8d3 data/better_deco/loot_table/blocks/cyan_stool.json
+306787d4205a60b1c5d4a32f6c2434ec266a437a data/better_deco/loot_table/blocks/dark_cooker.json
 49bd29700a1d9e173f2b1024355dc1d34b778e7e data/better_deco/loot_table/blocks/dark_oak_basin.json
 b349facd19732f072898d90a020dc5cd42e20ba4 data/better_deco/loot_table/blocks/dark_oak_bath.json
 0fd4c842ac2e2685f392d150c4831c10f4c265be data/better_deco/loot_table/blocks/dark_oak_bedside.json
@@ -223,6 +224,7 @@ e063066c36335607e7290250f65df7a08dc9a136 data/better_deco/loot_table/blocks/ligh
 75b4268a00bef0b980c904827ad86849f733ebdb data/better_deco/loot_table/blocks/light_blue_sink.json
 b77cc6b1302ea5b72f2b59ed0a616e7538f95920 data/better_deco/loot_table/blocks/light_blue_sofa.json
 d22ee36845b23f5eb699ba774db859b1c5949afa data/better_deco/loot_table/blocks/light_blue_stool.json
+37f8d3ad4b5594bb90fb16fa054e0a71c8c2f761 data/better_deco/loot_table/blocks/light_cooker.json
 963b53585918f06123ce0cff03887ff630a9cc85 data/better_deco/loot_table/blocks/light_gray_cabinet.json
 9a3aeff15d7b177e1cfa2b5c6b11e00543fb5e11 data/better_deco/loot_table/blocks/light_gray_digital_clock.json
 1805bf16cc05334d3f0d0b65db826f8e54310da3 data/better_deco/loot_table/blocks/light_gray_kitchen_counter.json
