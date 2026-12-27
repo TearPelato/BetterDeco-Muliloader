@@ -43,21 +43,48 @@ public class CoffeeTableBlock extends BaseHorizontalBlock
 
     protected ImmutableMap<BlockState, VoxelShape> generateShapes(ImmutableList<BlockState> states)
     {
-        final VoxelShape TABLE_TOP_SHORT = Block.box(0.0, 6.0, 0.0, 16.0, 8.0, 16.0);
-        final VoxelShape LEG_SOUTH_EAST_SHORT = Block.box(13.5, 0, 13.5, 15.5, 6, 15.5);
-        final VoxelShape LEG_SOUTH_WEST_SHORT = Block.box(0.5, 0, 13.5, 2.5, 6, 15.5);
-        final VoxelShape LEG_NORTH_WEST_SHORT = Block.box(0.5, 0, 0.5, 2.5, 6, 2.5);
-        final VoxelShape LEG_NORTH_EAST_SHORT = Block.box(13.5, 0, 0.5, 15.5, 6, 2.5);
+        final VoxelShape TABLE_TOP = Block.box(0.0, 6.0, 0.0, 16.0, 8.0, 16.0);
+        final VoxelShape LEG_LEFT_BACK = Block.box(13, 0, 13, 15, 6, 15);
+        final VoxelShape LEG_LEFT_FRONT = Block.box(13, 0, 1, 15, 6, 3);
+        final VoxelShape LEG_RIGHT_BACK = Block.box(1, 0, 13, 3, 6, 15);
+        final VoxelShape LEG_RIGHT_FRONT = Block.box(1, 0, 1, 3, 6, 3);
 
         ImmutableMap.Builder<BlockState, VoxelShape> builder = new ImmutableMap.Builder<>();
         for (BlockState state : states)
         {
             Type type = state.getValue(TYPE);
             List<VoxelShape> shapes = new ArrayList<>();
-            shapes.add(TABLE_TOP_SHORT);
+            shapes.add(TABLE_TOP);
             switch (type) {
+                case DEFAULT:
+                    shapes.add(LEG_LEFT_BACK);
+                    shapes.add(LEG_LEFT_FRONT);
+                    shapes.add(LEG_RIGHT_BACK);
+                    shapes.add(LEG_RIGHT_FRONT);
+                    break;
 
+                case LEFT:
+                    shapes.add(LEG_RIGHT_FRONT);
+                    shapes.add(LEG_RIGHT_BACK);
+                    break;
 
+                case RIGHT:
+                    shapes.add(LEG_LEFT_BACK);
+                    shapes.add(LEG_LEFT_FRONT);
+                    break;
+
+                case MIDDLE:
+                case MIDDLE_TOP:
+                case MIDDLE_BOTTOM:
+                case CENTER:
+                    break;
+
+                case CORNER_LEFT:
+                    shapes.add(LEG_RIGHT_BACK);
+                    break;
+                case CORNER_RIGHT:
+                    shapes.add(LEG_LEFT_BACK);
+                    break;
 
             }
 

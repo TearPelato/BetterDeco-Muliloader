@@ -42,10 +42,10 @@ public class TableBlock extends BaseHorizontalBlock
     protected ImmutableMap<BlockState, VoxelShape> generateShapes(ImmutableList<BlockState> states)
     {
         final VoxelShape TOP = Block.box(0, 14, 0, 16, 16, 16);
-        final VoxelShape[] LEG_SOUTH_EAST_TALL = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(13.5, 0, 13.5, 15.5, 14, 15.5), Direction.SOUTH));
-        final VoxelShape[] LEG_SOUTH_WEST_TALL = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(0.5, 0, 13.5, 2.5, 14, 15.5), Direction.SOUTH));
-        final VoxelShape[] LEG_NORTH_WEST_TALL = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(0.5, 0, 0.5, 2.5, 14, 2.5), Direction.SOUTH));
-        final VoxelShape[] LEG_NORTH_EAST_TALL = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(13.5, 0, 0.5, 15.5, 14, 2.5), Direction.SOUTH));
+        final VoxelShape[] LEG_LEFT_BACK = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(13, 0, 13, 15, 14, 15), Direction.NORTH));
+        final VoxelShape[] LEG_LEFT_FRONT = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(13, 0, 1, 15, 14, 3), Direction.NORTH));
+        final VoxelShape[] LEG_RIGHT_BACK = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(1, 0, 13, 3, 14, 15), Direction.NORTH));
+        final VoxelShape[] LEG_RIGHT_FRONT = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(1, 0, 1, 3, 14, 3), Direction.NORTH));
 
 
         ImmutableMap.Builder<BlockState, VoxelShape> builder = ImmutableMap.builder();
@@ -58,22 +58,24 @@ public class TableBlock extends BaseHorizontalBlock
 
             switch (type){
                 case DEFAULT:
-                    shapes.add(LEG_SOUTH_EAST_TALL[state.getValue(DIRECTION).get2DDataValue()]);
-                    shapes.add(LEG_NORTH_EAST_TALL[state.getValue(DIRECTION).get2DDataValue()]);
-                    shapes.add(LEG_SOUTH_WEST_TALL[state.getValue(DIRECTION).get2DDataValue()]);
-                    shapes.add(LEG_NORTH_WEST_TALL[state.getValue(DIRECTION).get2DDataValue()]);
+                    shapes.add(LEG_LEFT_BACK[state.getValue(DIRECTION).get2DDataValue()]);
+                    shapes.add(LEG_LEFT_FRONT[state.getValue(DIRECTION).get2DDataValue()]);
+                    shapes.add(LEG_RIGHT_BACK[state.getValue(DIRECTION).get2DDataValue()]);
+                    shapes.add(LEG_RIGHT_FRONT[state.getValue(DIRECTION).get2DDataValue()]);
                     break;
                 case LEFT:
-                    shapes.add(LEG_SOUTH_EAST_TALL[state.getValue(DIRECTION).get2DDataValue()]);
+                    shapes.add(LEG_LEFT_BACK[state.getValue(DIRECTION).get2DDataValue()]);
+                    shapes.add(LEG_LEFT_FRONT[state.getValue(DIRECTION).get2DDataValue()]);
                     break;
                 case RIGHT:
-                    shapes.add(LEG_SOUTH_EAST_TALL[state.getValue(DIRECTION).get2DDataValue()]);
+                    shapes.add(LEG_RIGHT_BACK[state.getValue(DIRECTION).get2DDataValue()]);
+                    shapes.add(LEG_RIGHT_FRONT[state.getValue(DIRECTION).get2DDataValue()]);
                     break;
                 case CORNER_LEFT:
-                    shapes.add(LEG_SOUTH_EAST_TALL[state.getValue(DIRECTION).get2DDataValue()]);
+                    shapes.add(LEG_LEFT_BACK[state.getValue(DIRECTION).get2DDataValue()]);
                     break;
                 case CORNER_RIGHT:
-                    shapes.add(LEG_SOUTH_EAST_TALL[state.getValue(DIRECTION).get2DDataValue()]);
+                    shapes.add(LEG_RIGHT_BACK[state.getValue(DIRECTION).get2DDataValue()]);
                     break;
                 case MIDDLE:
                     shapes.add(TOP);

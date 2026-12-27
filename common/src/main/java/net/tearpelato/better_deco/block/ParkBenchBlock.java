@@ -19,8 +19,8 @@ import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.tearpelato.craftcorelib.api.world.level.block.BaseHorizontalBlock;
 import net.tearpelato.better_deco.entity.custom.SeatEntity;
+import net.tearpelato.craftcorelib.api.world.level.block.BaseHorizontalBlock;
 import net.tearpelato.craftcorelib.api.world.level.client.shape.VoxelShapeHelper;
 
 import java.util.ArrayList;
@@ -46,16 +46,16 @@ public class ParkBenchBlock extends BaseHorizontalBlock
 
     protected ImmutableMap<BlockState, VoxelShape> generateShapes(ImmutableList<BlockState> states)
     {
-        final VoxelShape[] SEAT = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(0, 8, 3, 16, 9, 16), Direction.SOUTH));
-        final VoxelShape[] BACKREST = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(0, 9, 1, 16, 20, 5), Direction.SOUTH));
-        final VoxelShape[] BACK_LEFT_LEG = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(1, 0, 3, 4, 8, 6), Direction.SOUTH));
-        final VoxelShape[] FRONT_LEFT_LEG = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(1, 0, 12, 4, 8, 15), Direction.SOUTH));
-        final VoxelShape[] FRONT_RIGHT_LEG = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(12, 0, 12, 15, 8, 15), Direction.SOUTH));
-        final VoxelShape[] BACK_RIGHT_LEG = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(12, 0, 3, 15, 8, 6), Direction.SOUTH));
-        final VoxelShape[] LEFT_SUPPORT = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(1, 6, 6, 4, 8, 12), Direction.SOUTH));
-        final VoxelShape[] RIGHT_SUPPORT = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(12, 6, 6, 15, 8, 12), Direction.SOUTH));
-        final VoxelShape[] FRONT_SUPPORT = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(1, 6, 12, 15, 8, 15), Direction.SOUTH));
-        final VoxelShape[] BACK_SUPPORT = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(1, 6, 3, 15, 8, 6), Direction.SOUTH));
+        final VoxelShape[] SEAT = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(0, 6, 2, 16, 8, 14), Direction.NORTH));
+        final VoxelShape[] BACKREST = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(0, 10, 14, 16, 19, 16), Direction.NORTH));
+        final VoxelShape[] BACK_LEFT_LEG = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(14, 0, 13, 16, 20, 16), Direction.NORTH));
+        final VoxelShape[] FRONT_LEFT_LEG = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(14, 0, 2, 16, 8, 4), Direction.NORTH));
+        final VoxelShape[] FRONT_RIGHT_LEG = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(0, 0, 2, 2, 8, 4), Direction.NORTH));
+        final VoxelShape[] BACK_RIGHT_LEG = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(0, 0, 13, 2, 20, 16), Direction.NORTH));
+        final VoxelShape[] LEFT_SUPPORT = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(14, 11, 2, 16, 12, 13), Direction.NORTH));
+        final VoxelShape[] RIGHT_SUPPORT = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(0, 11, 2, 2, 12, 13), Direction.NORTH));
+        final VoxelShape[] FRONT_SUPPORT = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(14.5, 8, 3, 15.5, 11, 5), Direction.NORTH));
+        final VoxelShape[] BACK_SUPPORT = VoxelShapeHelper.getRotatedShapes(VoxelShapeHelper.rotate(Block.box(0.5, 8, 3, 1.5, 11, 5), Direction.NORTH));
 
         ImmutableMap.Builder<BlockState, VoxelShape> builder = new ImmutableMap.Builder<>();
         for(BlockState state : states)
@@ -66,8 +66,6 @@ public class ParkBenchBlock extends BaseHorizontalBlock
             List<VoxelShape> shapes = new ArrayList<>();
             shapes.add(SEAT[direction.get2DDataValue()]);
             shapes.add(BACKREST[direction.get2DDataValue()]);
-            shapes.add(FRONT_SUPPORT[direction.get2DDataValue()]);
-            shapes.add(BACK_SUPPORT[direction.get2DDataValue()]);
 
             switch(type)
             {
@@ -78,16 +76,24 @@ public class ParkBenchBlock extends BaseHorizontalBlock
                     shapes.add(BACK_RIGHT_LEG[direction.get2DDataValue()]);
                     shapes.add(LEFT_SUPPORT[direction.get2DDataValue()]);
                     shapes.add(RIGHT_SUPPORT[direction.get2DDataValue()]);
+                    shapes.add(BACK_SUPPORT[direction.get2DDataValue()]);
+                    shapes.add(FRONT_SUPPORT[direction.get2DDataValue()]);
                     break;
                 case LEFT:
                     shapes.add(BACK_LEFT_LEG[direction.get2DDataValue()]);
                     shapes.add(FRONT_LEFT_LEG[direction.get2DDataValue()]);
                     shapes.add(LEFT_SUPPORT[direction.get2DDataValue()]);
+                    shapes.add(FRONT_SUPPORT[direction.get2DDataValue()]);
                     break;
                 case RIGHT:
                     shapes.add(FRONT_RIGHT_LEG[direction.get2DDataValue()]);
                     shapes.add(BACK_RIGHT_LEG[direction.get2DDataValue()]);
                     shapes.add(RIGHT_SUPPORT[direction.get2DDataValue()]);
+                    shapes.add(BACK_SUPPORT[direction.get2DDataValue()]);
+                    break;
+                case MIDDLE:
+                    shapes.add(BACKREST[direction.get2DDataValue()]);
+                    shapes.add(SEAT[direction.get2DDataValue()]);
                     break;
             }
 
