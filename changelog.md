@@ -1,6 +1,5 @@
 # Changes
-- Changed how the Client Registries was handled to improve memory usage
+- Update to 26.4.1 as Mainly supported
 
 # Fixes
-- Fixed JEI not working on Fabric
-- Fixed NeoForge incompatibility from NeoForge 26.4.0.34-beta
+- Fixed fridge causing crash on Fabric and in some cases NeoForge

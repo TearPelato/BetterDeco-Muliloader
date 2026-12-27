@@ -25,13 +25,13 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.tearpelato.craftcorelib.CraftCoreLIBConstants;
-import net.tearpelato.deco_lib.api.block.furniture.block_entity.FurnitureHorizontalEntityBlock;
-import net.tearpelato.deco_lib.api.shape.VoxelShapeHelper;
 import net.tearpelato.better_deco.block.type.MetalType;
 import net.tearpelato.better_deco.blockentity.FreezerBlockEntity;
 import net.tearpelato.better_deco.blockentity.FridgeBlockEntity;
 import net.tearpelato.better_deco.registries.ModBlockEntities;
+import net.tearpelato.craftcorelib.CraftCoreLIBConstants;
+import net.tearpelato.deco_lib.api.block.furniture.block_entity.FurnitureHorizontalEntityBlock;
+import net.tearpelato.deco_lib.api.shape.VoxelShapeHelper;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
@@ -89,7 +89,7 @@ public class FridgeBlock extends FurnitureHorizontalEntityBlock {
         BlockEntity blockEntity = level.getBlockEntity(pos);
         if (state.getValue(MODEL_TYPE) == FridgeModelType.FRIDGE) {
             if (blockEntity instanceof FridgeBlockEntity fridgeBlockEntity && player instanceof ServerPlayer serverPlayer) {
-                CraftCoreLIBConstants.openMenuData(serverPlayer,fridgeBlockEntity, pos);
+                player.openMenu(fridgeBlockEntity);
                 return InteractionResult.CONSUME;
             }
         } else if (state.getValue(MODEL_TYPE) == FridgeModelType.FREEZER ) {
