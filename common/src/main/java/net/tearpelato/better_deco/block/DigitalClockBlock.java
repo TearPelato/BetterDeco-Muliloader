@@ -79,11 +79,11 @@ public class DigitalClockBlock extends BaseHorizontalBlock implements EntityBloc
     @Override
     protected ItemInteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos,
                                               Player player, InteractionHand hand, BlockHitResult hitResult) {
-        if (stack.getItem() instanceof DyeItem dyeItem) {
+        if (stack.getItem() instanceof DyeItem) {
             if (!level.isClientSide) {
                 BlockEntity blockEntity = level.getBlockEntity(pos);
                 if (blockEntity instanceof DigitalClockBlockEntity digitalClock) {
-                    digitalClock.setTextColor(dyeItem.getDyeColor());
+                    digitalClock.getTextColor();
                     if (!player.isCreative()) {
                         stack.shrink(1);
                     }
