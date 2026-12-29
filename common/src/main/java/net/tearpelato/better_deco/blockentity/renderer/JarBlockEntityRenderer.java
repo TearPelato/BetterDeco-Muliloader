@@ -9,6 +9,7 @@ import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.resources.model.BakedModel;
 import net.minecraft.core.Direction;
 import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -32,6 +33,7 @@ public class JarBlockEntityRenderer implements BlockEntityRenderer<JarBlockEntit
             return;
 
         Direction direction = jar.getBlockState().getValue(JarBlock.DIRECTION);
+        RandomSource random = RandomSource.create(jar.getBlockPos().asLong());
 
         poseStack.pushPose();
         poseStack.translate(0.5, 0.1, 0.5);
@@ -45,19 +47,28 @@ public class JarBlockEntityRenderer implements BlockEntityRenderer<JarBlockEntit
         int count = stack.getCount();
 
         for (int i = 0; i < count; i++) {
-            this.drawItem(stack, jar.getLevel(), direction, poseStack, bufferSource, packedLight, packedOverlay, flat, offset, i);
+            poseStack.pushPose();
+
+            float x = (random.nextFloat() - 0.5F) * 0.15F;
+            float z = (random.nextFloat() - 0.5F) * 0.15F;
+            poseStack.translate(x, i * offset, z);
+
+            poseStack.mulPose(Axis.YP.rotationDegrees(random.nextFloat() * 360.0F));
+
+            poseStack.mulPose(Axis.XP.rotationDegrees((random.nextFloat() - 0.5F) * 12.0F));
+            poseStack.mulPose(Axis.ZP.rotationDegrees((random.nextFloat() - 0.5F) * 12.0F));
+
+            this.drawItem(stack, jar.getLevel(), direction, poseStack, bufferSource, packedLight, packedOverlay, flat);
+
+            poseStack.popPose();
         }
 
         poseStack.popPose();
     }
 
-    private void drawItem(ItemStack stack, Level level, Direction facing, PoseStack poseStack, MultiBufferSource source, int light, int overlay, boolean flat, float offset, int index) {
-        poseStack.pushPose();
-        poseStack.translate(0, index * offset, 0);
-
+    private void drawItem(ItemStack stack, Level level, Direction facing, PoseStack poseStack, MultiBufferSource source, int light, int overlay, boolean flat) {
         this.setupItemRotation(poseStack, facing, flat);
         this.renderer.renderStatic(stack, ItemDisplayContext.NONE, light, overlay, poseStack, source, level, 0);
-        poseStack.popPose();
     }
 
     private void setupItemRotation(PoseStack poseStack, Direction facing, boolean flat) {

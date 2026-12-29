@@ -21,6 +21,8 @@
 - Allow Players to sit inside bath blocks
 - Updated JEI impl
 - Update EveryCompat impl
+- Improved Jar renderer
+- Left-Click on a jar now will get extract 1 item at time from the jar, if nothing is present break the jar. Works even on Creative Mode
 
 # Fixes
 - Fixed creative tab order for some blocks
