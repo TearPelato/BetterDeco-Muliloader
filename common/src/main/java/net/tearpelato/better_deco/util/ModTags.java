@@ -25,7 +25,8 @@ public class ModTags {
         }
     }
     public static class Blocks {
-        public static final TagKey<Block> COOKER_PLACEABLE = createTag("cooker_placeable");
+        public static final TagKey<Block> STOVE_PLACEABLE = createTag("stove_placeable");
+        public static final TagKey<Block> PAN_PLACEABLE = createTag("pan_placeable");
 
         private static TagKey<Block> createTag(String name) {
             return TagKey.create(Registries.BLOCK, Constants.id(name));

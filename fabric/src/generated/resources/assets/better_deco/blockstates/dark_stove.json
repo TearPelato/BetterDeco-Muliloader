@@ -1,19 +1,19 @@
 {
   "variants": {
     "facing=east": {
-      "model": "better_deco:block/dark_cooker",
+      "model": "better_deco:block/dark_stove",
       "y": 270
     },
     "facing=north": {
-      "model": "better_deco:block/dark_cooker",
+      "model": "better_deco:block/dark_stove",
       "y": 180
     },
     "facing=south": {
-      "model": "better_deco:block/dark_cooker",
+      "model": "better_deco:block/dark_stove",
       "y": 0
     },
     "facing=west": {
-      "model": "better_deco:block/dark_cooker",
+      "model": "better_deco:block/dark_stove",
       "y": 90
     }
   }

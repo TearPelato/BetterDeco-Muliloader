@@ -1,3 +1,5 @@
-// 1.21.1	2026-12-26T15:04:53.4468674	BetterDeco/Tags for minecraft:block
+// 1.21.1	2026-12-29T14:55:32.5033391	BetterDeco/Tags for minecraft:block
+73d06c3ed1c54be856fe96352706d1ddcb36b9fd data\better_deco\tags\block\pan_placeable.json
 a8663b50f8386f0768a8e2ed51d52dd889aca545 data\minecraft\tags\block\mineable\axe.json
 2c246c1edf425accd19d7c4cba6577e53cf2957c data\minecraft\tags\block\mineable\pickaxe.json
+f5491400e098c79777a35cab9665235eaed6d7b4 data\better_deco\tags\block\stove_placeable.json

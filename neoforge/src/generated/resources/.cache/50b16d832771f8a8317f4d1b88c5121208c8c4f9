@@ -1,4 +1,5 @@
-// 1.21.1	2026-12-27T23:55:17.2083391	Tags for minecraft:block mod id vanilla
-f5491400e098c79777a35cab9665235eaed6d7b4 data/better_deco/tags/block/cooker_placeable.json
+// 1.21.1	2026-12-29T13:40:40.8246327	Tags for minecraft:block mod id vanilla
+73d06c3ed1c54be856fe96352706d1ddcb36b9fd data/better_deco/tags/block/pan_placeable.json
+f5491400e098c79777a35cab9665235eaed6d7b4 data/better_deco/tags/block/stove_placeable.json
 a8663b50f8386f0768a8e2ed51d52dd889aca545 data/minecraft/tags/block/mineable/axe.json
 2c246c1edf425accd19d7c4cba6577e53cf2957c data/minecraft/tags/block/mineable/pickaxe.json

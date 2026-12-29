@@ -5,6 +5,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.data.PackOutput;
 import net.minecraft.data.recipes.*;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.crafting.Ingredient;
 import net.minecraft.world.level.ItemLike;
@@ -505,6 +506,14 @@ public class CommonRecipeProvider extends RecipeProvider {
         this.officeChair(Blocks.PINK_WOOL, ModBlocks.PINK_OFFICE_CHAIR.get(), recipeOutput);
 
 
+        this.trashCan(Items.LIGHT_GRAY_DYE, ModBlocks.LIGHT_TRASH_CAN.get(), recipeOutput);
+        this.trashCan(Items.GRAY_DYE, ModBlocks.DARK_TRASH_CAN.get(), recipeOutput);
+
+        this.stove(Items.LIGHT_GRAY_DYE, ModBlocks.LIGHT_STOVE.get(), recipeOutput);
+        this.stove(Items.GRAY_DYE, ModBlocks.DARK_STOVE.get(), recipeOutput);
+
+        this.pan(ModBlocks.PAN.get(),recipeOutput);
+
         this.cuttingBoardRecipe(Items.BREAD, ModItems.SLICED_BREAD.get(), 2, recipeOutput);
         this.toasterRecipe(ModItems.SLICED_BREAD.get(), ModItems.COOKED_SLICED_BREAD.get(),200,recipeOutput);
     }
@@ -739,6 +748,39 @@ public class CommonRecipeProvider extends RecipeProvider {
                 .unlockedBy("has_item", has(wool))
                 .save(output);
 
+    }
+
+    public void trashCan(Item dye, Block result, RecipeOutput output) {
+        WorkbenchRecipeBuilder.crafting(result)
+                .requires(Blocks.IRON_BLOCK,1)
+                .requires(dye,1)
+                .requires(Items.IRON_INGOT,2)
+                .unlockedBy("has_item", has(Blocks.IRON_BLOCK))
+                .unlockedBy("has_item", has(dye))
+                .unlockedBy("has_item", has(Items.IRON_INGOT))
+                .save(output);
+    }
+
+    public void stove(Item dye, Block result, RecipeOutput output) {
+        WorkbenchRecipeBuilder.crafting(result)
+                .requires(Items.COAL,1)
+                .requires(dye,1)
+                .requires(Items.IRON_INGOT,3)
+                .unlockedBy("has_item", has(Items.COAL))
+                .unlockedBy("has_item", has(dye))
+                .unlockedBy("has_item", has(Items.IRON_INGOT))
+                .save(output);
+    }
+
+    public void pan(Block result, RecipeOutput output) {
+        WorkbenchRecipeBuilder.crafting(result)
+                .requires(Items.IRON_INGOT,2)
+                .requires(Items.LEATHER,1)
+                .requires(Items.STICK,2)
+                .unlockedBy("has_item", has(Items.LEATHER))
+                .unlockedBy("has_item", has(Items.STICK))
+                .unlockedBy("has_item", has(Items.IRON_INGOT))
+                .save(output);
     }
 
 

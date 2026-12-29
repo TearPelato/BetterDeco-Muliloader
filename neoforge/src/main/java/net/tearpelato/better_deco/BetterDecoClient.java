@@ -118,6 +118,7 @@ public class BetterDecoClient {
         event.registerBlockEntityRenderer(ModBlockEntities.TOASTER.get(), ToasterBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.OFFICE_CHAIR.get(), OfficeChairBlockEntityRenderer::new);
         event.registerBlockEntityRenderer(ModBlockEntities.WOODEN_CLOCK.get(), WoodenClockBlockEntityRenderer::new);
+        event.registerBlockEntityRenderer(ModBlockEntities.PAN.get(), PanBlockEntityRenderer::new);
     }
     
     public static void registerScreens(RegisterMenuScreensEvent event) {

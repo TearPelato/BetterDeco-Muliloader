@@ -3,6 +3,7 @@ package net.tearpelato.better_deco.compat.jei;
 
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.constants.RecipeTypes;
 import mezz.jei.api.helpers.IGuiHelper;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
@@ -15,7 +16,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.*;
 import net.tearpelato.better_deco.Constants;
-import net.tearpelato.better_deco.compat.jei.category.*;
 import net.tearpelato.better_deco.compat.jei.category.*;
 import net.tearpelato.better_deco.registries.ModBlocks;
 import net.tearpelato.better_deco.registries.ModRecipes;
@@ -166,6 +166,7 @@ public class JEIBetterDecoPlugin implements IModPlugin {
         registration.addRecipeCatalyst(new ItemStack(ModBlocks.TOASTER_LIGHT.get()), ToasterCategory.TYPE);
         registration.addRecipeCatalyst(new ItemStack(ModBlocks.TOASTER_DARK.get()), ToasterCategory.TYPE);
 
+        registration.addRecipeCatalyst(new ItemStack(ModBlocks.PAN.get()), RecipeTypes.CAMPFIRE_COOKING);
 
     }
 

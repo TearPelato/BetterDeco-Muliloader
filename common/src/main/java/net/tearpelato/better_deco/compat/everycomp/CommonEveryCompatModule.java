@@ -24,6 +24,7 @@ import net.tearpelato.better_deco.recipe.WorkbenchRecipe;
 import net.tearpelato.better_deco.registries.ModBlockEntities;
 import net.tearpelato.better_deco.registries.ModBlocks;
 import net.tearpelato.better_deco.registries.ModBundledTabs;
+import net.tearpelato.better_deco.util.ModTags;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
@@ -71,6 +72,7 @@ public class CommonEveryCompatModule extends EveryCompatModule {
                 .addTexture(modRes("block/oak_kitchen_counter"), PaletteStrategies.PLANKS_STANDARD)
                 .noTab()
                 .addTag(BlockTags.MINEABLE_WITH_AXE)
+                .addTag(ModTags.Blocks.STOVE_PLACEABLE)
                 .build();
 
         kitchenDrawer = SimpleEntrySet.builder(WoodType.class, "kitchen_drawer",
@@ -95,6 +97,7 @@ public class CommonEveryCompatModule extends EveryCompatModule {
                 .addTile(ModBlockEntities.OVEN::get)
                 .noTab()
                 .addTag(BlockTags.MINEABLE_WITH_AXE)
+                .addTag(ModTags.Blocks.STOVE_PLACEABLE)
                 .build();
 
         kitchenSink = SimpleEntrySet.builder(WoodType.class, "sink",

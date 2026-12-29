@@ -1,0 +1,27 @@
+{
+  "type": "better_deco:workbench",
+  "materials": [
+    {
+      "count": 1,
+      "item": {
+        "item": "minecraft:iron_block"
+      }
+    },
+    {
+      "count": 1,
+      "item": {
+        "item": "minecraft:light_gray_dye"
+      }
+    },
+    {
+      "count": 2,
+      "item": {
+        "item": "minecraft:iron_ingot"
+      }
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "better_deco:light_trash_can"
+  }
+}

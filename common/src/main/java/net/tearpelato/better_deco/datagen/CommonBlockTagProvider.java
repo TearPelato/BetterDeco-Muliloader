@@ -449,7 +449,7 @@ public class CommonBlockTagProvider extends IntrinsicHolderTagsProvider<Block> {
 
           ;
 
-        tag(ModTags.Blocks.COOKER_PLACEABLE)
+        tag(ModTags.Blocks.STOVE_PLACEABLE)
                 .add(ModBlocks.OAK_KITCHEN_COUNTER.get())
                 .add(ModBlocks.SPRUCE_KITCHEN_COUNTER.get())
                 .add(ModBlocks.BIRCH_KITCHEN_COUNTER.get())
@@ -507,6 +507,10 @@ public class CommonBlockTagProvider extends IntrinsicHolderTagsProvider<Block> {
                 .add(ModBlocks.PINK_OVEN.get())
                 
                 ;
+
+        tag(ModTags.Blocks.PAN_PLACEABLE)
+                .add(ModBlocks.DARK_STOVE.get())
+                .add(ModBlocks.LIGHT_STOVE.get());
 
     }
 }

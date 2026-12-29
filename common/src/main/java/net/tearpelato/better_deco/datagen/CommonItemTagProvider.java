@@ -283,8 +283,10 @@ public class CommonItemTagProvider extends IntrinsicHolderTagsProvider<Item> {
         .add(ModBlocks.LIGHT_MICROWAVE.get().asItem())
         .add(ModBlocks.DARK_MICROWAVE.get().asItem())
 
-        .add(ModBlocks.LIGHT_COOKER.get().asItem())
-        .add(ModBlocks.DARK_COOKER.get().asItem())
+        .add(ModBlocks.LIGHT_STOVE.get().asItem())
+        .add(ModBlocks.DARK_STOVE.get().asItem())
+
+        .add(ModBlocks.PAN.get().asItem())
 
         .add(ModBlocks.TOASTER_DARK.get().asItem())
         .add(ModBlocks.TOASTER_LIGHT.get().asItem())

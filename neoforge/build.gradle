@@ -60,7 +60,8 @@ repositories {
 dependencies {
     implementation "net.neoforged:neoforge:${neoforge_version}"
     implementation("net.tearpelato:craftcorelib-neoforge-1.21.1:${craftcorelib_version}")
-
+    implementation("net.liukrast:blocknet-neoforge-1.21.1:0.3.2")
+    jarJar("net.liukrast:blocknet-neoforge-1.21.1:0.3.2")
     implementation "curse.maven:catalogue-459701:6926815"
     implementation "curse.maven:configured-457570:7276577"
     implementation "curse.maven:framework-549225:7530361"

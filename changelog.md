@@ -2,6 +2,9 @@
 - Added Office Chairs
 - Added Trash Cans
 - New Advancements
+- Added Stoves
+- Added Pan
+- Added BlockNetLIB
 
 # Changes
 - Refactored Config registries
@@ -16,6 +19,8 @@
 - Updated Bread texture by Mynameisteno
 - Shift-RightClick on a block with fluid now drains the fluid inside
 - Allow Players to sit inside bath blocks
+- Updated JEI impl
+- Update EveryCompat impl
 
 # Fixes
 - Fixed creative tab order for some blocks

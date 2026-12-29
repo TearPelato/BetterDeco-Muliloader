@@ -92,6 +92,7 @@ public class BetterDecoClient implements ClientModInitializer {
         BlockEntityRenderers.register(ModBlockEntities.TOASTER.get(), ToasterBlockEntityRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.OFFICE_CHAIR.get(), OfficeChairBlockEntityRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.WOODEN_CLOCK.get(), WoodenClockBlockEntityRenderer::new);
+        BlockEntityRenderers.register(ModBlockEntities.PAN.get(), PanBlockEntityRenderer::new);
 
     }
 

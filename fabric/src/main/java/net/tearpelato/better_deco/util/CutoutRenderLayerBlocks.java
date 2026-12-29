@@ -142,7 +142,8 @@ public class CutoutRenderLayerBlocks {
                 ModBlocks.CRIMSON_COFFEE_TABLE.get(),
                 ModBlocks.WARPED_COFFEE_TABLE.get(),
                 ModBlocks.LIGHT_TRASH_CAN.get(),
-                ModBlocks.DARK_TRASH_CAN.get()
+                ModBlocks.DARK_TRASH_CAN.get(),
+                ModBlocks.PAN.get()
 
 
 

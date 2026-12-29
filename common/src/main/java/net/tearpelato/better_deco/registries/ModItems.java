@@ -4,9 +4,9 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.Tiers;
-import net.tearpelato.craftcorelib.api.registry.ObjectRegistries;
 import net.tearpelato.better_deco.Constants;
 import net.tearpelato.better_deco.food.ModFoodProperties;
+import net.tearpelato.craftcorelib.api.registry.ObjectRegistries;
 
 public class ModItems {
 

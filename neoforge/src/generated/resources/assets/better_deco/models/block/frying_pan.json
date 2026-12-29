@@ -1,0 +1,7 @@
+{
+  "parent": "better_deco:block/pan",
+  "textures": {
+    "particle": "minecraft:block/iron_block",
+    "texture": "better_deco:block/pan"
+  }
+}

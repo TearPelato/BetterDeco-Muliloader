@@ -431,5 +431,10 @@ public class ModBlockEntities {
 
             });
 
+    public static final ObjectRegistries<BlockEntityType<PanBlockEntity>> PAN = ObjectRegistries.registerBlockEntity(Constants.id("pan"),
+            PanBlockEntity::new, ()-> new Block[] {
+                    ModBlocks.PAN.get()
+            });
+
     public static void init(){}
 }
