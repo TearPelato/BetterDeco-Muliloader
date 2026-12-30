@@ -423,7 +423,25 @@ public class CommonItemTagProvider extends IntrinsicHolderTagsProvider<Item> {
         .add(ModBlocks.BAMBOO_CLOCK.get().asItem())
         .add(ModBlocks.CRIMSON_CLOCK.get().asItem())
         .add(ModBlocks.WARPED_CLOCK.get().asItem())
-                
+
+        .add(ModBlocks.WHITE_CALENDAR.get().asItem())
+        .add(ModBlocks.LIGHT_GRAY_CALENDAR.get().asItem())
+        .add(ModBlocks.GRAY_CALENDAR.get().asItem())
+        .add(ModBlocks.BLACK_CALENDAR.get().asItem())
+        .add(ModBlocks.BROWN_CALENDAR.get().asItem())
+        .add(ModBlocks.RED_CALENDAR.get().asItem())
+        .add(ModBlocks.ORANGE_CALENDAR.get().asItem())
+        .add(ModBlocks.YELLOW_CALENDAR.get().asItem())
+        .add(ModBlocks.LIME_CALENDAR.get().asItem())
+        .add(ModBlocks.GREEN_CALENDAR.get().asItem())
+        .add(ModBlocks.CYAN_CALENDAR.get().asItem())
+        .add(ModBlocks.LIGHT_BLUE_CALENDAR.get().asItem())
+        .add(ModBlocks.BLUE_CALENDAR.get().asItem())
+        .add(ModBlocks.PURPLE_CALENDAR.get().asItem())
+        .add(ModBlocks.MAGENTA_CALENDAR.get().asItem())
+        .add(ModBlocks.PINK_CALENDAR.get().asItem())
+
+
         .add(ModBlocks.OAK_SHELF.get().asItem())
         .add(ModBlocks.SPRUCE_SHELF.get().asItem())
         .add(ModBlocks.BIRCH_SHELF.get().asItem())
@@ -436,13 +454,14 @@ public class CommonItemTagProvider extends IntrinsicHolderTagsProvider<Item> {
         .add(ModBlocks.CRIMSON_SHELF.get().asItem())
         .add(ModBlocks.WARPED_SHELF.get().asItem())
 
+
+
         .add(ModBlocks.OAK_GLASS_TECQUE.get().asItem())
         .add(ModBlocks.SPRUCE_GLASS_TECQUE.get().asItem())
         .add(ModBlocks.BIRCH_GLASS_TECQUE.get().asItem())
         .add(ModBlocks.JUNGLE_GLASS_TECQUE.get().asItem())
         .add(ModBlocks.ACACIA_GLASS_TECQUE.get().asItem())
-
-                .add(ModBlocks.DARK_OAK_GLASS_TECQUE.get().asItem())
+        .add(ModBlocks.DARK_OAK_GLASS_TECQUE.get().asItem())
         .add(ModBlocks.MANGROVE_GLASS_TECQUE.get().asItem())
         .add(ModBlocks.CHERRY_GLASS_TECQUE.get().asItem())
         .add(ModBlocks.BAMBOO_GLASS_TECQUE.get().asItem())

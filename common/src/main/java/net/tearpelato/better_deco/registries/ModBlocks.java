@@ -21,6 +21,42 @@ public class ModBlocks {
     public static final List<ObjectRegistries<? extends Block>> BLOCKS = new ArrayList<>();
     
 
+    public static final ObjectRegistries<CalendarBlock> WHITE_CALENDAR = ObjectRegistries.registerBlock(Constants.id("white_calendar"),
+            ()-> new CalendarBlock(DyeColor.WHITE,BlockBehaviour.Properties.of().strength(1.0F)));
+    public static final ObjectRegistries<CalendarBlock> LIGHT_GRAY_CALENDAR = ObjectRegistries.registerBlock(Constants.id("light_gray_calendar"),
+            ()-> new CalendarBlock(DyeColor.LIGHT_GRAY,BlockBehaviour.Properties.of().strength(1.0F)));
+    public static final ObjectRegistries<CalendarBlock> GRAY_CALENDAR = ObjectRegistries.registerBlock(Constants.id("gray_calendar"),
+            ()-> new CalendarBlock(DyeColor.GRAY,BlockBehaviour.Properties.of().strength(1.0F)));
+    public static final ObjectRegistries<CalendarBlock> BLACK_CALENDAR = ObjectRegistries.registerBlock(Constants.id("black_calendar"),
+            ()-> new CalendarBlock(DyeColor.BLACK,BlockBehaviour.Properties.of().strength(1.0F)));
+    public static final ObjectRegistries<CalendarBlock> BROWN_CALENDAR = ObjectRegistries.registerBlock(Constants.id("brown_calendar"),
+            ()-> new CalendarBlock(DyeColor.BROWN,BlockBehaviour.Properties.of().strength(1.0F)));
+    public static final ObjectRegistries<CalendarBlock> RED_CALENDAR = ObjectRegistries.registerBlock(Constants.id("red_calendar"),
+            ()-> new CalendarBlock(DyeColor.RED,BlockBehaviour.Properties.of().strength(1.0F)));
+    public static final ObjectRegistries<CalendarBlock> ORANGE_CALENDAR = ObjectRegistries.registerBlock(Constants.id("orange_calendar"),
+            ()-> new CalendarBlock(DyeColor.ORANGE,BlockBehaviour.Properties.of().strength(1.0F)));
+    public static final ObjectRegistries<CalendarBlock> YELLOW_CALENDAR = ObjectRegistries.registerBlock(Constants.id("yellow_calendar"),
+            ()-> new CalendarBlock(DyeColor.YELLOW,BlockBehaviour.Properties.of().strength(1.0F)));
+    public static final ObjectRegistries<CalendarBlock> LIME_CALENDAR = ObjectRegistries.registerBlock(Constants.id("lime_calendar"),
+            ()-> new CalendarBlock(DyeColor.LIME,BlockBehaviour.Properties.of().strength(1.0F)));
+    public static final ObjectRegistries<CalendarBlock> GREEN_CALENDAR = ObjectRegistries.registerBlock(Constants.id("green_calendar"),
+            ()-> new CalendarBlock(DyeColor.GREEN,BlockBehaviour.Properties.of().strength(1.0F)));
+    public static final ObjectRegistries<CalendarBlock> CYAN_CALENDAR = ObjectRegistries.registerBlock(Constants.id("cyan_calendar"),
+            ()-> new CalendarBlock(DyeColor.CYAN,BlockBehaviour.Properties.of().strength(1.0F)));
+    public static final ObjectRegistries<CalendarBlock> LIGHT_BLUE_CALENDAR = ObjectRegistries.registerBlock(Constants.id("light_blue_calendar"),
+            ()-> new CalendarBlock(DyeColor.LIGHT_BLUE,BlockBehaviour.Properties.of().strength(1.0F)));
+    public static final ObjectRegistries<CalendarBlock> BLUE_CALENDAR = ObjectRegistries.registerBlock(Constants.id("blue_calendar"),
+            ()-> new CalendarBlock(DyeColor.BLUE,BlockBehaviour.Properties.of().strength(1.0F)));
+    public static final ObjectRegistries<CalendarBlock> PURPLE_CALENDAR = ObjectRegistries.registerBlock(Constants.id("purple_calendar"),
+            ()-> new CalendarBlock(DyeColor.PURPLE,BlockBehaviour.Properties.of().strength(1.0F)));
+    public static final ObjectRegistries<CalendarBlock> MAGENTA_CALENDAR = ObjectRegistries.registerBlock(Constants.id("magenta_calendar"),
+            ()-> new CalendarBlock(DyeColor.MAGENTA,BlockBehaviour.Properties.of().strength(1.0F)));
+    public static final ObjectRegistries<CalendarBlock> PINK_CALENDAR = ObjectRegistries.registerBlock(Constants.id("pink_calendar"),
+            ()-> new CalendarBlock(DyeColor.PINK,BlockBehaviour.Properties.of().strength(1.0F)));
+
+
+
+
     public static final ObjectRegistries<TrashCanBlock> LIGHT_TRASH_CAN = ObjectRegistries.registerBlock(Constants.id("light_trash_can"),
             ()-> new TrashCanBlock(MetalType.LIGHT,BlockBehaviour.Properties.of().strength(2.0F).sound(SoundType.METAL).mapColor(MapColor.METAL)));
     public static final ObjectRegistries<TrashCanBlock> DARK_TRASH_CAN = ObjectRegistries.registerBlock(Constants.id("dark_trash_can"),

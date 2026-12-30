@@ -503,5 +503,22 @@ public class CommonBlockLootProvider extends BlockLootSubProvider {
         dropSelf(ModBlocks.PURPLE_OFFICE_CHAIR.get());
         dropSelf(ModBlocks.MAGENTA_OFFICE_CHAIR.get());
         dropSelf(ModBlocks.PINK_OFFICE_CHAIR.get());
+
+        dropSelf(ModBlocks.WHITE_CALENDAR.get());
+        dropSelf(ModBlocks.LIGHT_GRAY_CALENDAR.get());
+        dropSelf(ModBlocks.GRAY_CALENDAR.get());
+        dropSelf(ModBlocks.BLACK_CALENDAR.get());
+        dropSelf(ModBlocks.BROWN_CALENDAR.get());
+        dropSelf(ModBlocks.RED_CALENDAR.get());
+        dropSelf(ModBlocks.ORANGE_CALENDAR.get());
+        dropSelf(ModBlocks.YELLOW_CALENDAR.get());
+        dropSelf(ModBlocks.LIME_CALENDAR.get());
+        dropSelf(ModBlocks.GREEN_CALENDAR.get());
+        dropSelf(ModBlocks.CYAN_CALENDAR.get());
+        dropSelf(ModBlocks.LIGHT_BLUE_CALENDAR.get());
+        dropSelf(ModBlocks.BLUE_CALENDAR.get());
+        dropSelf(ModBlocks.PURPLE_CALENDAR.get());
+        dropSelf(ModBlocks.MAGENTA_CALENDAR.get());
+        dropSelf(ModBlocks.PINK_CALENDAR.get());
     }
 }

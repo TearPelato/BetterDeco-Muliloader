@@ -1,10 +1,10 @@
-// 1.21.1	2026-12-29T13:26:30.2894626	Tags for minecraft:item mod id vanilla
+// 1.21.1	2026-12-30T15:26:07.212939	Tags for minecraft:item mod id vanilla
 b3b2d40c14f412be49d0b22cd8e0d7f20aa49164 data/better_deco/tags/item/bath.json
 258ef8d52b924b7336371cbfe1d5f609f240bd45 data/better_deco/tags/item/bedroom.json
 cf58d454dc12ba4c38bcef63958bcf38ffd4a046 data/better_deco/tags/item/electronic_furnitures.json
 a604d465849503f6215d193c440f881624a7c392 data/better_deco/tags/item/general.json
 3b5b45129001b50f092966fa5ff42f8e6be744ba data/better_deco/tags/item/kitchen.json
 6db0b9023c29715c498efcfc1db1e4456441369a data/better_deco/tags/item/knives.json
-01bb0110a858b879484b95c883523abb812b2b48 data/better_deco/tags/item/office.json
+4e742070364faa079069fa271af21d2c76832180 data/better_deco/tags/item/office.json
 0981eed4e5577f33eac667a01cdedfda2353184d data/better_deco/tags/item/outdoor.json
 6db0b9023c29715c498efcfc1db1e4456441369a data/minecraft/tags/item/swords.json

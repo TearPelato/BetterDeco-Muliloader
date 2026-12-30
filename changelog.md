@@ -5,6 +5,7 @@
 - Added Stoves
 - Added Pan
 - Added BlockNetLIB
+- Added Calendars
 
 # Changes
 - Refactored Config registries

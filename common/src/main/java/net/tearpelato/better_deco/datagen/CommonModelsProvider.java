@@ -514,6 +514,23 @@ public class CommonModelsProvider {
         this.officeChair(ModBlocks.MAGENTA_OFFICE_CHAIR.get());
         this.officeChair(ModBlocks.PINK_OFFICE_CHAIR.get());
 
+        this.calendar(ModBlocks.WHITE_CALENDAR.get());
+        this.calendar(ModBlocks.LIGHT_GRAY_CALENDAR.get());
+        this.calendar(ModBlocks.GRAY_CALENDAR.get());
+        this.calendar(ModBlocks.BLACK_CALENDAR.get());
+        this.calendar(ModBlocks.BROWN_CALENDAR.get());
+        this.calendar(ModBlocks.RED_CALENDAR.get());
+        this.calendar(ModBlocks.ORANGE_CALENDAR.get());
+        this.calendar(ModBlocks.YELLOW_CALENDAR.get());
+        this.calendar(ModBlocks.LIME_CALENDAR.get());
+        this.calendar(ModBlocks.GREEN_CALENDAR.get());
+        this.calendar(ModBlocks.CYAN_CALENDAR.get());
+        this.calendar(ModBlocks.LIGHT_BLUE_CALENDAR.get());
+        this.calendar(ModBlocks.BLUE_CALENDAR.get());
+        this.calendar(ModBlocks.PURPLE_CALENDAR.get());
+        this.calendar(ModBlocks.MAGENTA_CALENDAR.get());
+        this.calendar(ModBlocks.PINK_CALENDAR.get());
+
     }
 
 
@@ -1609,6 +1626,26 @@ public class CommonModelsProvider {
 
         blockStateConsumer.accept(MultiVariantGenerator.multiVariant(block).with(dispatch));
         registerItemModel(block,model);
+
+    }
+
+    private void calendar(CalendarBlock block) {
+        DyeColor color = block.getColor();
+        TextureMapping textures = new TextureMapping();
+        textures.put(TextureSlot.PARTICLE, ResourceLocation.withDefaultNamespace("block/"+color.getName()+"_concrete"));
+        textures.put(TextureSlot.TEXTURE, Constants.id("block/"+color.getName()+"_calendar"));
+
+        ModelTemplate template = getModel(Constants.id("block/calendar"));
+        ResourceLocation model = template.create(block, textures, this.modelConsumer);
+
+        PropertyDispatch dispatch = PropertyDispatch.property(BlockStateProperties.HORIZONTAL_FACING)
+                .select(Direction.NORTH, Variant.variant().with(VariantProperties.MODEL,model).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
+                .select(Direction.SOUTH, Variant.variant().with(VariantProperties.MODEL,model).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R0))
+                .select(Direction.EAST, Variant.variant().with(VariantProperties.MODEL,model).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
+                .select(Direction.WEST, Variant.variant().with(VariantProperties.MODEL,model).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90));
+
+        registerItemModel(block, model);
+        blockStateConsumer.accept(MultiVariantGenerator.multiVariant(block).with(dispatch));
 
     }
 

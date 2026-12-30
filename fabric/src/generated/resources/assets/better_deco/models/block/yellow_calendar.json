@@ -1,0 +1,7 @@
+{
+  "parent": "better_deco:block/calendar",
+  "textures": {
+    "particle": "minecraft:block/yellow_concrete",
+    "texture": "better_deco:block/yellow_calendar"
+  }
+}

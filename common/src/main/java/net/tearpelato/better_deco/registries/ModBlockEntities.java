@@ -436,5 +436,25 @@ public class ModBlockEntities {
                     ModBlocks.PAN.get()
             });
 
+    public static final ObjectRegistries<BlockEntityType<CalendarBlockEntity>> CALENDAR = ObjectRegistries.registerBlockEntity(Constants.id("calendar"),
+            CalendarBlockEntity::new, ()-> new Block[] {
+                    ModBlocks.WHITE_CALENDAR.get(),
+                    ModBlocks.LIGHT_GRAY_CALENDAR.get(),
+                    ModBlocks.GRAY_CALENDAR.get(),
+                    ModBlocks.BLACK_CALENDAR.get(),
+                    ModBlocks.RED_CALENDAR.get(),
+                    ModBlocks.ORANGE_CALENDAR.get(),
+                    ModBlocks.YELLOW_CALENDAR.get(),
+                    ModBlocks.LIME_CALENDAR.get(),
+                    ModBlocks.GREEN_CALENDAR.get(),
+                    ModBlocks.CYAN_CALENDAR.get(),
+                    ModBlocks.LIGHT_BLUE_CALENDAR.get(),
+                    ModBlocks.BLUE_CALENDAR.get(),
+                    ModBlocks.PURPLE_CALENDAR.get(),
+                    ModBlocks.MAGENTA_CALENDAR.get(),
+                    ModBlocks.PINK_CALENDAR.get(),
+                    ModBlocks.BROWN_CALENDAR.get()
+            });
+
     public static void init(){}
 }
