@@ -4,7 +4,9 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.ItemInteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -19,15 +21,18 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.WoodType;
 import net.minecraft.world.phys.BlockHitResult;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.tearpelato.craftcorelib.CraftCoreLIBConstants;
-import net.tearpelato.craftcorelib.api.world.level.block.BaseHorizontalBlock;
 import net.tearpelato.better_deco.blockentity.OvenBlockEntity;
 import net.tearpelato.better_deco.registries.ModBlockEntities;
+import net.tearpelato.craftcorelib.CraftCoreLIBConstants;
+import net.tearpelato.craftcorelib.api.world.level.block.BaseHorizontalBlock;
+import net.tearpelato.craftcorelib.api.world.level.blockentity.BasicLootBlockEntity;
 import net.tearpelato.craftcorelib.api.world.level.client.shape.VoxelShapeHelper;
 import org.jetbrains.annotations.Nullable;
 
@@ -38,11 +43,13 @@ public class OvenBlock extends BaseHorizontalBlock implements EntityBlock
     private WoodType woodType;
     private DyeColor color;
 
+    public static final BooleanProperty OPEN = BooleanProperty.create("open");
+
     public OvenBlock(WoodType type,Properties properties)
     {
         super(properties);
         this.woodType = type;
-        this.registerDefaultState(this.getStateDefinition().any().setValue(DIRECTION, Direction.NORTH));
+        this.registerDefaultState(this.getStateDefinition().any().setValue(DIRECTION, Direction.NORTH).setValue(OPEN, false));
         SHAPES = this.generateShapes(this.getStateDefinition().getPossibleStates());
     }
 
@@ -50,7 +57,7 @@ public class OvenBlock extends BaseHorizontalBlock implements EntityBlock
     {
         super(properties);
         this.color = color;
-        this.registerDefaultState(this.getStateDefinition().any().setValue(DIRECTION, Direction.NORTH));
+        this.registerDefaultState(this.getStateDefinition().any().setValue(DIRECTION, Direction.NORTH).setValue(OPEN,false));
         SHAPES = this.generateShapes(this.getStateDefinition().getPossibleStates());
     }
 
@@ -102,6 +109,12 @@ public class OvenBlock extends BaseHorizontalBlock implements EntityBlock
     }
 
     @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(OPEN);
+    }
+
+    @Override
     public void onRemove(BlockState state, Level level, BlockPos pos, BlockState newState, boolean isMoving) {
         if (state.getBlock() != newState.getBlock()) {
             BlockEntity blockEntity = level.getBlockEntity(pos);
@@ -123,6 +136,13 @@ public class OvenBlock extends BaseHorizontalBlock implements EntityBlock
         }
         return ItemInteractionResult.sidedSuccess(level.isClientSide());
 
+    }
+
+    @Override
+    protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
+        if (level.getBlockEntity(pos) instanceof BasicLootBlockEntity be) {
+            be.updateOpenerCount();
+        }
     }
 
     @Nullable

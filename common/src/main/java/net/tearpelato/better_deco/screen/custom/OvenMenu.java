@@ -47,6 +47,7 @@ public class OvenMenu extends AbstractContainerMenu {
         this.addSlot(new OvenFuelSlot(this, this.blockEntity.itemHandler, 6, 42,35));
 
         addDataSlots(data);
+        if (!inv.player.level().isClientSide) this.blockEntity.startOpen(inv.player);
     }
 
     public boolean isCrafting() {
@@ -116,6 +117,13 @@ public class OvenMenu extends AbstractContainerMenu {
         else sourceSlot.setChanged();
         sourceSlot.onTake(playerIn, sourceStack);
         return copyOfSourceStack;
+    }
+
+
+    @Override
+    public void removed(Player player) {
+        super.removed(player);
+        this.blockEntity.stopOpen(player);
     }
 
     @Override

@@ -25,13 +25,13 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.tearpelato.better_deco.blockentity.PanBlockEntity;
 import net.tearpelato.better_deco.registries.ModBlockEntities;
 import net.tearpelato.better_deco.util.ModTags;
-import net.tearpelato.craftcorelib.api.world.level.blockentity.CoreHorizontalBlockEntity;
+import net.tearpelato.craftcorelib.api.world.level.block.BaseHorizontalEntityBlock;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Map;
 import java.util.stream.Collectors;
 
-public class PanBlock extends CoreHorizontalBlockEntity {
+public class PanBlock extends BaseHorizontalEntityBlock {
 
    public static final MapCodec<PanBlock> CODEC = simpleCodec(PanBlock::new);
 

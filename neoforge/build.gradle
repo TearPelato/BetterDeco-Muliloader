@@ -59,7 +59,8 @@ repositories {
 
 dependencies {
     implementation "net.neoforged:neoforge:${neoforge_version}"
-    implementation("net.tearpelato:craftcorelib-neoforge-1.21.1:${craftcorelib_version}")
+    //implementation("net.tearpelato:craftcorelib-neoforge-1.21.1:${craftcorelib_version}")
+    implementation fileTree(dir: rootProject.file("libs"), include: "craftcorelib-neoforge-*.jar")
     implementation("net.liukrast:blocknet-neoforge-1.21.1:0.3.2")
     jarJar("net.liukrast:blocknet-neoforge-1.21.1:0.3.2")
     implementation "curse.maven:catalogue-459701:6926815"

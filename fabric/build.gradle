@@ -25,7 +25,9 @@ dependencies {
     }
     modImplementation "net.fabricmc:fabric-loader:${fabric_loader_version}"
     modImplementation "net.fabricmc.fabric-api:fabric-api:${fabric_version}"
-    modImplementation("net.tearpelato:craftcorelib-fabric-1.21.1:${craftcorelib_version}")
+    //modImplementation("net.tearpelato:craftcorelib-fabric-1.21.1:${craftcorelib_version}")
+
+    modImplementation fileTree(dir: rootProject.file("libs"), include: "craftcorelib-fabric-*.jar")
     modImplementation("net.liukrast:blocknet-fabric-1.21.1:0.3.2")
     include("net.liukrast:blocknet-fabric-1.21.1:0.3.2")
 

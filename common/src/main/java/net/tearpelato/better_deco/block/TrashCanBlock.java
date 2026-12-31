@@ -32,14 +32,14 @@ import net.tearpelato.better_deco.block.type.MetalType;
 import net.tearpelato.better_deco.blockentity.TrashCanBlockEntity;
 import net.tearpelato.better_deco.registries.ModBlockEntities;
 import net.tearpelato.craftcorelib.CraftCoreLIBConstants;
-import net.tearpelato.craftcorelib.api.world.level.blockentity.CoreHorizontalBlockEntity;
+import net.tearpelato.craftcorelib.api.world.level.block.BaseHorizontalEntityBlock;
 import net.tearpelato.craftcorelib.api.world.level.client.shape.VoxelShapeHelper;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
 
-public class TrashCanBlock extends CoreHorizontalBlockEntity {
+public class TrashCanBlock extends BaseHorizontalEntityBlock {
    public static final MapCodec<TrashCanBlock> CODEC = RecordCodecBuilder.mapCodec(builder->{
        return builder.group(MetalType.CODEC.fieldOf("metal_type").forGetter(block-> {
            return block.type;

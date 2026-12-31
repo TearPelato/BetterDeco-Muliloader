@@ -13,11 +13,11 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.tearpelato.better_deco.blockentity.CalendarBlockEntity;
-import net.tearpelato.craftcorelib.api.world.level.blockentity.CoreHorizontalBlockEntity;
+import net.tearpelato.craftcorelib.api.world.level.block.BaseHorizontalEntityBlock;
 import net.tearpelato.craftcorelib.api.world.level.client.shape.VoxelShapeHelper;
 import org.jetbrains.annotations.Nullable;
 
-public class CalendarBlock extends CoreHorizontalBlockEntity {
+public class CalendarBlock extends BaseHorizontalEntityBlock {
 
     public static final MapCodec<CalendarBlock> CODEC = RecordCodecBuilder.mapCodec(builder-> {
         return builder.group(DyeColor.CODEC.fieldOf("color").forGetter(block-> {

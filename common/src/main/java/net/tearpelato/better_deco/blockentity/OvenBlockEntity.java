@@ -1,6 +1,7 @@
 package net.tearpelato.better_deco.blockentity;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.Tag;
@@ -9,10 +10,8 @@ import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.Containers;
-import net.minecraft.world.MenuProvider;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
@@ -20,17 +19,18 @@ import net.minecraft.world.item.crafting.RecipeHolder;
 import net.minecraft.world.item.crafting.SingleRecipeInput;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.AbstractFurnaceBlockEntity;
-import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.tearpelato.better_deco.block.OvenBlock;
 import net.tearpelato.better_deco.recipe.OvenRecipe;
 import net.tearpelato.better_deco.registries.ModBlockEntities;
 import net.tearpelato.better_deco.registries.ModRecipes;
 import net.tearpelato.better_deco.screen.custom.OvenMenu;
+import net.tearpelato.craftcorelib.api.world.level.blockentity.BasicLootBlockEntity;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
 
-public class OvenBlockEntity extends BlockEntity implements MenuProvider {
+public class OvenBlockEntity extends BasicLootBlockEntity {
     public final SimpleContainer itemHandler = new SimpleContainer(7) {
 
     };
@@ -78,12 +78,6 @@ public class OvenBlockEntity extends BlockEntity implements MenuProvider {
     @Override
     public Component getDisplayName() {
         return Component.translatable("gui.better_deco.oven");
-    }
-
-    @Nullable
-    @Override
-    public AbstractContainerMenu createMenu(int id, Inventory inv, Player player) {
-        return new OvenMenu(id, inv, this, this.data);
     }
 
     private boolean hasFuel() {
@@ -187,6 +181,46 @@ public class OvenBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     @Override
+    public int getContainerSize() {
+        return 7;
+    }
+
+    @Override
+    protected Component getDefaultName() {
+        return Component.translatable("gui.better_deco.oven");
+    }
+
+    @Override
+    protected AbstractContainerMenu createMenu(int id, Inventory inv) {
+        return new OvenMenu(id,inv,this,this.data);
+    }
+
+    @Override
+    public boolean isMatchingContainerMenu(AbstractContainerMenu menu) {
+        return menu instanceof OvenMenu oven && oven.blockEntity == this;
+    }
+
+    @Override
+    public void onOpen(Level level, BlockPos pos, BlockState state) {
+        level.setBlock(pos, state.setValue(OvenBlock.OPEN, true), 3);
+    }
+
+    @Override
+    public void onClose(Level level, BlockPos pos, BlockState state) {
+        level.setBlock(pos, state.setValue(OvenBlock.OPEN, false), 3);
+    }
+
+    @Override
+    public boolean canPlaceItemThroughFace(int slot, ItemStack stack, @Nullable Direction side) {
+        return slot < 3 || (slot == FUEL_SLOT && AbstractFurnaceBlockEntity.getFuel().containsKey(stack.getItem()));
+    }
+
+    @Override
+    public boolean canTakeItemThroughFace(int slot, ItemStack stack, Direction side) {
+        return slot >= 3 && slot < FUEL_SLOT;
+    }
+
+    @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         tag.put("inventory", itemHandler.createTag(registries));
         for(int i=0;i<3;i++) tag.putInt("progress" + i, progress[i]);
@@ -196,7 +230,7 @@ public class OvenBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     @Override
-    protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+    public void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         itemHandler.fromTag(tag.getList("inventory", Tag.TAG_COMPOUND), registries);
         for(int i=0;i<3;i++) progress[i] = tag.getInt("progress" + i);

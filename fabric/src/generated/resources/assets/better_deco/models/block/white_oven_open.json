@@ -1,0 +1,7 @@
+{
+  "parent": "better_deco:block/oven_open",
+  "textures": {
+    "particle": "minecraft:block/white_concrete",
+    "texture": "better_deco:block/white_kitchen_oven"
+  }
+}

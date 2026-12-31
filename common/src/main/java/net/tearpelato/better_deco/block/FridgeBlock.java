@@ -37,7 +37,7 @@ import net.tearpelato.better_deco.blockentity.FreezerBlockEntity;
 import net.tearpelato.better_deco.blockentity.FridgeBlockEntity;
 import net.tearpelato.better_deco.registries.ModBlockEntities;
 import net.tearpelato.craftcorelib.CraftCoreLIBConstants;
-import net.tearpelato.craftcorelib.api.world.level.blockentity.CoreHorizontalBlockEntity;
+import net.tearpelato.craftcorelib.api.world.level.block.BaseHorizontalEntityBlock;
 import net.tearpelato.craftcorelib.api.world.level.client.shape.VoxelShapeHelper;
 import org.jetbrains.annotations.Nullable;
 
@@ -45,7 +45,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
 
-public class FridgeBlock extends CoreHorizontalBlockEntity {
+public class FridgeBlock extends BaseHorizontalEntityBlock {
 
     public static final MapCodec<FridgeBlock> CODEC = RecordCodecBuilder.mapCodec(builder->{
         return builder.group(MetalType.CODEC.fieldOf("metal_type").forGetter(block-> {

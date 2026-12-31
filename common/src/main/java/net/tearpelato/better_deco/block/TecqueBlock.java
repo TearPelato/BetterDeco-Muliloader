@@ -28,7 +28,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.tearpelato.better_deco.blockentity.TecqueBlockEntity;
 import net.tearpelato.craftcorelib.CraftCoreLIBConstants;
-import net.tearpelato.craftcorelib.api.world.level.blockentity.CoreHorizontalBlockEntity;
+import net.tearpelato.craftcorelib.api.world.level.block.BaseHorizontalEntityBlock;
 import net.tearpelato.craftcorelib.api.world.level.client.shape.VoxelShapeHelper;
 import org.jetbrains.annotations.Nullable;
 
@@ -36,7 +36,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 
-public class TecqueBlock extends CoreHorizontalBlockEntity {
+public class TecqueBlock extends BaseHorizontalEntityBlock {
     public final ImmutableMap<BlockState, VoxelShape> SHAPES;
 
     public static final MapCodec<TecqueBlock> CODEC = RecordCodecBuilder.mapCodec(builder->{

@@ -1,19 +1,35 @@
 {
   "variants": {
-    "facing=east": {
-      "model": "better_deco:block/pink_oven",
+    "facing=east,open=false": {
+      "model": "better_deco:block/pink_oven_closed",
       "y": 90
     },
-    "facing=north": {
-      "model": "better_deco:block/pink_oven",
+    "facing=east,open=true": {
+      "model": "better_deco:block/pink_oven_open",
+      "y": 90
+    },
+    "facing=north,open=false": {
+      "model": "better_deco:block/pink_oven_closed",
       "y": 0
     },
-    "facing=south": {
-      "model": "better_deco:block/pink_oven",
+    "facing=north,open=true": {
+      "model": "better_deco:block/pink_oven_open",
+      "y": 0
+    },
+    "facing=south,open=false": {
+      "model": "better_deco:block/pink_oven_closed",
       "y": 180
     },
-    "facing=west": {
-      "model": "better_deco:block/pink_oven",
+    "facing=south,open=true": {
+      "model": "better_deco:block/pink_oven_open",
+      "y": 180
+    },
+    "facing=west,open=false": {
+      "model": "better_deco:block/pink_oven_closed",
+      "y": 270
+    },
+    "facing=west,open=true": {
+      "model": "better_deco:block/pink_oven_open",
       "y": 270
     }
   }

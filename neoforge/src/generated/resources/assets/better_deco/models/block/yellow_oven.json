@@ -1,7 +1,0 @@
-{
-  "parent": "better_deco:block/oven",
-  "textures": {
-    "particle": "minecraft:block/yellow_concrete",
-    "texture": "better_deco:block/yellow_kitchen_oven"
-  }
-}

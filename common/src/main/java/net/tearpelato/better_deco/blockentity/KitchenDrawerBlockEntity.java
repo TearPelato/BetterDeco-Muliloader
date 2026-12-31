@@ -19,12 +19,7 @@ import net.tearpelato.better_deco.registries.ModBlockEntities;
 import net.tearpelato.craftcorelib.api.world.level.blockentity.BasicLootBlockEntity;
 
 
-public class KitchenDrawerBlockEntity extends BasicLootBlockEntity
-{
-    public KitchenDrawerBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState state)
-    {
-        super(type, pos, state);
-    }
+public class KitchenDrawerBlockEntity extends BasicLootBlockEntity {
 
     public KitchenDrawerBlockEntity(BlockPos pos, BlockState state)
     {

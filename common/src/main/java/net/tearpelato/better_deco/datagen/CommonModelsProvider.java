@@ -703,16 +703,23 @@ public class CommonModelsProvider {
         TextureMapping textures = new TextureMapping();
         textures.put(TextureSlot.PARTICLE, ResourceLocation.withDefaultNamespace("block/"+type.name()+"_planks"));
         textures.put(TextureSlot.TEXTURE, Constants.id("block/"+type.name()+"_kitchen_oven"));
-        ModelTemplate template = getModel(Constants.id("block/oven"));
-        ResourceLocation model  = template.create(block, textures, modelConsumer);
-        PropertyDispatch dispatch = PropertyDispatch.property(BlockStateProperties.HORIZONTAL_FACING)
-                .select(Direction.NORTH, Variant.variant().with(VariantProperties.MODEL, model).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R0))
-                .select(Direction.SOUTH, Variant.variant().with(VariantProperties.MODEL, model).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
-                .select(Direction.EAST, Variant.variant().with(VariantProperties.MODEL, model).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
-                .select(Direction.WEST, Variant.variant().with(VariantProperties.MODEL, model).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270));
+        ResourceLocation closedModel = new ModelTemplate(Optional.of(Constants.id("block/oven_closed")),
+                Optional.of("_closed"),TextureSlot.TEXTURE, TextureSlot.PARTICLE).create(block, textures,modelConsumer);
+        ResourceLocation openModel = new ModelTemplate(Optional.of(Constants.id("block/oven_open")),
+                Optional.of("_open"),TextureSlot.TEXTURE, TextureSlot.PARTICLE).create(block, textures,modelConsumer);
+
+        PropertyDispatch dispatch = PropertyDispatch.properties(BlockStateProperties.HORIZONTAL_FACING, OvenBlock.OPEN)
+                .select(Direction.NORTH,false, Variant.variant().with(VariantProperties.MODEL, closedModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R0))
+                .select(Direction.SOUTH,false, Variant.variant().with(VariantProperties.MODEL, closedModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
+                .select(Direction.EAST,false, Variant.variant().with(VariantProperties.MODEL, closedModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
+                .select(Direction.WEST,false, Variant.variant().with(VariantProperties.MODEL, closedModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
+                .select(Direction.NORTH,true, Variant.variant().with(VariantProperties.MODEL, openModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R0))
+                .select(Direction.SOUTH,true, Variant.variant().with(VariantProperties.MODEL, openModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
+                .select(Direction.EAST,true, Variant.variant().with(VariantProperties.MODEL, openModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
+                .select(Direction.WEST,true, Variant.variant().with(VariantProperties.MODEL, openModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270));
 
         blockStateConsumer.accept(MultiVariantGenerator.multiVariant(block).with(dispatch));
-        registerItemModel(block, model);
+        registerItemModel(block, closedModel);
     }
 
     protected void coloredOven(OvenBlock block) {
@@ -720,16 +727,23 @@ public class CommonModelsProvider {
         TextureMapping textures = new TextureMapping();
         textures.put(TextureSlot.PARTICLE, ResourceLocation.withDefaultNamespace("block/"+color.getName()+"_concrete"));
         textures.put(TextureSlot.TEXTURE, Constants.id("block/"+color.getName()+"_kitchen_oven"));
-        ModelTemplate template = getModel(Constants.id("block/oven"));
-        ResourceLocation model  = template.create(block, textures, modelConsumer);
-        PropertyDispatch dispatch = PropertyDispatch.property(BlockStateProperties.HORIZONTAL_FACING)
-                .select(Direction.NORTH, Variant.variant().with(VariantProperties.MODEL, model).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R0))
-                .select(Direction.SOUTH, Variant.variant().with(VariantProperties.MODEL, model).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
-                .select(Direction.EAST, Variant.variant().with(VariantProperties.MODEL, model).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
-                .select(Direction.WEST, Variant.variant().with(VariantProperties.MODEL, model).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270));
+        ResourceLocation closedModel = new ModelTemplate(Optional.of(Constants.id("block/oven_closed")),
+                Optional.of("_closed"),TextureSlot.TEXTURE, TextureSlot.PARTICLE).create(block, textures,modelConsumer);
+        ResourceLocation openModel = new ModelTemplate(Optional.of(Constants.id("block/oven_open")),
+                Optional.of("_open"),TextureSlot.TEXTURE, TextureSlot.PARTICLE).create(block, textures,modelConsumer);
+
+        PropertyDispatch dispatch = PropertyDispatch.properties(BlockStateProperties.HORIZONTAL_FACING, OvenBlock.OPEN)
+                .select(Direction.NORTH,false, Variant.variant().with(VariantProperties.MODEL, closedModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R0))
+                .select(Direction.SOUTH,false, Variant.variant().with(VariantProperties.MODEL, closedModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
+                .select(Direction.EAST,false, Variant.variant().with(VariantProperties.MODEL, closedModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
+                .select(Direction.WEST,false, Variant.variant().with(VariantProperties.MODEL, closedModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270))
+                .select(Direction.NORTH,true, Variant.variant().with(VariantProperties.MODEL, openModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R0))
+                .select(Direction.SOUTH,true, Variant.variant().with(VariantProperties.MODEL, openModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R180))
+                .select(Direction.EAST,true, Variant.variant().with(VariantProperties.MODEL, openModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R90))
+                .select(Direction.WEST,true, Variant.variant().with(VariantProperties.MODEL, openModel).with(VariantProperties.Y_ROT, VariantProperties.Rotation.R270));
 
         blockStateConsumer.accept(MultiVariantGenerator.multiVariant(block).with(dispatch));
-        registerItemModel(block, model);
+        registerItemModel(block, closedModel);
     }
 
 
